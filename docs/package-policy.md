@@ -11,6 +11,8 @@ module:
 
 - `PKGBUILD` is the source of truth.
 - `.SRCINFO` is committed metadata generated from that recipe.
+- In a recipe-local topology store, `gsa.toml` declares the stable recipe
+  ID, groups, engine policy, and any dependency overrides.
 - Local patches, hooks, install scripts, desktop files, configuration
   snippets, and other assets the build needs are committed with the recipe.
 - Upstream licence material (`LICENSE`, `LICENSES/`, `REUSE.toml`) is
