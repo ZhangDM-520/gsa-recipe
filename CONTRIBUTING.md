@@ -225,3 +225,38 @@ not ordinary independent leaf updates. Batch membership is declared in the
 Record the reason for a new edge in the maintainer's private warehouse and
 update the maintainer rules in `AGENTS.md` when the operational contract
 changes.
+
+## Preparing recipe-local topology
+
+The active store still uses the central file. To evaluate a decentralized
+cutover, use a disposable copy and an engine that supports recipe-local
+topology. Run `python3 tools/recipe-metadata.py migrate <copy>` to scaffold
+each recipe's `gsa.toml` from its ID, groups and tags. Add
+`config/recipe-store.toml` containing `version = 1` in the copy to enable
+resolution. From the engine checkout, run:
+
+```sh
+cargo run -p gsa-topo --example topology-report -- <legacy-store> <copy>
+```
+
+Review added and removed edges and ABI batch membership before switching the
+active store. Use recipe-local `external` for a documented bootstrap input
+or a package-manager provider choice. Use `[provider_overrides]` for a
+verified local provider choice. A cycle diagnostic lists the requirements
+and providers in the loop. Verify which input is already available at
+bootstrap before exempting it from scheduling.
+
+In a decentralized store, scaffold a new recipe after reviewing the
+PKGBUILD and generating its committed `.SRCINFO`:
+
+```sh
+python3 tools/recipe-metadata.py scaffold packages/stable/foo --group stable
+```
+
+Additional GSA-only requirements and capabilities go in the manifest's
+`depends` and `provides` arrays. Set `checks = true` when the recipe's
+build enables makepkg checks so that check dependencies participate in
+scheduling. To investigate a built archive, run
+`python3 tools/recipe-metadata.py evidence <recipe-dir> <archive>`. The
+tool compares declarations with `.PKGINFO` and lists ELF dependencies and
+sonames without running recipe code or packaged binaries.
