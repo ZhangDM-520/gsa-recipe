@@ -260,3 +260,19 @@ scheduling. To investigate a built archive, run
 `python3 tools/recipe-metadata.py evidence <recipe-dir> <archive>`. The
 tool compares declarations with `.PKGINFO` and lists ELF dependencies and
 sonames without running recipe code or packaged binaries.
+
+## Staging a recipe catalog
+
+`python3 tools/recipe-catalog.py --output /path/to/new/staging-dir
+--bundle-base-url https://example.org/gsa/bundles` stages a versioned
+`manifest.json` and one digest-named tarball per recipe. It reads Git-tracked
+files from the working tree and does not evaluate PKGBUILDs. It checks
+policy and the recipe dependency graph with `gsa --check-recipe-catalog`
+before naming the manifest for publication. Use `--gsa` for a candidate binary. Run it from a
+clean, reviewed release tree. Stage from flat `packages/<id>/` directories
+with tracked PKGBUILD, .SRCINFO, and gsa.toml files. Set `update_mode` to
+`stable`, `devel`, or `weekly-snapshot` in gsa.toml. Use its optional
+`[stock]` table to map an output name to a different Arch package name.
+Bundles contain regular files. A link to a tracked file inside the same
+recipe is copied into the bundle. Publish the manifest after its bundles
+are available at their advertised URLs.
