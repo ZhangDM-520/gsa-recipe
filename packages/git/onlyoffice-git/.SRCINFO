@@ -1,6 +1,6 @@
 pkgbase = onlyoffice-git
 	pkgdesc = Office suite that combines text, spreadsheet and presentation editors, built from upstream git sources
-	pkgver = 9.4.0.130
+	pkgver = 10.0.0.176
 	pkgrel = 1
 	url = https://www.onlyoffice.com/desktop.aspx
 	arch = x86_64
@@ -46,8 +46,8 @@ pkgbase = onlyoffice-git
 	optdepends = libreoffice: OpenSymbol fonts
 	optdepends = otf-takao: japanese Takao fonts
 	optdepends = ttf-ms-fonts: Microsoft fonts
-	provides = onlyoffice=9.4.0.130
-	provides = onlyoffice-desktopeditors=9.4.0.130
+	provides = onlyoffice=10.0.0.176
+	provides = onlyoffice-desktopeditors=10.0.0.176
 	conflicts = onlyoffice
 	conflicts = onlyoffice-bin
 	conflicts = onlyoffice-desktopeditors
@@ -55,16 +55,16 @@ pkgbase = onlyoffice-git
 	options = !emptydirs
 	options = !lto
 	source = DesktopEditors::git+https://github.com/ONLYOFFICE/DesktopEditors#commit=daf8c6948148827201b2907ac1134d222fbfa7b4
-	source = core::git+https://github.com/ONLYOFFICE/core#commit=a016fc2868b9f99f59dd30aa2088e68bbe5104af
-	source = desktop-apps::git+https://github.com/ONLYOFFICE/desktop-apps#commit=3ad4e294ae5e25902ccc56088a760ad21a9d123a
-	source = desktop-sdk::git+https://github.com/ONLYOFFICE/desktop-sdk#commit=c84d59c08cf5303908ff8aa43296b0b9de936817
-	source = sdkjs::git+https://github.com/ONLYOFFICE/sdkjs#commit=0cd3e72a8c88c512666157bb452a4ba7b4213617
-	source = web-apps::git+https://github.com/ONLYOFFICE/web-apps-pro#commit=1993a6d89731af0fcb5129ebf0ee380076fea5a9
+	source = core::git+https://github.com/ONLYOFFICE/core#commit=76af764fcb777291098c73728044249b6893af6a
+	source = desktop-apps::git+https://github.com/ONLYOFFICE/desktop-apps#commit=3fd628f986f5ae42853fefa3dbbb10c3992bf71c
+	source = desktop-sdk::git+https://github.com/ONLYOFFICE/desktop-sdk#commit=a75c35326aad475a5a4ec904baa9a5d518bcc162
+	source = sdkjs::git+https://github.com/ONLYOFFICE/sdkjs#commit=c1a29cc83824661d799711be14ef12b6125302f3
+	source = web-apps::git+https://github.com/ONLYOFFICE/web-apps-pro#commit=493e500c56ec96ccaa0452ab092cbce23b6dcc2e
 	source = dictionaries::git+https://github.com/ONLYOFFICE/dictionaries#commit=d3223bbb777883db66ac3cd249f71c6ebdc992c7
-	source = build_tools::git+https://github.com/ONLYOFFICE/build_tools#commit=cf4cac0846d03e2e00a6fec5d1ecd4e9463086d5
+	source = build_tools::git+https://github.com/ONLYOFFICE/build_tools#commit=8cccb383182f45f5171a7c6d62f49ebf37aab400
 	source = core-fonts::git+https://github.com/ONLYOFFICE/core-fonts#commit=7030c6681fb5bbed560675cb42422f91df15d5c9
-	source = document-templates::git+https://github.com/ONLYOFFICE/document-templates#commit=71430c9f183489e8912f54f9dc859e369cf0dfb4
-	source = sdkjs-forms::git+https://github.com/ONLYOFFICE/sdkjs-forms#commit=1a883281c41fa9aa5e98c64cce13b14782f92f56
+	source = document-templates::git+https://github.com/ONLYOFFICE/document-templates#commit=0a52fb76fa53fddf7d70da28878537cde3d29421
+	source = sdkjs-forms::git+https://github.com/ONLYOFFICE/sdkjs-forms#commit=0148c8ed3f799136431be49d4d83b4064fbafd01
 	source = onlyoffice.github.io::git+https://github.com/ONLYOFFICE/onlyoffice.github.io#commit=4d02c4fde76dd98b94129881a0d68366ae0e56e5
 	source = depot_tools::git+https://chromium.googlesource.com/chromium/tools/depot_tools.git#commit=8dde9800ee2b8326ab11a87abd67d3bd9f8c8773
 	source = v8::git+https://github.com/v8/v8#commit=3928d1150988f0350daf7ce84d1c27aefe737681
@@ -77,7 +77,6 @@ pkgbase = onlyoffice-git
 	source = 0003-use-QT_VERSION-env-instead-of-guessing.patch
 	source = 0004-Only-build-tar.patch
 	source = 0001-Dynamically-link-libstdc-in-icu.patch
-	source = do-not-build-commercial.diff
 	source = Ancient-V8-Use-Sysroot.diff
 	source = 0001-Disable-static-linking-of-libstdc.patch
 	source = use-fpermissive.diff
@@ -88,17 +87,18 @@ pkgbase = onlyoffice-git
 	source = system-heif.diff
 	source = system-heif-0.diff
 	source = v8-89-fix-cstdint.diff
-	sha256sums = 2256c94f02290da096069260d2f4c4bb5482632128873c623cd25f754f77dc5e
-	sha256sums = a3f86bf5410c9a8158dcab4490e792895a8abc1c4eec2eb7d94bf18bc7c696c4
-	sha256sums = f8abe86c14eb3bbcafd0b29aa9480ea27761343dcf35ab0dfe8e52167e0abee8
-	sha256sums = 5fc99b98887b45cf00db54a7caf6189d280234813de4147c186499b31b6952bc
-	sha256sums = ad165bbe35b192de560a96f9ef96ad83615fce37ce3509484a1d9df236bb5fdc
-	sha256sums = c37790310c7e7e3af6f7a8bb98de0b61dae351eaf32843557ede750792e793eb
+	source = https://archives.boost.io/release/1.72.0/source/boost_1_72_0.tar.bz2
+	sha256sums = 42d2be34054a0cb7e3c6af2a608f889d8a8500d7df438225434d2e995e55c1b4
+	sha256sums = 41517ddbbebd2194b3b0ddda3934e82f028df901c4b89b13f27a5019b5077e90
+	sha256sums = 3313ac4bd9b568fb810f86d817e228702ecc4f749e0d7575259d6e069207e469
+	sha256sums = 39c75e816f910451aff2443128685a0cd28aef343df14be3577d19cf67f7c66d
+	sha256sums = ef368bc752ea2c48ce1c4224e69f7ed8d895eee8471d86f845b79fe670c0e2a9
+	sha256sums = 5c653d4596fc056b2d3fb893d813c7f6178966403f8c6641c3e795175db88805
 	sha256sums = 62dc945a78f38ab87e9d0a1a0cfefe0ddee29ba9de4e48468f7047d0aac4e645
-	sha256sums = 06f1bb22167fa6a19ee2d348c3529a558f62f566bd06043b3ff319737af22c5b
+	sha256sums = bcf82e98f9fa759bb33be28a6cc1f6e3a8ce29e8d1f4f014368a0111a48bccb1
 	sha256sums = 55c1d70a8bdd8f818af8e4c784bfc03f0569fcb863cc6797f888b749153ed720
-	sha256sums = 4d9bf0039261bb531663603171b63a4a5339c4c0644e9859991d78ddbf446573
-	sha256sums = 73fd76bab5919773c049ef502ac0f43af1f6424ddbeec7286dba86452709c915
+	sha256sums = 444c54a34ab2961ee6543abcccde8bb878028e671073a2679fd6e70598f8d546
+	sha256sums = 72ee0c6623ac60db8ca06fb1cac11d9d25b60c84e4dc86d4ba22698c3508a209
 	sha256sums = a0005ab7b6e5d94b03efca31ddc9edcc49a1807703e6a93f1a86dd991d38663b
 	sha256sums = cd7a982bf79eae86a8b7727193e2a9feccd1388cd0cc474b8d786ac6dc695cfe
 	sha256sums = 8cd5a305b9ce85066094963a5d28ad221f9598b9e98e569bf47c61f570c2988b
@@ -111,16 +111,16 @@ pkgbase = onlyoffice-git
 	sha256sums = bdcf095fd46fb47f2992510078c46cef2b0084000ff4a0c4f956efb0db7e4d57
 	sha256sums = 0f7acc17b78eaeb338f098088ee11356045a53af6698c79ada45fa261c8d18fe
 	sha256sums = a3561d1f18a61c404c8f9f9ed51484b2e19e3caaee86b71b1cabe3c7ccd0053a
-	sha256sums = b7bce5799d2f52026795169e40d6a3b436bb8c481d769cc8ff9df19a7e9e29cd
 	sha256sums = a542aa3d89568b50dd37a3b844dda230da3e04adf655ee8d67f56b066c2bdde5
-	sha256sums = b3e040f0551dc469d91d23487e05bdb7123d2a3e50c5180c44be868a6f42ecbf
+	sha256sums = b505c03ba347b1cdcb4899ebe6ec6f95a9782d585ae8524f78118a574958a274
 	sha256sums = 222dab12468f27b2bc1cc098ad2e4ca5bff8df845939f5cba2efff2165eafbcd
 	sha256sums = cb87384ce721ac15a82d254efe8662be0eb9011c122edfcb1caa07194fbae697
 	sha256sums = 8761a41683733f8c297fda55485126e895b1271aefd0f834078eb417878afbb0
 	sha256sums = 7849b1895a7b99479b2a78a8f009a3e670b0588a5bad150168506a4e41d03e69
 	sha256sums = fbf4c2800bc885063525ee8a50cfb870d7f44166584fd131f4bed8a762538c28
-	sha256sums = c328fbadbb34f6fd59b79b2be188877ae2652a932d1b003548632c261f88a9c6
+	sha256sums = 28e264250b681188b794ca8b35898db2fcc8f0a25681421f4b406acd880a284e
 	sha256sums = e3af225ba3945e1430d4dbc2a4049e3ff3e114f5e73616624e430eed813b744f
 	sha256sums = 9f570942c7467c800acb4b891f7739a1fcd497dbb2d30b04005e0b6a38da6e4d
+	sha256sums = 59c9b274bc451cf91a9ba1dd2c7fdcaf5d60b1b3aa83f2c9fa143417cc660722
 
 pkgname = onlyoffice-git
