@@ -1,0 +1,82 @@
+pkgname=clash-verge-rev-git
+pkgver=2.6.0.r155.g186ec116f
+pkgrel=1
+pkgdesc='Tauri desktop client for the Mihomo proxy core (development snapshot)'
+arch=('x86_64')
+url='https://github.com/clash-verge-rev/clash-verge-rev'
+license=('GPL-3.0-only')
+depends=('cairo' 'dbus' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
+         'libayatana-appindicator' 'libsoup3' 'openssl' 'polkit' 'systemd'
+         'webkit2gtk-4.1' 'which')
+makedepends=('git' 'rust>=1.100' 'nodejs' 'pnpm>=12' 'go' 'pkgconf' 'libarchive')
+provides=("clash-verge-rev=$pkgver" "clash-verge=$pkgver")
+conflicts=('clash-verge-rev' 'clash-verge-rev-bin' 'clash-verge')
+_commit=186ec116fa93ed3fb55f97ffab1e63bb6ff43cd4
+_alpha_commit=faf5a5e0a2d72a31bac4de4f50e4f2250312fd23
+_service=2.8.2
+_core=1.19.34
+_host=x86_64-unknown-linux-gnu
+_geo=https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/fb46f648a41f9e06c7b565a178607f53af6153b6
+_service_archive=clash-verge-service-ipc-v$_service-$_host.tar.gz
+_core_archive=mihomo-linux-amd64-v1-v$_core.gz
+source=("clash-verge-rev::git+$url.git#commit=$_commit"
+        "mihomo-alpha::git+https://github.com/MetaCubeX/mihomo.git#commit=$_alpha_commit"
+        "https://github.com/clash-verge-rev/clash-verge-service-ipc/releases/download/v$_service/$_service_archive"
+        "https://github.com/MetaCubeX/mihomo/releases/download/v$_core/$_core_archive"
+        "$_geo/country.mmdb" "$_geo/GeoLite2-ASN.mmdb" "$_geo/geosite.dat" "$_geo/geoip.dat")
+noextract=("$_core_archive")
+sha256sums=('SKIP' 'SKIP'
+            '4a1868c58c4bd88e9a08e6d6331b789518ef4e33ce947421fdbb02b88a0db160'
+            '0c07340a01408d033dda4088ea2a4c1e4d82aeed7b2f84f7c046e93b6ff3290c'
+            '6c3ca78dadf2477261ea6addf632682bcfc1ab5924bb4c30eb28c37c828e3373'
+            'cb8dcc465b4a1e90940520c74ed87972ea962e390580912bfe4aa94bc82cf1d0'
+            '914d35ee8b753bf9d752219b158fa0e5938826a109cbf7f17c52d5e7a716d1a4'
+            '9dc8e7de8db8300ce27b606f4a30632265713d2f33bcc568c0d2c44c825c8687')
+
+pkgver() {
+  cd clash-verge-rev
+  local version tag revision commit
+  version=$(sed -n 's/^  "version": "\([^"]*\)",/\1/p' package.json)
+  tag=$(git describe --tags --match 'v[0-9]*' --exclude '*-*' --abbrev=0)
+  revision=$(git rev-list --count "$tag..HEAD")
+  commit=$(git rev-parse HEAD)
+  printf '%s.r%s.g%s\n' "$version" "$revision" "${commit:0:9}"
+}
+
+prepare() {
+  cd clash-verge-rev
+  local sidecar=src-tauri/sidecar resources=src-tauri/resources name
+  mkdir -p "$sidecar" "$resources"
+  for name in clash-verge-service{,-install,-uninstall}; do
+    install -m755 "$srcdir/$name" "$sidecar/$name-$_host"
+  done
+  gzip -dc "$srcdir/$_core_archive" > "$sidecar/verge-mihomo-$_host"
+  chmod 755 "$sidecar/verge-mihomo-$_host"
+  install -m644 "$srcdir/country.mmdb" "$resources/Country.mmdb"
+  install -m644 "$srcdir/GeoLite2-ASN.mmdb" "$resources/ASN.mmdb"
+  install -m644 "$srcdir/"{geosite,geoip}.dat "$resources/"
+  # Pacman owns application updates. Keep the updater plugin's command registrations.
+  sed -i '/"createUpdaterArtifacts"/s/true/false/; /"endpoints": \[/,/^      \],/c\      "endpoints": [],' src-tauri/tauri.conf.json
+  HUSKY=0 pnpm install --frozen-lockfile
+}
+
+build() {
+  cd mihomo-alpha
+  CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=readonly -tags with_gvisor -trimpath \
+    -ldflags "-s -w -X github.com/metacubex/mihomo/constant.Version=alpha-${_alpha_commit:0:7}" \
+    -o "$srcdir/clash-verge-rev/src-tauri/sidecar/verge-mihomo-alpha-$_host" .
+
+  cd "$srcdir/clash-verge-rev"
+  export CARGO_NET_GIT_FETCH_WITH_CLI=true
+  export CARGO_TARGET_DIR="$srcdir/target"
+  export NODE_OPTIONS=--max-old-space-size=4096
+  pnpm exec tauri build --target "$_host" --bundles deb -- --locked
+}
+
+package() {
+  local bundle=( "$srcdir/target/$_host/release/bundle/deb/"*.deb )
+  (set -o pipefail; bsdtar -xOf "${bundle[0]}" data.tar.gz | bsdtar -xf - -C "$pkgdir")
+  local desktop="$pkgdir/usr/share/applications/Clash Verge.desktop"
+  sed -i 's@^MimeType=.*@MimeType=x-scheme-handler/clash;x-scheme-handler/clash-verge;@' "$desktop"
+  mv "$desktop" "$pkgdir/usr/share/applications/clash-verge.desktop"
+}
