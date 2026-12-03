@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/git/texlive-texmf"
+recipe="packages/deprecated/texlive-texmf"
 pkgbuild="$root/$recipe/PKGBUILD"
 
 fail() {
@@ -181,16 +181,11 @@ for script in texlive-fmtutil texlive-language texlive-updmap; do
         fail "missing alpm script install: $script"
 done
 
-# Topology registration, read through the engine's topology channel gsa -Qt
-# (id|path|groups|edges|tags; the engine finds the workspace from the cwd
-# upward, contract §B.8 amendment G11 — migration §4 row, 2026-10-14).
+# Archived recipes must stay out of the active topology.
 topo=$(cd "$root" && "$GSA_TEST_GSA_BIN" -Qt) || fail "gsa -Qt failed"
-rec=$(printf '%s\n' "$topo" | awk -F'|' -v id=texlive-texmf '$1 == id')
-[[ -n $rec ]] || fail "not registered in config/topology.conf (no record)"
-[[ $(printf '%s\n' "$rec" | cut -d'|' -f2) == "$recipe" ]] ||
-    fail "topology record does not point at $recipe"
-[[ ",$(printf '%s\n' "$rec" | cut -d'|' -f3)," == *,git,* ]] ||
-    fail "not a member of the git group"
+if printf '%s\n' "$topo" | cut -d'|' -f1 | grep -Ex 'texlive-(bin|texmf)'; then
+    fail "deprecated TeX Live recipe is still registered"
+fi
 
 # 2026-10-14 — RETIRED WITHOUT REPLACEMENT (migration §6 R-1): the svn-regex
 # and `_DOWNLOAD_ARCHIVE_EXTS` greps pinned the retired fish builder's cleanup

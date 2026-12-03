@@ -3,7 +3,7 @@ set -euo pipefail
 
 # texlive-texmf tlpkg self-heal fixture.
 #
-# prepare() in packages/git/texlive-texmf heals the tlpkg SVN husk (2026-10-20):
+# prepare() in packages/deprecated/texlive-texmf heals the tlpkg SVN husk (2026-10-20):
 # an interrupted checkout leaves a config-only directory which makepkg only
 # WARNS about and then extracts, so the build used to die 23 minutes later
 # with `awk: fatal: cannot open file 'tlpkg/texlive.tlpdb'` — or, on a later
@@ -25,7 +25,7 @@ set -euo pipefail
 # are never touched (svn is a PATH stub).
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="$root/packages/git/texlive-texmf"
+recipe="$root/packages/deprecated/texlive-texmf"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gsa-texlive-selfheal.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 
