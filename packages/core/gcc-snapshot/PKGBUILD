@@ -6,12 +6,12 @@ pkgname=({gcc,gcc-fortran,gcc-libs,libasan,libatomic,libgcc,libgccjit,libgfortra
 # WEEKLY SNAPSHOT policy (2026-10-31, replacing the AUR snapshot-tarball
 # mechanism and version-sync=nvchecker): the pin below is the last gcc master
 # commit at or before Monday 00:00 UTC of the current week (boundary
-# 2026-10-26T00:00Z = 9f6f255b68b08218234d6c59aeee8a66943c99c7, commit date
-# 2026-10-25T22:00Z), fetched as a git tree checkout like the -git recipes
-# (github mirror of gcc.gnu.org git; SHAs identical). ADVANCE THE PIN on the
-# Monday cadence (or at any deliberate upgrade): move _commit and pkgver
-# together. pkgver = BASE-VER_r<count>.<short12> at the pin
-# (17.0.0_r233981.9f6f255b68b0); _realver is BASE-VER at the pin.
+# 2026-12-07T00:00Z = d368af68aa371f35fd0e6f64224b9da3d21dc467, commit date
+# 2026-12-06T19:41Z), fetched as a git tree checkout like the -git recipes
+# (github mirror of gcc.gnu.org git; SHAs identical). pkgver() derives
+# BASE-VER_r<count>.<short12> at the pin, so gsa -Sy's pin advance owns the
+# Monday cadence (it moves _commit and pkgver in one rewrite); _realver is
+# BASE-VER at the pin.
 # epoch=2: the 2026-10-31 scheme change (snapshotYYYYMMDD →
 # BASE-VER_r<count>.<short12>) sorts LOWER than every old-scheme version
 # ("snapshot…" > "r…" lexically) — without the epoch the engine's
@@ -23,8 +23,8 @@ pkgname=({gcc,gcc-fortran,gcc-libs,libasan,libatomic,libgcc,libgccjit,libgfortra
 # depends/provides pins; never paste the bare ${pkgver} into a versioned
 # dependency or provide.
 epoch=2
-pkgver=17.0.0_r233981.9f6f255b68b0
-_commit=9f6f255b68b08218234d6c59aeee8a66943c99c7
+pkgver=17.0.0_r235661.d368af68aa37
+_commit=d368af68aa371f35fd0e6f64224b9da3d21dc467
 _realver=${pkgver%%_r*}
 _gmpver=6.3.0
 _mpcver=1.4.1
@@ -68,6 +68,11 @@ sha256sums=('SKIP'
             'SKIP'
             'de48736f6e4153f03d0a5d38ceb6c6fdb7f054e8f47ddd6af0a3dbf14f27b931'
             '2513c6d9984dd0a2058557bf00f06d8d5181734e41dcfe07be7ed86f2959622a')
+
+pkgver() {
+  cd gcc
+  printf '%s_r%s.%s' "$(<gcc/BASE-VER)" "$(git rev-list --count HEAD)" "$(git rev-parse --short=12 HEAD)"
+}
 
 prepare() {
   cd gcc
