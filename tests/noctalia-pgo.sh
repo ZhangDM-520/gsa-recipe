@@ -1,149 +1,190 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Pin the noctalia-git PGO fallback contract, from the 2026-09-23 incident:
+# Pin the compositor-scoped PGO contract (2026-12-09):
 #
-#  1. Meson's b_pgo enum is off/generate/use. The incomplete-profile fallback
-#     used `-Db_pgo=none`, which meson rejects outright ("Value \"none\" ...
-#     not one of the choices") and the whole build() died after training.
-#  2. sway's IPC socket lives under XDG_RUNTIME_DIR as
-#     sway-ipc.<pid>.<rand>.sock and the full path must fit the 108-byte Unix
-#     sun_path. The deep $srcdir sandbox (~93 chars before the socket name)
-#     overflowed it, the training sway SEGVed, and the run fell back with
-#     exactly 1 .gcda. The runtime dir therefore comes from a short private
-#     /tmp dir and is removed on teardown.
+#  * noctalia-git ships a plain LTO build. Its old sway-trained profile
+#    misweighted every other compositor's hot path, so the profile moved to
+#    transparent, conflicting per-compositor variants.
+#  * noctalia-pgo-{umbriel,niri,hyprland}-git each train under the compositor
+#    named in the package, conflict with noctalia-git and each other, and fail
+#    closed when the profile is thin (never a mislabeled cold build).
+#  * wlroots0.20-pgo-umbriel trains by running Umbriel against the freshly
+#    built library; the base wlroots0.20 stays LTO-only.
+#  * The topology carries one valid record per new recipe.
 #
 # Static inspection only — this never runs a build.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/git/noctalia-git"
-pkgbuild="$root/$recipe/PKGBUILD"
-
 fail() {
     printf 'noctalia-pgo: %s\n' "$1" >&2
     exit 1
 }
 
-test -f "$pkgbuild" || fail "missing PKGBUILD: $recipe/PKGBUILD"
-
-# The incomplete-profile fallback must be exactly -Db_pgo=off ...
-grep -Eq 'meson configure build-release -Db_pgo=off -Db_lto=true' "$pkgbuild" ||
-    fail "incomplete-profile fallback is not 'meson configure build-release -Db_pgo=off -Db_lto=true'"
-# ... and the invalid enum value must appear nowhere in the recipe.
-if grep -Fq -- '-Db_pgo=none' "$pkgbuild"; then
-    fail "-Db_pgo=none appears in the PKGBUILD; meson accepts only off/generate/use"
-fi
-
-# The incomplete-profile guard itself (threshold + warning) is part of the
-# contract: without it an empty profile would be used and pessimize the build.
-grep -Fq '(( gcda_count > 100 ))' "$pkgbuild" ||
-    fail "incomplete-profile threshold (>100 .gcda) is missing"
-grep -Fq 'PGO profile incomplete' "$pkgbuild" ||
-    fail "incomplete-profile warning is missing"
-
-# Short XDG_RUNTIME_DIR: assigned from mktemp -d under /tmp (not from $work,
-# whose deep path overflows sway's 108-byte sun_path), exported from that
-# variable, and rm -rf'd by the teardown.
-grep -Eq 'rt_dir="\$\(mktemp -d /tmp/' "$pkgbuild" ||
-    fail "XDG runtime dir is not created from a short mktemp -d /tmp/ path"
-grep -Fq 'export XDG_RUNTIME_DIR="$rt_dir"' "$pkgbuild" ||
-    fail "XDG_RUNTIME_DIR is not exported from the short /tmp dir"
-grep -Eq 'rm -rf "\$rt_dir"' "$pkgbuild" ||
-    fail "teardown does not rm -rf the short runtime dir"
-
-# The rest of the sandboxed XDG state stays under $work (only the runtime dir
-# moved to /tmp, so the sun_path fix did not silently relocate everything).
-grep -Fq 'export XDG_CONFIG_HOME="$work/config"' "$pkgbuild" ||
-    fail "XDG_CONFIG_HOME is no longer sandboxed under \$work"
-grep -Fq 'export XDG_DATA_HOME="$work/data"' "$pkgbuild" ||
-    fail "XDG_DATA_HOME is no longer sandboxed under \$work"
-
-printf 'noctalia-pgo fixture: PASS\n'
-
-# ==== noctalia-pgo-train.sh ====
-(
-
-# Pin the noctalia-git PGO training-hygiene contract, from the 2026-09-23
-# incident:
-#
-#  1. The training tree (dbus-run-session -> sway -> children) must run in its
-#     own session/process group, so teardown can signal the *group*. The old
-#     code TERMed only dbus-run-session and let sway stray past the build.
-#  2. Teardown must be bounded: TERM, a grace window, then a KILL escalation —
-#     never a bare TERM and never an unbounded wait.
-#  3. CLI subcommands must run with WAYLAND_DISPLAY unset (env -u): with it
-#     exported against a dead/foreign socket they probe IPC instead of taking
-#     the CLI path that is guaranteed to exit through main() and flush .gcda.
-# 4. .SRCINFO must stay in sync with the PKGBUILD on the version fields.
-#    (The former "pkgrel >= 2" ratchet — the 2026-09-23 fix's release bump —
-#    was retired 2026-10-06: the github version-sync provider resets pkgrel
-#    to 1 whenever it advances pkgver (lib/sources.fish), so no pkgrel floor
-#    can survive a version advance. The fix itself is pinned by the content
-#    greps below, which is the durable half of the contract.)
-#
-# Static inspection only — this never runs a build.
-
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/git/noctalia-git"
-pkgbuild="$root/$recipe/PKGBUILD"
-srcinfo="$root/$recipe/.SRCINFO"
-
-fail() {
-    printf 'noctalia-pgo-train: %s\n' "$1" >&2
-    exit 1
+read_version() {
+    local pkgbuild=$1
+    bash -c '
+        startdir=$(dirname "$1")
+        source "$1" >/dev/null || exit 1
+        printf "%s %s\n" "$pkgver" "$pkgrel"
+    ' _ "$pkgbuild"
 }
 
-test -f "$pkgbuild" || fail "missing PKGBUILD: $recipe/PKGBUILD"
-test -f "$srcinfo" || fail "missing .SRCINFO: $recipe/.SRCINFO"
+check_srcinfo() {
+    local recipe=$1 pkgbuild=$2 srcinfo=$3 pkgver_src pkgrel_src pkgver_info pkgrel_info
+    test -f "$pkgbuild" || fail "missing PKGBUILD: $recipe/PKGBUILD"
+    test -f "$srcinfo" || fail "missing .SRCINFO: $recipe/.SRCINFO"
+    read -r pkgver_src pkgrel_src < <(read_version "$pkgbuild") ||
+        fail "cannot source $recipe/PKGBUILD"
+    pkgver_info=$(sed -n 's/^[[:space:]]*pkgver = //p' "$srcinfo" | head -1)
+    pkgrel_info=$(sed -n 's/^[[:space:]]*pkgrel = //p' "$srcinfo" | head -1)
+    [[ $pkgver_src == "$pkgver_info" ]] ||
+        fail "$recipe pkgver out of sync: PKGBUILD=$pkgver_src .SRCINFO=$pkgver_info"
+    [[ $pkgrel_src == "$pkgrel_info" ]] ||
+        fail "$recipe pkgrel out of sync: PKGBUILD=$pkgrel_src .SRCINFO=$pkgrel_info"
+}
 
-# 1. Own session/group: setsid at launch, or an explicit kill -- -PGID group
-#    teardown — either construct proves the tree is group-addressable.
-if ! grep -Eq 'setsid|kill .+-- -' "$pkgbuild"; then
-    fail "training tree has no setsid launch and no kill -- -PGID group teardown"
-fi
-grep -Fq 'setsid env WLR_BACKENDS=headless' "$pkgbuild" ||
-    fail "sway training tree is not launched under setsid"
+last_package_statement() {
+    awk '
+        /^package\(\) \{/ { inpkg = 1; next }
+        inpkg && /^}/ { exit }
+        inpkg && NF { last = $0 }
+        END { print last }
+    ' "$1"
+}
 
-# 2. Bounded TERM -> KILL group teardown: group TERM, a grace loop, a KILL
-#    escalation, and the reaping wait for the recorded leader pid.
-grep -Eq 'kill -TERM -- "-\$pgid"' "$pkgbuild" ||
-    fail "no group kill -TERM -- -PGID teardown"
-grep -Eq 'kill -KILL -- "-\$pgid"' "$pkgbuild" ||
-    fail "no KILL escalation after the TERM grace"
-grep -Eq 'seq 1 50' "$pkgbuild" ||
-    fail "teardown grace window is not bounded (no 50 x 0.1 s loop)"
-grep -Eq 'wait "\$sway_pid"' "$pkgbuild" ||
-    fail "training leader pid is not reaped with wait"
+# ─── noctalia-git: plain LTO, no PGO payload ────────────────────────────────
+recipe=packages/git/noctalia-git
+pkgbuild=$root/$recipe/PKGBUILD
+check_srcinfo "$recipe" "$pkgbuild" "$root/$recipe/.SRCINFO"
 
-# 3. CLI subcommands run with WAYLAND_DISPLAY unset.
-grep -Fq 'env -u WAYLAND_DISPLAY' "$pkgbuild" ||
-    fail "CLI subcommands do not unset WAYLAND_DISPLAY"
-grep -Eq 'env -u WAYLAND_DISPLAY "\$bin" --help' "$pkgbuild" ||
-    fail "the --help CLI probe does not carry env -u WAYLAND_DISPLAY"
+grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" &&
+    fail "noctalia-git still sources the PGO gate"
+grep -Fq '_pgo_train' "$pkgbuild" &&
+    fail "noctalia-git still carries a training workload"
+grep -Fq -- '-Db_pgo' "$pkgbuild" &&
+    fail "noctalia-git still configures meson PGO"
+grep -Fq 'verify_no_profile_instrumentation' "$pkgbuild" &&
+    fail "noctalia-git still calls the PGO payload gate"
+grep -Eq "^[[:space:]]*'(sway|dbus)'" "$pkgbuild" &&
+    fail "noctalia-git still declares a training-only compositor/bus makedepend"
+grep -Fq -- '-Db_lto=true' "$pkgbuild" ||
+    fail "noctalia-git does not enable LTO"
 
-# 4. .SRCINFO in sync with the PKGBUILD on the version fields (--printsrcinfo
-#    does not re-run pkgver(), so the static values are what both files must
-#    carry).
-# shellcheck disable=SC1090
-read -r pkgver_src pkgrel_src < <(bash -c '
-    # startdir as makepkg sets it — the recipe parse-time pgo.sh gate
-    # resolves against it (a bare source prints a misleading
-    # "No such file or directory" for a module that exists).
-    startdir=$(dirname "$1")
-    source "$1" >/dev/null || exit 1
-    printf "%s %s\n" "$pkgver" "$pkgrel"
-' _ "$pkgbuild") || fail "cannot source the PKGBUILD"
-pkgver_info=$(sed -n 's/^[[:space:]]*pkgver = //p' "$srcinfo" | head -1)
-pkgrel_info=$(sed -n 's/^[[:space:]]*pkgrel = //p' "$srcinfo" | head -1)
-test -n "$pkgver_src" && test -n "$pkgrel_src" ||
-    fail "PKGBUILD did not yield pkgver/pkgrel"
-test -n "$pkgver_info" && test -n "$pkgrel_info" ||
-    fail ".SRCINFO did not yield pkgver/pkgrel"
-[[ $pkgrel_src =~ ^[0-9]+$ ]] || fail "pkgrel is not an integer: $pkgrel_src"
-[[ $pkgver_src == "$pkgver_info" ]] ||
-    fail "pkgver out of sync: PKGBUILD=$pkgver_src .SRCINFO=$pkgver_info"
-[[ $pkgrel_src == "$pkgrel_info" ]] ||
-    fail "pkgrel out of sync: PKGBUILD=$pkgrel_src .SRCINFO=$pkgrel_info"
-
-printf 'noctalia-pgo-train fixture: PASS\n'
+# ─── noctalia-pgo-{umbriel,niri,hyprland}-git ───────────────────────────────
+declare -A compositor_binary=(
+    [umbriel]=umbriel
+    [niri]=niri
+    [hyprland]=Hyprland
 )
+declare -A compositor_pkg=(
+    [umbriel]=umbriel-git
+    [niri]=niri-spicy-git
+    [hyprland]=hyprland
+)
+declare -A sibling
+sibling[umbriel]='noctalia-pgo-niri-git noctalia-pgo-hyprland-git'
+sibling[niri]='noctalia-pgo-umbriel-git noctalia-pgo-hyprland-git'
+sibling[hyprland]='noctalia-pgo-umbriel-git noctalia-pgo-niri-git'
+
+for name in umbriel niri hyprland; do
+    recipe=packages/git/noctalia-pgo-$name-git
+    pkgbuild=$root/$recipe/PKGBUILD
+    srcinfo=$root/$recipe/.SRCINFO
+    check_srcinfo "$recipe" "$pkgbuild" "$srcinfo"
+
+    test -f "$root/$recipe/0001-dock-configurable-auto-hide-trigger.patch" ||
+        fail "$name variant is missing the carried dock patch"
+
+    grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" ||
+        fail "$name variant does not source the shared PGO module"
+    grep -Fq "_pgo_compositor=$name" "$pkgbuild" ||
+        fail "$name variant does not name its training compositor"
+    grep -Fq 'pgo_train_noctalia_compositor "$_pgo_compositor"' "$pkgbuild" ||
+        fail "$name variant does not call the compositor-scoped workload"
+    grep -Fq "command -v ${compositor_binary[$name]}" "$pkgbuild" ||
+        fail "$name variant does not require its compositor at build time"
+    grep -Fq -- '-fprofile-generate=$_pgo_dir' "$pkgbuild" ||
+        fail "$name variant has no instrumented generate phase"
+    # Purge before EVERY configure: meson setup no-ops on a configured dir, so
+    # a reused build tree silently reuses the other phase's cache.
+    grep -B1 -Fq 'arch-meson "${_pkgname}" build-release' "$pkgbuild" ||
+        fail "$name variant does not configure the build dir"
+    awk '/rm -rf build-release/ { seen = 1 } /arch-meson "\$\{_pkgname\}" build-release/ { if (!seen) exit 1; found = 1; seen = 0 } END { exit !found }' "$pkgbuild" ||
+        fail "$name variant does not purge build-release before each phase"
+    grep -Fq -- '-fprofile-use=$_pgo_dir' "$pkgbuild" ||
+        fail "$name variant does not rebuild with the profile"
+    grep -Fq "refusing to ship noctalia-pgo-$name-git" "$pkgbuild" ||
+        fail "$name variant has no fail-closed thin-profile guard"
+    grep -Fq "conflicts=('noctalia' 'noctalia-bin' 'noctalia-git'" "$pkgbuild" ||
+        fail "$name variant does not conflict with noctalia-git"
+    for other in ${sibling[$name]}; do
+        grep -Fq "'$other'" "$pkgbuild" ||
+            fail "$name variant does not conflict with $other"
+    done
+    grep -Fq '"noctalia=${pkgver}"' "$pkgbuild" ||
+        fail "$name variant does not provide the noctalia capability"
+    grep -Fq "\"noctalia-pgo-$name=\${pkgver}\"" "$pkgbuild" ||
+        fail "$name variant does not provide its stock counterpart"
+
+    last=$(last_package_statement "$pkgbuild")
+    [[ $last == *'verify_no_profile_instrumentation "$pkgdir" "$srcdir/pgo-profiles"'* ]] ||
+        fail "$name variant's final package statement is not the PGO payload gate"
+
+    grep -Fq "makedepends = ${compositor_pkg[$name]}" "$srcinfo" ||
+        fail "$name variant .SRCINFO omits ${compositor_pkg[$name]}"
+    if [[ $name == niri ]]; then
+        grep -Fq 'makedepends = umbriel-git' "$srcinfo" ||
+            fail "niri variant .SRCINFO omits the Umbriel host"
+    fi
+done
+
+# ─── wlroots0.20-pgo-umbriel ────────────────────────────────────────────────
+recipe=packages/stable/wlroots0.20-pgo-umbriel
+pkgbuild=$root/$recipe/PKGBUILD
+srcinfo=$root/$recipe/.SRCINFO
+check_srcinfo "$recipe" "$pkgbuild" "$srcinfo"
+
+test -f "$root/$recipe/libinput-switch-compat.patch" ||
+    fail "wlroots variant is missing the carried libinput patch"
+grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" ||
+    fail "wlroots variant does not source the shared PGO module"
+grep -Fq "provides=('libwlroots-0.20.so' \"wlroots0.20=\$pkgver\")" "$pkgbuild" ||
+    fail "wlroots variant does not provide the stock package and soname"
+grep -Fq "conflicts=('wlroots0.20')" "$pkgbuild" ||
+    fail "wlroots variant does not conflict with wlroots0.20"
+grep -Fq 'pgo_train_umbriel' "$pkgbuild" ||
+    fail "wlroots variant does not train under Umbriel"
+grep -Fq 'LD_LIBRARY_PATH="$srcdir/build' "$pkgbuild" ||
+    fail "wlroots variant does not load the freshly built library"
+grep -Fq -- '-fprofile-generate=$_pgo_dir' "$pkgbuild" ||
+    fail "wlroots variant has no generate phase"
+grep -Fq -- '-fprofile-use=$_pgo_dir' "$pkgbuild" ||
+    fail "wlroots variant has no use phase"
+grep -Fq -- '-Dbackends=drm,libinput,x11' "$pkgbuild" ||
+    fail "wlroots variant does not keep the release backends"
+grep -Fq -- '-Drenderers=gles2,vulkan' "$pkgbuild" ||
+    fail "wlroots variant does not keep the release renderers"
+grep -Fq 'refusing to ship wlroots0.20-pgo-umbriel' "$pkgbuild" ||
+    fail "wlroots variant has no fail-closed thin-profile guard"
+
+last=$(last_package_statement "$pkgbuild")
+[[ $last == *'verify_no_profile_instrumentation "$pkgdir" "$srcdir/pgo-profiles"'* ]] ||
+    fail "wlroots variant's final package statement is not the PGO payload gate"
+
+# ─── topology ───────────────────────────────────────────────────────────────
+topology=$root/config/topology.conf
+grep -Fq 'noctalia-pgo-umbriel-git|packages/git/noctalia-pgo-umbriel-git|app|' "$topology" ||
+    fail "topology has no noctalia-pgo-umbriel-git record"
+grep -Fq 'noctalia-pgo-niri-git|packages/git/noctalia-pgo-niri-git|app|' "$topology" ||
+    fail "topology has no noctalia-pgo-niri-git record"
+grep -Fq 'noctalia-pgo-hyprland-git|packages/git/noctalia-pgo-hyprland-git|app|' "$topology" ||
+    fail "topology has no noctalia-pgo-hyprland-git record"
+grep -Fq 'wlroots0.20-pgo-umbriel|packages/stable/wlroots0.20-pgo-umbriel|stable|' "$topology" ||
+    fail "topology has no wlroots0.20-pgo-umbriel record"
+grep -Eq '^noctalia-git\|.*\|app\|.*,sway(,|\|)' "$topology" &&
+    fail "noctalia-git still has a sway build-order edge"
+grep -Eq '^noctalia-git\|.*\|app\|.*,dbus(,|\|)' "$topology" &&
+    fail "noctalia-git still has a dbus build-order edge"
+
+printf 'noctalia-pgo fixture: PASS\n'

@@ -41,6 +41,8 @@ GIT_CONFIG_COUNT=0 makepkg -f --dir packages/core/gsa-pm     # engine bootstrap
 
 `source "$startdir/../../../lib/pgo.sh"` at top level and put `verify_no_profile_instrumentation "$pkgdir"` as the **last** statement of every `package*()` (fatal `exit 1`). Thresholds are per-recipe `local` variables, never a module knob. Phase 2 re-runs the configure, not only the build.
 
+A profile is only valid for the workload it was trained on. A compositor-dependent hot path gets a compositor-scoped variant (`pgo_train_noctalia_compositor`, `pgo_train_umbriel`) named `-pgo-<workload>`, with versioned `provides` and `conflicts` against the base recipe; the base recipe builds plain LTO.
+
 ## Fixtures
 
 `tests/*.sh` are discovered (a new one needs no runner edit), `$TMPDIR`-scoped, non-mutating and parallel-safe (`GSA_BUILD_DIR` per fixture), using `tests/lib/{fixture-lib,rr-v2}.bash` and `GSA_FAKE_*` stubs. Assert on builder output and decision rows (`--install-decide`), never rendered prose. A stub must scan argv rather than match option positions, and a fixture must never hardcode a value the recipe already owns.

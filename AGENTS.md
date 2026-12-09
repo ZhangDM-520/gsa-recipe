@@ -98,6 +98,7 @@ The engine owns the compiler line: generated `makepkg --config` composites over 
 - **Never append a baseline flag** (`-O3`, `-march`, `-mtune`, `-pipe`, `-fno-plt`, `-fuse-ld=mold`, LTO/RELRO). Removing a shipped flag is a substitution — `CFLAGS=${CFLAGS/-fno-math-errno/}` — never a re-assignment; the one level change is `${CFLAGS/-Ofast/-O3}` for a fast-math victim.
 - **LTO per family**: meson `-Db_lto=true`; PGO phase 1 `false` → phase 2 `true`; `options=(!lto)` where the link breaks; `!lto` on `llvm-git`/`rust-git` only to neutralize makepkg's `LTOFLAGS` while upstream keeps its own.
 - **PGO is one shared gate**: `source "$startdir/../../../lib/pgo.sh"` at top level and `verify_no_profile_instrumentation "$pkgdir"` LAST in every `package*()` (fatal `exit 1`); thresholds are per-recipe `local`s (`pgo_min_gcda`/`pgo_min_profraw`/`pgo_min_samples`), never a module knob.
+- **A profile is scoped to its workload**: when the hot path depends on the host compositor, train in a compositor-scoped recipe (`pgo_train_noctalia_compositor` / `pgo_train_umbriel` in `lib/pgo.sh`) and ship it as a transparent `-pgo-<workload>` variant with versioned `provides` and `conflicts` against the base recipe — never let one workload's profile masquerade as universal.
 - **Named exceptions**: `rust-git`, Zen (`--enable-optimize=-O3`), `gcc-snapshot` (`STAGE*_CFLAGS=-O2`), `qt5-base-git`, Electron/JavaScript (`!strip !debug !lto`), `texlive-texmf` (`arch=(any)`, optimized by trimming).
 
 ## 5 · Pitfalls

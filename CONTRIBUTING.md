@@ -165,7 +165,12 @@ Trim packaging to the maintained target:
   never copy its implementation; a new PGO family earns a fixture and extends
   the module when its leak shapes are new (the 2026-09-28 C-autotools and Go
   flavors needed no module change) — and the engine's fail-closed payload
-  check at the install seam does not make the call optional; and
+  check at the install seam does not make the call optional; a profile is
+  only representative of the workload that produced it, so a
+  compositor-dependent hot path ships as a `-pgo-<workload>` variant
+  (`noctalia-pgo-{umbriel,niri,hyprland}-git`, `wlroots0.20-pgo-umbriel`)
+  with versioned `provides` and a `conflicts` entry against the base
+  recipe, which itself stays plain LTO; and
 - never use invalid `options` such as `!check` or `autodeps` to paper over a
   recipe problem.
 
