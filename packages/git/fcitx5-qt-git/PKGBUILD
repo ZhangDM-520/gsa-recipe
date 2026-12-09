@@ -8,15 +8,26 @@ pkgbase=$_pkgname-git
 # monster AUR build) — no qt4 apps on this system need an im module.
 pkgname=(fcitx5-qt5-git fcitx5-qt6-git)
 pkgver=5.1.16.r1.g0285a5d
-pkgrel=1
+pkgrel=2
 pkgdesc="Fcitx Qt Library"
 arch=('x86_64')
 url="https://github.com/fcitx/fcitx5-qt"
 license=('LGPL-2.1-or-later')
 depends=('fcitx5-git')
 makedepends=('extra-cmake-modules' 'git' 'qt5-base' 'qt6-base' 'qt6-wayland' 'ninja')
-source=("git+$url.git#commit=0285a5d18367d8f3af80dab7e4819d5555982340")
-sha512sums=('SKIP')
+source=("git+$url.git#commit=0285a5d18367d8f3af80dab7e4819d5555982340"
+        "qt6-context-menu-primary-keyboard.patch")
+sha512sums=('SKIP'
+            '2645d41181ced11f9666603f830a0b37eba354640085fbbaeb5538c3b62ffc0afc002a9f43f7aba1e22756cb9ccca89d7c68ac2d2c83ead6dc8f5f3ecaccb09a')
+
+prepare() {
+  # house: qtbase 6.13-dev replaced handleContextMenuEvent's bool 2nd arg with
+  # the source QInputDevice (canonical call: QInputDevice::primaryKeyboard() in
+  # qtbase's own qxcbkeyboard.cpp — the code this file was copied from). The
+  # qt5/qt6 directories share this file via symlink, so the call is
+  # QT_VERSION-guarded (Qt 5 has no QInputDevice).
+  patch -Np1 -d "$_pkgname" -i "$srcdir/qt6-context-menu-primary-keyboard.patch"
+}
 
 pkgver() {
   cd $_pkgname
