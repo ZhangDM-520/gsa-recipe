@@ -3,7 +3,7 @@
 
 pkgname=tomlplusplus
 pkgver=3.5.1
-pkgrel=1.1
+pkgrel=1.2
 pkgdesc="TOML config file parser and serializer for C++17"
 arch=(x86_64)
 url="https://marzer.github.io/tomlplusplus/"
@@ -23,7 +23,9 @@ sha512sums=('a06b9c28559e34baf75d58457ef7b65ef092aee2240374b5abfe9c30ee64f5801ec
 b2sums=('4bd6e314ab24d941e0a3d731d9118a52eb80bea119a8cf05109ff85ee67b9e14f8627fd3e2bc2ff79e8b51e09439a4dc53612ff50c52a4a5aeb22b72de1ed58d')
 
 build() {
-  arch-meson $pkgname-$pkgver build
+  # Ship the shared library, not only the headers: stock consumers
+  # (hyprcursor/hyprland) depend on libtomlplusplus.so=<n>-64.
+  arch-meson $pkgname-$pkgver build -Dbuild_lib=true
   ninja -C build
 }
 
