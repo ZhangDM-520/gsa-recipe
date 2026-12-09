@@ -1,6 +1,6 @@
 pkgbase = rust-bindgen-git
 	pkgdesc = Automatically generates Rust FFI bindings to C (and some C++) libraries
-	pkgver = 0.73.2.r23.gbb8bd1b0
+	pkgver = 0.73.2.r27.g0d213bc3
 	pkgrel = 1
 	url = https://github.com/rust-lang-nursery/rust-bindgen
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = rust-bindgen-git
 	depends = glibc
 	depends = libgcc
 	depends = clang
-	provides = rust-bindgen=0.73.2.r23.gbb8bd1b0
+	provides = rust-bindgen=0.73.2.r27.g0d213bc3
 	conflicts = rust-bindgen
-	source = git+https://github.com/rust-lang-nursery/rust-bindgen.git#commit=bb8bd1b0211752477707f0084f92c2af526eba89
+	source = git+https://github.com/rust-lang-nursery/rust-bindgen.git#commit=0d213bc3dbad03e27fe729b7fb1bb5c77cffda1d
 	sha512sums = SKIP
 
 pkgname = rust-bindgen-git

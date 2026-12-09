@@ -5,8 +5,8 @@
 # Contributor: Maciek Marciniak <mm2pl at kotmisia.pl>
 
 pkgname=obs-studio
-pkgver=33.0.1
-pkgrel=2
+pkgver=33.0.3
+pkgrel=1.2
 pkgdesc="Free, open source software for live streaming and recording"
 arch=('x86_64')
 url="https://obsproject.com"
@@ -20,7 +20,7 @@ depends=('ffmpeg' 'jansson' 'libxinerama' 'libxkbcommon-x11' 'mbedtls3' 'rnnoise
          'libdatachannel' 'uthash' 'simde' 'qrcodegencpp-cmake' 'python' 'luajit'
          'libfdk-aac' 'libfdk-aac.so')
 # trim: cef dropped together with the obs-studio-plugin-browser split output
-makedepends=('cmake' 'libfdk-aac' 'x264' 'swig' 'sndio' 'nlohmann-json'
+makedepends=('cmake' 'clang' 'libfdk-aac' 'x264' 'swig' 'sndio' 'nlohmann-json'
              'ffnvcodec-headers' 'websocketpp' 'asio' 'extra-cmake-modules'
              'git')
 source=(
@@ -31,7 +31,7 @@ source=(
   "obs-studio-ffmpeg-snapshot-version.patch"
   "obspython-swig-genex.patch"
 )
-sha256sums=('146e64de76ee79a8bc9155a7eb33886ab7b9b3a3de0f275a7ba3ff75ceb2ac74'
+sha256sums=('00e29d0f4f9f43118740ee427068cd31b0314e88da2088f92e115fadbcfb3149'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -70,6 +70,15 @@ prepare() {
 
 build() {
 
+  # house: clang thin-LTO codegen emits local-exec TLS (TPOFF32) for the
+  # libobs DSO's TU-internal thread_local and mold refuses the .so link
+  # ("recompile with -fPIC"); -fno-lto + IPO OFF kills the LTO codegen path
+  # (qt6-base-git precedent). Red = run 21's exact link failure, green = the
+  # recipe build. Drop when the toolchain's LTO TLS model is fixed.
+  CFLAGS+=" -fno-lto"
+  CXXFLAGS+=" -fno-lto"
+  LDFLAGS+=" -fno-lto"
+
   local cmake_options=(
     -B build
     -S $pkgname
@@ -100,6 +109,7 @@ build() {
     # outputs embed a libpython the payload cannot ship (JOURNAL 2026-10-10)
     -DPython_EXECUTABLE=/usr/bin/python
     -DPython3_EXECUTABLE=/usr/bin/python
+    -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
     -Wno-dev
   )
   cmake "${cmake_options[@]}"

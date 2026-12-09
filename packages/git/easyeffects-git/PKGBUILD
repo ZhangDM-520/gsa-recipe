@@ -9,7 +9,7 @@ source "$startdir/../../../lib/pgo.sh"
 
 pkgname=easyeffects-git
 pkgver=8.3.0.r242.g7e314dc53
-pkgrel=1
+pkgrel=2
 pkgdesc='Audio Effects for PipeWire applications'
 arch=(x86_64 i686 arm armv6h armv7h aarch64)
 url='https://github.com/wwmm/easyeffects'
@@ -21,6 +21,11 @@ depends=(
   'kiconthemes'
   'kirigami'
   'kirigami-addons'
+  # house KF6Kirigami 6.32's config find_dependency(OpenMP): the clang lane
+  # needs an OpenMP runtime (house llvm-git ships none; stock openmp — its
+  # llvm-libs dep is satisfied by llvm-libs-git). Package-name dep only:
+  # stock openmp carries no libomp.so soname provide (Provides: None).
+  'openmp'
   'libbs2b'
   'libebur128'
   'libmysofa'
@@ -38,7 +43,7 @@ depends=(
   'webrtc-audio-processing'
   'zita-convolver'
 )
-makedepends=('appstream' 'cmake' 'extra-cmake-modules' 'git' 'intltool' 'ladspa' 'ninja')
+makedepends=('appstream' 'cmake' 'extra-cmake-modules' 'git' 'intltool' 'ladspa' 'ninja' 'openmp')
 optdepends=(
   'breeze: KDE breeze style'
   'calf: exciter, bass enhancer and others'
@@ -60,6 +65,14 @@ pkgver() {
 
 build() {
   # ── Phase 1: instrumented build (LTO stripped — keeps flags predictable) ──
+  # PGO dialect is LLVM's (topology toolchain=clang; the GCC-17 IPA inline pass
+  # segvs on this recipe's generated easyeffects_db_* TUs — the ICE class's
+  # clang remedy). Profiles accumulate as .profraw per process (%m-%p) and are
+  # merged with llvm-profdata for phase 2's -fprofile-instr-use. The payload
+  # gate (lib/pgo.sh) is dialect-aware and stays the fail-closed backstop.
+  local profdir="$srcdir/ee-pgo-profile"
+  mkdir -p "$profdir"
+  export LLVM_PROFILE_FILE="$profdir/default-%m-%p.profraw"
   local gen_cflags gen_cxxflags gen_ldflags
   gen_cflags=$(sed 's/-flto[^ ]*//g' <<< "$CFLAGS")
   gen_cxxflags=$(sed 's/-flto[^ ]*//g' <<< "$CXXFLAGS")
@@ -68,10 +81,11 @@ build() {
   cmake -B build -S "${pkgname%%-git}" -G Ninja -W no-dev \
     -D CMAKE_BUILD_TYPE=None \
     -D CMAKE_INSTALL_PREFIX=/usr \
-    -D CMAKE_C_FLAGS="$gen_cflags -fprofile-generate -fprofile-update=atomic" \
-    -D CMAKE_CXX_FLAGS="$gen_cxxflags -fprofile-generate -fprofile-update=atomic" \
-    -D CMAKE_EXE_LINKER_FLAGS="$gen_ldflags -fprofile-generate" \
-    -D CMAKE_SHARED_LINKER_FLAGS="$gen_ldflags -fprofile-generate"
+    -D BUILD_TESTING=OFF \
+    -D CMAKE_C_FLAGS="$gen_cflags -fprofile-instr-generate" \
+    -D CMAKE_CXX_FLAGS="$gen_cxxflags -fprofile-instr-generate" \
+    -D CMAKE_EXE_LINKER_FLAGS="$gen_ldflags -fprofile-instr-generate" \
+    -D CMAKE_SHARED_LINKER_FLAGS="$gen_ldflags -fprofile-instr-generate"
   cmake --build build
 
   local ee_bin
@@ -85,7 +99,7 @@ build() {
   #    private pipewire + wireplumber inside a dbus-run-session with sandboxed
   #    XDG dirs. CLI paths are exercised, then the primary instance is shut
   #    down cleanly via its local server ("easyeffects --quit") so atexit
-  #    handlers flush the .gcda files (SIGKILL/SIGTERM/SIGINT all skip the
+  #    handlers flush the .profraw files (SIGKILL/SIGTERM/SIGINT all skip the
   #    flush → never rely on signals). Cleanup is PID-scoped ONLY — never
   #    pkill by process name (would kill the user's real session daemons). ──
   local tdir=/tmp/ee-pgo-trainer
@@ -139,22 +153,24 @@ TRAINER
   # scratch tree being perfectly clean, so teardown must not fail the build.
   rm -rf "$tdir" /tmp/ee-trainer.sh /tmp/ee-trainer.log 2>/dev/null || true
 
-  local gcda_count
-  gcda_count=$(find build -name '*.gcda' | wc -l)
-  if [[ $gcda_count -eq 0 ]]; then
+  local prof_count
+  prof_count=$(find "$profdir" -name '*.profraw' | wc -l)
+  if [[ $prof_count -eq 0 ]]; then
     echo "Warning: No profile data generated, skipping PGO"
     return 0
   fi
-  echo "Profile data generated: $gcda_count .gcda files"
+  # Merge the per-process .profraw set into the one profile phase 2 consumes.
+  llvm-profdata merge -o "$profdir/merged.profdata" "$profdir"/*.profraw
+  echo "Profile data generated: $prof_count .profraw files"
 
-  # ── Phase 2: profile-use + LTO (fresh configure; -Wno-error guards GCC
-  #    profile-vs-codegen drift diagnostics) ──
+  # ── Phase 2: profile-instr-use + LTO (fresh configure) ──
   rm -rf build
   cmake -B build -S "${pkgname%%-git}" -G Ninja -W no-dev \
     -D CMAKE_BUILD_TYPE=None \
     -D CMAKE_INSTALL_PREFIX=/usr \
-    -D CMAKE_C_FLAGS="$CFLAGS -fprofile-use -Wno-error=coverage-mismatch" \
-    -D CMAKE_CXX_FLAGS="$CXXFLAGS -fprofile-use -Wno-error=coverage-mismatch -Wno-error=format-overflow" \
+    -D BUILD_TESTING=OFF \
+    -D CMAKE_C_FLAGS="$CFLAGS -fprofile-instr-use=$profdir/merged.profdata" \
+    -D CMAKE_CXX_FLAGS="$CXXFLAGS -fprofile-instr-use=$profdir/merged.profdata" \
     -D CMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
     -D CMAKE_SHARED_LINKER_FLAGS="$LDFLAGS"
   cmake --build build

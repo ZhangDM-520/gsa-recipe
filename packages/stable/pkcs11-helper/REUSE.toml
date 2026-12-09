@@ -24,6 +24,7 @@ SPDX-License-Identifier = "0BSD"
 [[annotations]]
 path = [
     "0001-nss-use-nss-pkcs11-h.patch",
+    "pkcs11-helper-openssl-4-asn1-accessors.patch",
 ]
 SPDX-FileCopyrightText = "pkcs11-helper contributors"
 SPDX-License-Identifier = "GPL-2.0-only"

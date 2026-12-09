@@ -8,12 +8,12 @@ pkgbase=qt6-base-git
 pkgname=(qt6-base-git
          qt6-xcb-private-headers-git)
 pkgver=6.12.0_r82007.g2beefb38db9
-pkgrel=1
+pkgrel=4
 arch=($CARCH)
 url='https://www.qt.io'
 license=(GPL3 LGPL3 FDL custom)
 pkgdesc='A cross-platform application and UI framework'
-makedepends=(git alsa-lib cmake cups git gst-plugins-base-libs libpulse ninja xmlstarlet)
+makedepends=(git alsa-lib clang cmake cups git gst-plugins-base-libs libpulse ninja xmlstarlet)
 # Trimmed 2026-09-04: freetds/libfbclient/mariadb-libs/postgresql/unixodbc
 # (SQL server drivers — sqlite is the only DB used here) and gtk3 (GTK
 # platform plugin is dead weight under niri; wayland/xcb plugins cover it).
@@ -25,8 +25,10 @@ optdepends=('gdk-pixbuf2: GTK platform plugin'
             'perl: for syncqt'
             'qt6-wayland: to run Qt6 applications in a Wayland session')
 groups=(qt6-git)
-source=(git+https://code.qt.io/qt/qtbase.git#branch=dev)
-sha256sums=('SKIP')
+source=(git+https://code.qt.io/qt/qtbase.git#branch=dev
+        qjsoncbor-gcc17-inline-ice.patch)
+sha256sums=('SKIP'
+            '458cf7f5757b4405addd35293575e373ea3543b8ca51c7bcdae16206a6017ef5')
 
 pkgver() {
   cd qtbase
@@ -34,7 +36,31 @@ pkgver() {
   echo "${_ver}_r$(git rev-list --count HEAD).g$(git rev-parse --short HEAD)"
 }
 
+prepare() {
+  cd qtbase
+  # GCC 17 (experimental 20261206) ICE: the IPA inline pass segfaults on
+  # convertToJson' constprop clone while compiling qjsoncbor.cpp (-O2/-O3;
+  # -fno-lto and -fno-ipa-pta do NOT help, -fno-inline does). The source-level
+  # pragma disables inlining for that one TU, covering every target that
+  # compiles it (Core x2 + Bootstrap). Red->green verified on the exact failing
+  # command line. Drop when the toolchain's inliner is fixed.
+  grep -q 'GCC optimize ("no-inline")' src/corelib/serialization/qjsoncbor.cpp || \
+    patch -p1 < ../qjsoncbor-gcc17-inline-ice.patch
+}
+
 build() {
+  # GCC 17 (experimental 20261206) inliner/IPA ICE class: qjsoncbor.cpp
+  # (inline), the LTO WPA link (inline_call), then qmetaobject.cpp (inline)
+  # and qtextstream.cpp (sra) — random passes, random TUs, no OOM, reproduced
+  # standalone. Remedy at the right level: topology.conf `toolchain=clang`
+  # sends this recipe down the clang lane (the engine exports CC/CXX; §L
+  # compiler selection). Keepers while the house GCC is unfixed:
+  #   - qjsoncbor-gcc17-inline-ice.patch (TU-scoped; inert under clang)
+  #   - -fno-lto + IPO OFF (kills the LTO-WPA surface; codegen mode only)
+  # Drop all of it when the toolchain's optimizer is fixed.
+  CFLAGS+=" -fno-lto"
+  CXXFLAGS+=" -fno-lto"
+  LDFLAGS+=" -fno-lto"
 
   cmake -B build -S qtbase -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
@@ -60,7 +86,7 @@ build() {
     -DFEATURE_sql_tds=OFF \
     -DFEATURE_system_xcb_xinput=ON \
     -DFEATURE_no_direct_extern_access=ON \
-    -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
+    -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
     -DCMAKE_MESSAGE_LOG_LEVEL=STATUS
   cmake --build build
 }

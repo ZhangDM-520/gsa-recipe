@@ -3,8 +3,8 @@
 # Contributor: Tom Newsom <Jeepster.gmx.co.uk>
 
 pkgname=imlib2
-pkgver=1.12.7
-pkgrel=3.1
+pkgver=1.13.0
+pkgrel=2.1
 pkgdesc='Library that does image file loading and saving as well as rendering, manipulation, arbitrary polygon support'
 url='https://sourceforge.net/projects/enlightenment/'
 arch=('x86_64')
@@ -20,7 +20,7 @@ depends=('bzip2' 'cairo' 'freetype2' 'giflib' 'glib2'
 optdepends=('libwebp: WEBP loader')
 provides=('libImlib2.so')
 source=("${pkgname}::git+https://git.enlightenment.org/old/legacy-imlib2.git#tag=v${pkgver}")
-sha512sums=('47a77967bdd96b779794c4b35947984dfa0890e646e20a2c6498e73f40a95025de09513ef730fe5ff92a4c0556ab36e54e6c8e588f2a6844e0a6e3ffc228f01e')
+sha512sums=('848fd1743ade5d6e40432d3dc7d91a2fe4a2740f783632ad376dfb2de5be163d10e866ebeb373e842a665280caca0601ddc007d8ef8f4db71bdf8509151d2e8d')
 
 prepare() {
   cd "${pkgname}"

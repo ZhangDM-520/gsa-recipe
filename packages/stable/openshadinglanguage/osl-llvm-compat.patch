@@ -1,6 +1,6 @@
 diff -ruN a/src/cmake/externalpackages.cmake b/src/cmake/externalpackages.cmake
 --- a/src/cmake/externalpackages.cmake	2026-09-08 00:59:49.000000000 +0800
-+++ b/src/cmake/externalpackages.cmake	2026-10-31 06:29:23.694418393 +0800
++++ b/src/cmake/externalpackages.cmake	2026-11-25 20:04:33.915972699 +0800
 @@ -58,7 +58,7 @@
  # LLVM library setup
  checked_find_package (LLVM REQUIRED
@@ -12,7 +12,7 @@ diff -ruN a/src/cmake/externalpackages.cmake b/src/cmake/externalpackages.cmake
  # ensure include directory is added (in case of non-standard locations
 diff -ruN a/src/liboslexec/llvm_passes.h b/src/liboslexec/llvm_passes.h
 --- a/src/liboslexec/llvm_passes.h	2026-09-08 00:59:49.000000000 +0800
-+++ b/src/liboslexec/llvm_passes.h	2026-10-31 06:29:23.694592339 +0800
++++ b/src/liboslexec/llvm_passes.h	2026-11-25 20:04:33.916166766 +0800
 @@ -380,7 +380,7 @@
  // New pass manager adapter
  template<int WidthT>
@@ -24,7 +24,7 @@ diff -ruN a/src/liboslexec/llvm_passes.h b/src/liboslexec/llvm_passes.h
  
 diff -ruN a/src/liboslexec/llvm_util.cpp b/src/liboslexec/llvm_util.cpp
 --- a/src/liboslexec/llvm_util.cpp	2026-09-08 00:59:49.000000000 +0800
-+++ b/src/liboslexec/llvm_util.cpp	2026-10-31 06:29:23.698199832 +0800
++++ b/src/liboslexec/llvm_util.cpp	2026-11-25 20:05:18.156134493 +0800
 @@ -1545,8 +1545,18 @@
      // faster). Since we call the option "jit_fma", we interpret that as
      // switching between Strict and Standard. We will need some other control
@@ -122,6 +122,69 @@ diff -ruN a/src/liboslexec/llvm_util.cpp b/src/liboslexec/llvm_util.cpp
  
      if (target_host) {
          llvm::Triple ModuleTriple(module()->getTargetTriple());
+@@ -2017,7 +2062,7 @@
+         llvm::ModulePassManager& mpm = m_new_pass_manager->module_pass_manager;
+ 
+         // The least we would want to do
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+         mpm.addPass(
+             llvm::createModuleToFunctionPassAdaptor(llvm::SimplifyCFGPass()));
+         mpm.addPass(llvm::GlobalDCEPass());
+@@ -2027,7 +2072,7 @@
+         llvm::ModulePassManager& mpm = m_new_pass_manager->module_pass_manager;
+ 
+ #if 0  // PRETTY_GOOD_KEEP_AS_REF
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+         mpm.addPass(
+             llvm::createModuleToFunctionPassAdaptor(llvm::SimplifyCFGPass()));
+         mpm.addPass(llvm::GlobalDCEPass());
+@@ -2068,7 +2113,7 @@
+         mpm.addPass(llvm::GlobalDCEPass());
+         mpm.addPass(llvm::ConstantMergePass());
+ #else
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+         mpm.addPass(
+             llvm::createModuleToFunctionPassAdaptor(llvm::SimplifyCFGPass()));
+         mpm.addPass(llvm::GlobalDCEPass());
+@@ -2217,7 +2262,7 @@
+         mpm.addPass(llvm::createModuleToPostOrderCGSCCPassAdaptor(
+             llvm::PostOrderFunctionAttrsPass()));
+         mpm.addPass(llvm::ReversePostOrderFunctionAttrsPass());
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+ 
+         {
+             llvm::FunctionPassManager fpm;
+@@ -2249,7 +2294,7 @@
+                 llvm::createModuleToFunctionPassAdaptor(std::move(fpm)));
+         }
+ 
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+         mpm.addPass(llvm::IPSCCPPass());
+         mpm.addPass(llvm::DeadArgumentEliminationPass());
+ 
+@@ -2262,7 +2307,7 @@
+                 llvm::createModuleToFunctionPassAdaptor(std::move(fpm)));
+         }
+ 
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+ 
+ #if OSL_LLVM_VERSION < 150
+         mpm.addPass(llvm::createModuleToPostOrderCGSCCPassAdaptor(
+@@ -2319,7 +2364,7 @@
+                 llvm::createModuleToFunctionPassAdaptor(std::move(fpm)));
+         }
+ 
+-        mpm.addPass(llvm::ModuleInlinerWrapperPass());
++        mpm.addPass(llvm::ModuleInlinerWrapperPass(llvm::getInlineParams(context())));
+         mpm.addPass(llvm::createModuleToFunctionPassAdaptor(llvm::ADCEPass()));
+         mpm.addPass(llvm::StripDeadPrototypesPass());
+         mpm.addPass(llvm::GlobalDCEPass());
 @@ -2336,7 +2381,7 @@
              case 16: {
                  // MUST BE THE FINAL PASS!

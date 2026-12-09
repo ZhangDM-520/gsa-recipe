@@ -1,0 +1,77 @@
+pkgname=flclash-git
+pkgver=0.9.5.r0.gdeba70d8
+pkgrel=1
+pkgdesc='Flutter desktop proxy client with a Clash.Meta core'
+arch=('x86_64')
+url='https://github.com/concord-net/FlClash'
+license=('GPL-3.0-only')
+depends=('gcc-libs' 'glibc' 'gtk3' 'libsecret' 'libx11')
+makedepends=('clang' 'cmake' 'curl' 'git' 'go>=1.27' 'ninja' 'rust>=1.99' 'unzip' 'zip')
+optdepends=('polkit: authorize installation of the optional TUN helper')
+provides=("flclash=$pkgver")
+conflicts=('flclash' 'flclash-bin')
+# The helper validates the packaged Go core against its build-time hash.
+options=('!strip' '!debug')
+
+# Match the Flutter SDK and embedded CA bundle used by upstream Linux CI.
+_flutterver=3.50.1
+_ca_bundle=cacert-2026-09-25.pem
+source=("FlClash::git+$url.git"
+        'Clash.Meta::git+https://github.com/chen08209/Clash.Meta.git'
+        'prism_ui::git+https://github.com/chen08209/prism_ui.git'
+        "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_flutterver}-stable.tar.xz"
+        "https://curl.se/ca/$_ca_bundle"
+        'flclash.desktop'
+        'rustup')
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP'
+            '4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678'
+            'a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505'
+            'a8fbb3174c772e3e207e8e882ecd3882c6c3a32fe406c11a84d01fcb1617bbd1'
+            '0bde11f8ac54881056013c64db0d8817f15837bd0b27fc2b302830035ed77a7c')
+
+pkgver() {
+  cd "$srcdir/FlClash"
+  git describe --tags --long --abbrev=8 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-(g[0-9a-f]+)$/.r\1.\2/; s/-/./g'
+}
+
+prepare() {
+  cd "$srcdir/FlClash"
+  # Fetch over HTTPS via makepkg and check out the exact upstream gitlinks.
+  git submodule init
+  git config submodule.core/Clash.Meta.url "$srcdir/Clash.Meta"
+  git config submodule.plugins/prism_ui.url "$srcdir/prism_ui"
+  git -c protocol.file.allow=always submodule update --checkout
+  install -m644 "$srcdir/$_ca_bundle" core/Clash.Meta/component/ca/ca-certificates.crt
+  # path_provider_android brings in an optional JNI plugin on Linux.
+  # Keep the bundle independent of any JDK present on the build host.
+  sed -i '/^include(flutter\/generated_plugins\.cmake)$/i set(CMAKE_DISABLE_FIND_PACKAGE_JNI TRUE)' linux/CMakeLists.txt
+  grep -qx "set(CMAKE_DISABLE_FIND_PACKAGE_JNI TRUE)" linux/CMakeLists.txt
+}
+
+build() {
+  cd "$srcdir/FlClash"
+  install -Dm755 "$srcdir/rustup" "$srcdir/rust-tools/rustup"
+
+  export PATH="$srcdir/rust-tools:$srcdir/flutter/bin:$PATH"
+  export PUB_CACHE="$srcdir/pub-cache"
+  export CI=true FLUTTER_SUPPRESS_ANALYTICS=true GOTOOLCHAIN=local
+  export CMAKE_POLICY_VERSION_MINIMUM=3.5
+  flutter pub get --enforce-lockfile
+  # Flutter's build hooks also produce FlClashCore and FlClashHelperService.
+  flutter build linux --release --no-pub
+}
+
+package() {
+  cd "$srcdir/FlClash"
+  local bundle=build/linux/x64/release/bundle
+  install -d "$pkgdir/opt/flclash" "$pkgdir/usr/bin"
+  cp -a "$bundle/." "$pkgdir/opt/flclash/"
+  # The helper checks that its installation directory is not writable by users.
+  chmod -R u=rwX,go=rX "$pkgdir/opt/flclash"
+  ln -s /opt/flclash/FlClash "$pkgdir/usr/bin/flclash"
+  install -Dm644 "$srcdir/flclash.desktop" "$pkgdir/usr/share/applications/flclash.desktop"
+  install -Dm644 assets/images/icon.png "$pkgdir/usr/share/icons/hicolor/550x550/apps/flclash.png"
+}

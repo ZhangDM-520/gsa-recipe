@@ -2,7 +2,7 @@
 
 pkgname=groff
 pkgver=1.24.2
-pkgrel=1.1
+pkgrel=1.2
 pkgdesc='GNU troff text-formatting system'
 arch=('x86_64')
 url='https://www.gnu.org/software/groff/groff.html'
@@ -64,7 +64,15 @@ build() {
     --without-urw-fonts
   # Stock `!makeflags` is load-bearing: groff's recursive make is not
   # parallel-safe, so GSA_BUILD_JOBS is deliberately not applied here.
-  make
+  # -o doc/groff.{dvi,pdf}: `all` builds the Texinfo manual through
+  # texi2dvi (all: $(GROFF_DVI) $(GROFF_PDF)); in a clean chroot texi2dvi
+  # is absent and Automake's missing wrapper fakes success, but on a host
+  # with texlive-bin the rule runs for real and needs texlive-latex fonts
+  # (lcircle10) for outputs options=(!docs) drops anyway (run 7 wall).
+  # Marking the two goals old reproduces the chroot outcome: neither is
+  # built and neither is installed (install-dvi/pdf-local hook only the
+  # explicit install-dvi/install-pdf targets).
+  make -o doc/groff.dvi -o doc/groff.pdf
 }
 
 check() {

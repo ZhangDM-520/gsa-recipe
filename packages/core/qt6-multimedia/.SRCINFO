@@ -1,6 +1,6 @@
 pkgbase = qt6-multimedia
 	pkgdesc = Classes for audio, video, radio and camera functionality
-	pkgver = 6.13.0_r9875.g99eda9976
+	pkgver = 6.13.0_r10114.gd47e5cc40
 	pkgrel = 2
 	url = https://www.qt.io
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = qt6-multimedia
 	depends = libstdc++
 	depends = pipewire
 	depends = qt6-base
-	source = git+https://code.qt.io/qt/qtmultimedia#commit=768f25e829f5ecbac1cf963f6b66dd9938473567
+	source = git+https://code.qt.io/qt/qtmultimedia#commit=d47e5cc4017ca3c95c334ee16901cb1dc4ff2b14
 	sha256sums = SKIP
 
 pkgname = qt6-multimedia

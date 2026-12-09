@@ -4,7 +4,7 @@
 
 pkgname=xmlsec
 pkgver=1.3.13
-pkgrel=2.1
+pkgrel=2.2
 pkgdesc="XML Security Library is a C library based on LibXML2"
 license=(MIT)
 arch=('x86_64')
@@ -21,10 +21,17 @@ sha256sums=('7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5')
 
 build() {
   cd ${pkgname}1-${pkgver}
+  # GCC 17 C23 diagnostics changed wording; autoconf's undeclared-builtins
+  # probe can no longer pattern-match and aborts. The compiler does error
+  # on undeclared functions — the probe's own premise — so record it.
   ./configure --prefix=/usr \
     --disable-static \
     --enable-files \
-    --disable-ripemd160
+    --disable-ripemd160 \
+    ac_cv_c_undeclared_builtin_options='none needed'
+  # makepkg CFLAGS already defines _FORTIFY_SOURCE=3; xmlsec's hardening pass
+  # appends its own =2, a redefinition error. Strip only the duplicate define.
+  find . -name Makefile -exec sed -i 's/ -D_FORTIFY_SOURCE=2//g' {} +
   sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
   make
 }

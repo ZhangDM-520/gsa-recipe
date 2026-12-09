@@ -14,8 +14,8 @@
 
 pkgname=libssh2-git
 _pkgname=libssh2
-pkgver=1.11.1.r1137.g6125bfe5
-pkgrel=1
+pkgver=1.11.1.r1141.ge75fa9a5
+pkgrel=2
 pkgdesc="A library implementing the SSH2 protocol as defined by Internet Drafts (git build)"
 arch=('x86_64')
 url="https://www.libssh2.org/"
@@ -28,7 +28,7 @@ conflicts=('libssh2')
 # no pinned tag to verify — fingerprint kept for documentation only, taken
 # from the stock Arch PKGBUILD (upstream-published release signer).
 validpgpkeys=('27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2')   # Daniel Stenberg
-source=("git+https://github.com/libssh2/${_pkgname}.git#commit=6125bfe552b3a8c7340c2fb3b82cdf65b0e16f9d")
+source=("git+https://github.com/libssh2/${_pkgname}.git#commit=e75fa9a539d21e82d4920c126662e36984e97d61")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -53,4 +53,15 @@ package() {
 
   make DESTDIR="$pkgdir" install
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+
+  # pkg-config metadata must carry a release-form version: rust's vendored
+  # libssh2-sys semver-parses `pkg-config --modversion libssh2` and panics
+  # on the in-tree "_DEV" stamp ("unexpected character '_' after patch
+  # version number" — rust-git build-failed, run 9). The _DEV suffix is
+  # upstream's SSH-BANNER convention, stripped at release by maketgz; the
+  # header macro keeps it (banner semantics), the .pc carries the release
+  # version it stands for. Idempotent over a warm $srcdir (rule 70 class).
+  sed -i 's/^\(Version: [0-9][0-9.]*\)_DEV$/\1/' \
+    "$pkgdir/usr/lib/pkgconfig/libssh2.pc"
+  grep -q '^Version: [0-9][0-9.]*$' "$pkgdir/usr/lib/pkgconfig/libssh2.pc"
 }

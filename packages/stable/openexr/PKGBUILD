@@ -1,7 +1,7 @@
 # Maintainer: Tobias Powalowski <tpowa@archlinux.org>
 
 pkgname=openexr
-pkgver=3.5.4
+pkgver=3.5.5
 pkgrel=1.1
 pkgdesc='A high dynamic-range image file format library'
 url='https://www.openexr.com/'
@@ -21,7 +21,7 @@ makedepends=(cmake
 provides=('libIex-3_5.so' 'libIlmThread-3_5.so' 'libOpenEXR-3_5.so' 'libOpenEXRCore-3_5.so' 'libOpenEXRUtil-3_5.so')
 optdepends=('python: for python bindings')
 source=(git+https://github.com/AcademySoftwareFoundation/openexr.git#tag=v$pkgver)
-sha256sums=('0a6938feea7fc2dc28972a570b80dc75afd61f26a03a4d6a2a926b69107447fc')
+sha256sums=('a5b418f5a3eeeef1267ffe4e8de25ac1b208d3eebce7ba32586d14fe170ccaf0')
 
 prepare() {
 # unpin scikit-build-core version

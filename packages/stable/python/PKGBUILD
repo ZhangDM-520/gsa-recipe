@@ -10,7 +10,7 @@ pkgbase=python
 # path below; the test tree is trimmed from the python output instead
 pkgname=(python)
 pkgver=3.14.10
-pkgrel=2
+pkgrel=4
 _pybasever=${pkgver%.*}
 pkgdesc="The Python programming language"
 arch=('x86_64')
@@ -21,10 +21,12 @@ depends=('bzip2' 'expat' 'gdbm' 'libffi' 'libnsl' 'libxcrypt' 'openssl' 'zlib' '
 makedepends=('tk' 'sqlite' 'bluez-libs' 'llvm' 'gdb' 'xorg-server-xvfb' 'ttf-font')
 source=("https://www.python.org/ftp/python/${pkgver%rc*}/Python-${pkgver}.tar.xz"
         EXTERNALLY-MANAGED
-        python-posix-2024.patch)
+        python-posix-2024.patch
+        python-openssl-4.patch)
 sha512sums=('730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a'
             '62a6fbfbaeaa3ba7c54e109d9c3b7f67e73bb21986da4c1fcc5d28cca83d71e0fcae28e1fc70ee8ddce7dea8cd0b64e18d1031dae3a2eae5eaa379c53efd53a0'
-            '3bcbc57e903fb880d437e7683bffdadc478988a116c2f5c11f190eaf879148b406b0f7ab40660ca6acdfd138546296a3dbaf1997a0b0c705b3985e51c241bffe')
+            '3bcbc57e903fb880d437e7683bffdadc478988a116c2f5c11f190eaf879148b406b0f7ab40660ca6acdfd138546296a3dbaf1997a0b0c705b3985e51c241bffe'
+            'd8e659c6e25bb8592acd8dedcbdfebe06b0aa7b77fe35c17e9081e6c1b409a5f1fd06dff9042eb664965186cb389191494d760ab325e09fd9641cbcc0342610e')
 validpgpkeys=('0D96DF4D4110E5C43FBFB17F2D347EA6AA65421D'  # Ned Deily (Python release signing key) <nad@python.org>
               'E3FF2839C048B25C084DEBE9B26995E310250568'  # Łukasz Langa (GPG langa.pl) <lukasz@langa.pl>
               'A035C8C19219BA821ECEA86B64E628F8D684696D'  # Pablo Galindo Salgado <pablogsal@gmail.com>
@@ -52,6 +54,17 @@ prepare() {
   rm -f Misc/NEWS.d/next/Build/2026-01-28-19-04-12.gh-issue-144309.3sMFOh.rst
   grep -q '_POSIX_C_SOURCE 202405L' configure ||
     patch -p1 < ../python-posix-2024.patch
+
+  # OpenSSL 4 (4.1.1 wall, run 4/5 build-failed): libssl.so.4 removed the
+  # legacy TLSv1*_method/SSLv3_method symbols, so _ssl.so's hard references
+  # die at import ("undefined symbol: TLSv1_2_method") and checksharedmods
+  # renames it to _ssl_failed.so — make install then fails on cannot-stat.
+  # Backport upstream gh-146207 / GH-146217 (3.14 backport GH-146403):
+  # OPENSSL_NO_* guards on OpenSSL >= 4.0 (PROTOCOL_TLSv1* constants are
+  # gone there, by upstream design) + OpenSSL 4 const-correctness.
+  # Idempotent over a warm $srcdir (rule 70 class).
+  grep -q 'OPENSSL_VERSION_NUMBER >= 0x40000000L' Modules/_ssl.c ||
+    patch -p1 < ../python-openssl-4.patch
 
   # GCC 17 LTO miscompiles _Py_ADJUST_ERANGE1 (2026-11-13 wall): the helper
   # must clear a stale ERANGE when pow underflows to 0.0, but once LTO inlines

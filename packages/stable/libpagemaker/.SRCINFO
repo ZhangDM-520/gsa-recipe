@@ -1,7 +1,7 @@
 pkgbase = libpagemaker
 	pkgdesc = a library that parses the file format of Aldus/Adobe PageMaker documents
-	pkgver = 0.0.4
-	pkgrel = 5.1
+	pkgver = 0.0.5
+	pkgrel = 1.2
 	url = https://wiki.documentfoundation.org/DLP/Libraries/libpagemaker
 	arch = x86_64
 	license = MPL-2.0
@@ -11,9 +11,7 @@ pkgbase = libpagemaker
 	depends = libstdc++
 	depends = libgcc
 	provides = libpagemaker-0.0.so
-	source = https://dev-www.libreoffice.org/src/libpagemaker/libpagemaker-0.0.4.tar.xz
-	source = libpagemaker-0.0.4-const-ref-exception.patch
-	sha256sums = 66adacd705a7d19895e08eac46d1e851332adf2e736c566bef1164e7a442519d
-	sha256sums = 91d9ce17b04e2fb5009967bb38da3405cb231b05c2cb29e204aaab328a58f7e2
+	source = https://dev-www.libreoffice.org/src/libpagemaker/libpagemaker-0.0.5.tar.xz
+	sha256sums = 6411553abd9fc717a2ef3c62ac2e44b53eb3de59d2e86cd76fe1fea1185e7d84
 
 pkgname = libpagemaker

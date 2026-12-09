@@ -1,7 +1,7 @@
 pkgbase = qt6-base-git
 	pkgdesc = A cross-platform application and UI framework
 	pkgver = 6.12.0_r82007.g2beefb38db9
-	pkgrel = 1
+	pkgrel = 4
 	url = https://www.qt.io
 	arch = x86_64
 	groups = qt6-git
@@ -11,6 +11,7 @@ pkgbase = qt6-base-git
 	license = custom
 	makedepends = git
 	makedepends = alsa-lib
+	makedepends = clang
 	makedepends = cmake
 	makedepends = cups
 	makedepends = git
@@ -67,7 +68,9 @@ pkgbase = qt6-base-git
 	optdepends = perl: for syncqt
 	optdepends = qt6-wayland: to run Qt6 applications in a Wayland session
 	source = git+https://code.qt.io/qt/qtbase.git#branch=dev
+	source = qjsoncbor-gcc17-inline-ice.patch
 	sha256sums = SKIP
+	sha256sums = 458cf7f5757b4405addd35293575e373ea3543b8ca51c7bcdae16206a6017ef5
 
 pkgname = qt6-base-git
 	provides = qt6-base=6.12.0_r82007.g2beefb38db9

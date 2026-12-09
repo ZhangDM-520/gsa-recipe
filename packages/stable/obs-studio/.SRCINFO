@@ -1,11 +1,12 @@
 pkgbase = obs-studio
 	pkgdesc = Free, open source software for live streaming and recording
-	pkgver = 33.0.1
-	pkgrel = 2
+	pkgver = 33.0.3
+	pkgrel = 1.2
 	url = https://obsproject.com
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = cmake
+	makedepends = clang
 	makedepends = libfdk-aac
 	makedepends = x264
 	makedepends = swig
@@ -41,13 +42,13 @@ pkgbase = obs-studio
 	provides = libobs-frontend-api.so
 	provides = libobs-opengl.so
 	provides = libobs-scripting.so
-	source = obs-studio::git+https://github.com/obsproject/obs-studio#tag=33.0.1
+	source = obs-studio::git+https://github.com/obsproject/obs-studio#tag=33.0.3
 	source = obs-studio-libdshowcapture::git+https://github.com/obsproject/libdshowcapture.git
 	source = obs-studio-obs-browser::git+https://github.com/obsproject/obs-browser.git
 	source = obs-studio-obs-websocket::git+https://github.com/obsproject/obs-websocket.git
 	source = obs-studio-ffmpeg-snapshot-version.patch
 	source = obspython-swig-genex.patch
-	sha256sums = 146e64de76ee79a8bc9155a7eb33886ab7b9b3a3de0f275a7ba3ff75ceb2ac74
+	sha256sums = 00e29d0f4f9f43118740ee427068cd31b0314e88da2088f92e115fadbcfb3149
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP

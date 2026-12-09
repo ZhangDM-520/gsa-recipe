@@ -7,8 +7,8 @@
 source "$startdir/../../../lib/pgo.sh"
 
 pkgname=zen-browser
-pkgver=1.24.2b
-pkgrel=1
+pkgver=1.25.1b
+pkgrel=3
 pkgdesc='Firefox-based web browser built from upstream release source snapshot'
 url='https://zen-browser.app'
 arch=('x86_64')
@@ -90,12 +90,14 @@ source=(
   '0004-Use-wasm32-wasip1-target.patch'
   '0005-Fix-cbindgen-BudgetType_VALUES-COUNT-issue.patch'
   '0007-pgo-speedometer3.patch'
+  '0008-profdata-merge-failure-mode-warn.patch'
 )
-sha256sums=('61435d4fd7df83f216d0d18cbc6686d43ecbaf8b79cf159c10604c229d628dff'
+sha256sums=('8f09c5fb6d6f5c1a2e3ea3909eb8fe0b655e296ce1de6e4e9c83a032f3c30075'
             'af16fec9a88cbfffee34a6a4eb5b3074931477fcefee252840d77cf146568851'
             '28b086f5492d8e6731fe0dfe34a2e4c6d4d502a9eefa15a31e44b5788cf4df89'
             '0d24f2a45fa0f7fe108a91a50ae55708f66899b0229df7722fb87962f7a2a243'
-            'b2050b23273ea77a98bc645af5ee4e35e79fb9d76dd142f8e553eabd5334bdec')
+            'ab0093fc01bdaf271151cc59760d0b0c83024e5260340bb5cdfe492d913c1500'
+            'c00a2a0cf9d35585b4320b08639ad8cd482be3d4a02a2fa1b8edcc68c47e048d')
 noextract=("$_srcroot-$pkgver.tar.zst")
 
 prepare() {
@@ -112,6 +114,7 @@ prepare() {
   patch -Np1 -i "$srcdir/0005-Fix-cbindgen-BudgetType_VALUES-COUNT-issue.patch"
   # SP2 workload entry -> Speedometer 3 (SP3 entry + sp3_httpd already in tree)
   patch -Np1 -i "$srcdir/0007-pgo-speedometer3.patch"
+  patch -Np1 -i "$srcdir/0008-profdata-merge-failure-mode-warn.patch"
 
   # Fix standard header isolation for std::ifstream
   sed -i '/#include <string>/a #include <fstream>' ipc/chromium/src/base/file_path.h

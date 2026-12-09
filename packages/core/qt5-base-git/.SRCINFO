@@ -1,7 +1,7 @@
 pkgbase = qt5-base-git
 	pkgdesc = A cross-platform application and UI framework
-	pkgver = 5.15.2+kde_r45808.gfbed962c319
-	pkgrel = 1
+	pkgver = 5.15.2+kde_r45809.g46aa5835798
+	pkgrel = 2
 	url = https://www.qt.io
 	arch = x86_64
 	groups = qt-git
@@ -43,19 +43,23 @@ pkgbase = qt5-base-git
 	conflicts = qtchooser
 	conflicts = qtchooser-git
 	source = kde-qtbase::git+https://invent.kde.org/qt/qt/qtbase.git#branch=kde/5.15
+	source = 0001-QSslCertificate-remove-manual-parsing-code-for-ASN.1.patch
+	source = 0002-Update-sources-to-support-OpenSSL-4.patch
 	source = qt5-base-cflags.patch
 	source = qt5-base-nostrip.patch
 	sha256sums = SKIP
+	sha256sums = f061ea5385769613f71adff67e5bb30e704577d4bdf503c197d46e7c5f131313
+	sha256sums = 6ec8a575da75d43dfef1436633254eeef0d8958abce6dd3ea6403e803187da92
 	sha256sums = cf707cd970650f8b60f8897692b36708ded9ba116723ec8fcd885576783fe85c
 	sha256sums = 4b93f6a79039e676a56f9d6990a324a64a36f143916065973ded89adc621e094
 
 pkgname = qt5-base-git
 	pkgdesc = A cross-platform application and UI framework
-	provides = qt5-base=5.15.2+kde_r45808.gfbed962c319
+	provides = qt5-base=5.15.2+kde_r45809.g46aa5835798
 	conflicts = qt5-base
 
 pkgname = qt5-xcb-private-headers-git
 	pkgdesc = Private headers for Qt5 Xcb
-	depends = qt5-base-git=5.15.2+kde_r45808.gfbed962c319
-	provides = qt5-xcb-private-headers=5.15.2+kde_r45808.gfbed962c319
+	depends = qt5-base-git=5.15.2+kde_r45809.g46aa5835798
+	provides = qt5-xcb-private-headers=5.15.2+kde_r45809.g46aa5835798
 	conflicts = qt5-xcb-private-headers

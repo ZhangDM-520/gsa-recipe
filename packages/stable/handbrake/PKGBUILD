@@ -5,7 +5,7 @@
 
 pkgname=('handbrake' 'handbrake-cli')
 pkgver=1.11.2
-pkgrel=1.1
+pkgrel=1.2
 arch=('x86_64')
 url="https://handbrake.fr/"
 license=('GPL-2.0-only')
@@ -36,9 +36,11 @@ makedepends=('python' 'nasm' 'wget' 'cmake' 'meson' 'git'
              "${_commondeps[@]}" "${_guideps[@]}")
 options=('!lto') # https://bugs.archlinux.org/task/72600
 source=("git+https://github.com/HandBrake/HandBrake.git?signed#tag=${pkgver}"
-        ffmpeg-no-cuda-llvm.patch)
+        ffmpeg-no-cuda-llvm.patch
+        ffmpeg-vulkan-portability-subset-name.patch)
 sha256sums=('c300160d7a6062dbdecbfb82e38e11692edf371b9e766541b043b61d0cfc8610'
-            '1f157eca33be6b7d5d3cf0caba34cdf005f8819cd36c17ebb56f80841f50cd96')
+            '1f157eca33be6b7d5d3cf0caba34cdf005f8819cd36c17ebb56f80841f50cd96'
+            '4d3ca08706b144bad4a1e604562c8e3da14c8152cca98d43ed713ddea0984b4d')
 validpgpkeys=('1629C061B3DDE7EB4AE34B81021DB8B44E4A8645' # HandBrake Team <developers@handbrake.fr>
               'D57F6026431D68DFFB942F0D5759C8A0D1C34D47' # Damiano Galassi <damiog@gmail.com>
 )
@@ -52,6 +54,12 @@ prepare() {
   # Rerun-safe over a dirty checkout: restore the file before applying.
   git checkout -- contrib/ffmpeg/module.defs
   patch -Np1 -i "$srcdir/ffmpeg-no-cuda-llvm.patch"
+  # vulkan-headers >= 1.4.3xx dropped VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME;
+  # HandBrake's bundled ffmpeg 8.0.2 still references it. The contrib build
+  # applies A??-*.patch from contrib/ffmpeg/ with `patch -p1` (make/include/
+  # contrib.defs), so drop the fix into that queue. Idempotent on rerun.
+  install -Dm644 "$srcdir/ffmpeg-vulkan-portability-subset-name.patch" \
+    contrib/ffmpeg/A27-vulkan-portability-subset-name.patch
 }
 
 build() {

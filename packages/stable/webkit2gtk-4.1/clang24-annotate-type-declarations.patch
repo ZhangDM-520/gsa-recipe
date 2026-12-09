@@ -1,0 +1,28 @@
+--- a/Source/WTF/wtf/Compiler.h
++++ b/Source/WTF/wtf/Compiler.h
+@@ -587,13 +587,25 @@
+     IGNORE_CLANG_STATIC_ANALYZER_WARNINGS_ATTRIBUTE("alpha.webkit.NoUnretainedMemberChecker")
+ #define SUPPRESS_RETAINPTR_CTOR_ADOPT \
+     IGNORE_CLANG_STATIC_ANALYZER_WARNINGS_ATTRIBUTE("alpha.webkit.RetainPtrCtorAdoptChecker")
++// Clang 24+ rejects [[clang::annotate_type]] when it appertains to a
++// declaration, and the tree mixes legal (after the return type) and illegal
++// (before the type) placements of these annotations. They are consumed only
++// by the WebKit static analyzer and never affect codegen — drop them there.
++#if defined(__clang_major__) && __clang_major__ >= 24
++#define CLANG_POINTER_CONVERSION
++#else
+ #define CLANG_POINTER_CONVERSION [[clang::annotate_type("webkit.pointerconversion")]]
++#endif
+ 
+ // Add this annotation to right after the return type of a function when the function does not run any destructor or free memory.
+ // Static analyzer does not require the use of smart pointers in the code which calls a function with this annotation.
+ #ifndef NODELETE
++#if defined(__clang_major__) && __clang_major__ >= 24
++#define NODELETE
++#else
+ #define NODELETE [[clang::annotate_type("webkit.nodelete")]]
+ #endif
++#endif
+ 
+ #else
+ 

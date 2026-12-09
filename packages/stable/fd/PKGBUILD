@@ -3,8 +3,8 @@
 # Contributor: Maxim Baz <archlinux at maximbaz dot com>
 
 pkgname=fd
-pkgver=10.5.0
-pkgrel=3.1
+pkgver=10.5.2
+pkgrel=1.2
 pkgdesc='Simple, fast and user-friendly alternative to find'
 arch=(x86_64)
 url=https://github.com/sharkdp/fd
@@ -22,13 +22,13 @@ makedepends=(
 # commit carries GitHub's web-flow signature only). makepkg hashes the tag
 # tree via `git archive`, so the sum is deterministic across clones.
 source=("git+$url.git#tag=v$pkgver")
-sha256sums=('8b9c1501778c38962d23f5428de9e7aeb9f4d1fda6598e547d760c07b4851e12')
+sha256sums=('edc3bf4b7440f475050998db07fdad7e3cfc53b4fcedbdf8a9b555e0fd8bb3d4')
 
 prepare() {
   cd fd
-  # fix: Re-enable jemalloc by default
-  git show 1765d0817b4e706141115b81c29a5965630e243a -- Cargo.toml | git apply -
-
+  # The old jemalloc-by-default fix (upstream 1765d0817b) is in the tagged
+  # tree since v10.5.2 (`default = ["use-jemalloc", "completions"]`); no
+  # patch step remains.
   cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 

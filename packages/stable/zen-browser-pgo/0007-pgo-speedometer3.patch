@@ -13,19 +13,23 @@ deprecated single-scenario suite, so removing it is the whole of the
 SP2 -> SP3 switch. Every other workload entry is untouched and
 profileserver.py needs no change.
 ---
- build/pgo/index.html | 1 -
- 1 file changed, 1 deletion(-)
+ build/pgo/index.html | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/build/pgo/index.html b/build/pgo/index.html
 --- a/build/pgo/index.html
 +++ b/build/pgo/index.html
-@@ -121,7 +121,6 @@
- 
+@@ -208,11 +208,6 @@
    // Add items that needs longer timeouts
    items.push(
--    new Item("webkit/PerformanceTests/Speedometer/index.html", extendedTimeout),
      new Item(
+-      "webkit/PerformanceTests/Speedometer/index.html",
+-      extendedTimeout,
+-      "benchmark"
+-    ),
+-    new Item(
        "http://localhost:8000/index.html?startAutomatically=true",
-       extendedTimeout
+       extendedTimeout,
+       "benchmark"
 -- 
 2.51.0

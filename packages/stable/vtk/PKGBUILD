@@ -23,7 +23,7 @@ pkgver=9.7.2
 # 1.2: the broken CachyOS build on this host is already stamped 9.7.1-1.1 —
 # the same-version skip would silently leave it in place (pandoc-cli
 # precedent); 1.2 also marks this as the second local delta over stock
-pkgrel=1.1
+pkgrel=1.3
 # Remote modules pinned by VTK's Remote/*.remote.cmake files
 # See https://gitlab.kitware.com/vtk/vtk/-/tree/master/Remote
 _vtk_module_MomentInvariants_commit=ccb44911b7e1ccf99a36fe4ca6b7755ac4c87743
@@ -373,7 +373,16 @@ prepare() {
   ln -snfv "$srcdir"/vtkDICOM Remote/DICOM
 
   _fast_float_version=$(pacman -Q fast_float | sed -e 's/.* //; s/-.*//g')
-  sed -i "s|7.0.0|${_fast_float_version}|" ThirdParty/fast_float/CMakeLists.txt
+  # house: sync the EXTERNAL find_package(FastFloat) version literal to the
+  # installed fast_float (its config is SameMajorVersion — an upstream major
+  # mismatch refuses configure). Version-agnostic + landed-assertion: the
+  # former `s|7.0.0|...|` went silent-no-op when upstream moved the literal
+  # to 8.0.0 (run 22 vtk configure failure).
+  sed -i -E "s|VERSION \"[0-9]+\.[0-9]+\.[0-9]+\"|VERSION \"${_fast_float_version}\"|" ThirdParty/fast_float/CMakeLists.txt
+  grep -q "VERSION \"${_fast_float_version}\"" ThirdParty/fast_float/CMakeLists.txt || {
+    echo "vtk: fast_float version sync did not land (wanted ${_fast_float_version})" >&2
+    return 1
+  }
   # Use cmake's FindHDF5
   rm CMake/patches/99/FindHDF5.cmake
   sed -e '/FindHDF5/d' -i CMake/vtkInstallCMakePackage.cmake
@@ -577,6 +586,16 @@ EOF
 build() {
   # To help cmake find java
   export JAVA_HOME=/usr/lib/jvm/default
+  # house: owner ruling 2026-12-09 — VTK builds at 2 workers (2-3 range).
+  # At the lane's job count the PGO phase-1 compile and the phase-2 LTO link
+  # exhausted RAM/swap (OOM-killed runs 23/24; swap pinned at 90%). The three
+  # knobs bound every layer: CMAKE_BUILD_PARALLEL_LEVEL for cmake --build
+  # (authoritative; covers phase 1, phase 2 and the plain fallback),
+  # NINJAFLAGS for ninja's own default-parallel fallback, MAKEFLAGS for the
+  # lto-wrapper's ltrans make. The recipe still never spells LTO flags.
+  export CMAKE_BUILD_PARALLEL_LEVEL=2
+  export NINJAFLAGS="-j2"
+  export MAKEFLAGS="-j2"
   # To set tcl lib path
   local _tkver=$(echo 'puts $tcl_version' | tclsh)
 

@@ -12,8 +12,8 @@ pkgbase=poppler
 pkgname=('poppler'
          'poppler-glib'
          'poppler-qt6')
-pkgver=26.10.0
-pkgrel=2.1
+pkgver=26.11.0
+pkgrel=1.2
 arch=(x86_64)
 license=('GPL-2.0-only'
          'GPL-3.0-or-later'
@@ -24,7 +24,7 @@ license=('GPL-2.0-only'
 # trim: poppler-qt5 split build dep (qt5-base — that split is not built) and
 # gtk3 (poppler-glib-demo only — demo dropped) and gtk-doc (API docs,
 # -DENABLE_GTK_DOC=OFF)
-makedepends=('libjpeg-turbo' 'libgcc' 'libstdc++' 'cairo' 'fontconfig' 'openjpeg2'
+makedepends=('clang' 'libjpeg-turbo' 'libgcc' 'libstdc++' 'cairo' 'fontconfig' 'openjpeg2'
              'pkgconfig' 'lcms2' 'gobject-introspection' 'icu'
              'qt6-base' 'git' 'nss' 'gpgmepp' 'curl' 'poppler-data'
              'cmake' 'python' 'boost' 'glib2-devel')
@@ -33,7 +33,7 @@ url="https://poppler.freedesktop.org/"
 source=("git+https://gitlab.freedesktop.org/poppler/poppler.git#tag=${pkgbase}-${pkgver}?signed"
         test::git+https://gitlab.freedesktop.org/poppler/test.git#commit=46785c9a414d8918d8d4c55d3498258c7eac86c3
 )
-sha256sums=('2277d28b51721ac7e08a7f82e39fffc2c638700670ecfc8104d27383d7704f0a'
+sha256sums=('36abd9009d9eb1c10e86d682d0d216ee3cad10fdfeb23d87ff248af78c64084d'
             '982f8d137e8210a699a22b3615cafef85ded5810a9ac4a6d145944e764f29b9b')
 validpgpkeys=('CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7') # Albert Astals Cid <aacid@kde.org>
 

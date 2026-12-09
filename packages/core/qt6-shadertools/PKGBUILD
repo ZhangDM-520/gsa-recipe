@@ -5,7 +5,7 @@
 pkgname=qt6-shadertools
 # placeholder — overridden by pkgver() (git describe on dev branch)
 pkgver=6.13.0_r1364.g0e2e83b
-pkgrel=1
+pkgrel=2
 arch=(x86_64)
 url='https://www.qt.io'
 license=(GPL-3.0-only
@@ -17,7 +17,8 @@ depends=(glibc
          libgcc
          libstdc++
          qt6-base)
-makedepends=(cmake
+makedepends=(clang
+             cmake
              git
              ninja)
 groups=(qt6)

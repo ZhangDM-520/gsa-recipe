@@ -6,7 +6,7 @@ source "$startdir/../../../lib/pgo.sh"
 
 pkgname=noctalia-git
 _pkgname=noctalia
-pkgver=5.5.0.r6411.g230768446
+pkgver=5.6.0.r6508.g8c42f178f
 pkgrel=1
 pkgdesc='A sleek, customizable desktop shell crafted for Wayland'
 arch=('x86_64' 'aarch64')
@@ -65,14 +65,12 @@ makedepends=(
 options=('!debug' 'lto')
 provides=("noctalia=${pkgver}")
 conflicts=('noctalia' 'noctalia-bin')
-# Pin 2026-11-13 (snapshot-pins policy): the pin and the 0001 zoom/pan patch are
-# a PAIR. 2f3e3c4f60 was ahead of the patch's base and the 3-way apply left 16
-# conflict hunks in five files (en.json, annotation_overlay.cpp/.h,
-# annotation_view.h, annotation_view_test.cpp). The patch applies CLEANLY at
-# cece614d2 (the base it was cut against) and both commits carry the same
-# upstream version, 5.4.1. Advance the pin ONLY together with a patch re-cut.
-source=("${_pkgname}::git+${url}.git")
-sha256sums=('SKIP')
+# Carry upstream PR #5388 for live verification of its reveal transition.
+_dock_trigger_patch=0001-dock-configurable-auto-hide-trigger.patch
+source=("${_pkgname}::git+https://github.com/ZhangDM-520/noctalia.git#branch=nightly"
+        "${_dock_trigger_patch}")
+sha256sums=('SKIP'
+            "d65e6863958595f9107b7f8e2b691558cc3bbf4d7c04bb405cc12c9b0d4e13dd")
 
 pkgver() {
   cd "${_pkgname}"
@@ -90,6 +88,8 @@ pkgver() {
 
 prepare() {
   cd "${_pkgname}"
+  GIT_CONFIG_COUNT=0 GIT_DIR="$PWD/.git" GIT_WORK_TREE="$PWD" \
+    git apply --verbose "${srcdir}/${_dock_trigger_patch}"
 }
 
 # Run the PGO training workload: exercise the real shell under a headless sway

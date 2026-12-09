@@ -8,8 +8,8 @@
 
 pkgbase=qt5-base-git
 pkgname=(qt5-base-git qt5-xcb-private-headers-git)
-pkgver=5.15.2+kde_r45808.gfbed962c319
-pkgrel=1
+pkgver=5.15.2+kde_r45809.g46aa5835798
+pkgrel=2
 arch=($CARCH)
 url='https://www.qt.io'
 license=(GPL3 LGPL3 FDL custom)
@@ -35,8 +35,13 @@ groups=(qt-git qt5-git)
 # second fetch gets "is not a clone of"). The branch pin also stops the clone
 # landing on invent.kde.org's default `dev` (Qt6 tip), which `pkgver()` would
 # otherwise read before prepare()'s checkout.
-source=("kde-qtbase::git+https://invent.kde.org/qt/qt/qtbase.git#branch=kde/5.15" qt5-base-cflags.patch qt5-base-nostrip.patch)
+source=("kde-qtbase::git+https://invent.kde.org/qt/qt/qtbase.git#branch=kde/5.15"
+        0001-QSslCertificate-remove-manual-parsing-code-for-ASN.1.patch
+        0002-Update-sources-to-support-OpenSSL-4.patch
+        qt5-base-cflags.patch qt5-base-nostrip.patch)
 sha256sums=('SKIP'
+            'f061ea5385769613f71adff67e5bb30e704577d4bdf503c197d46e7c5f131313'
+            '6ec8a575da75d43dfef1436633254eeef0d8958abce6dd3ea6403e803187da92'
             'cf707cd970650f8b60f8897692b36708ded9ba116723ec8fcd885576783fe85c'
             '4b93f6a79039e676a56f9d6990a324a64a36f143916065973ded89adc621e094')
 
@@ -49,6 +54,15 @@ pkgver() {
 prepare() {
   cd kde-qtbase
   git checkout kde/5.15
+
+  # OpenSSL 4 (QTBUG-145221): 0001 replaces QSslCertificate's manual ASN.1
+  # parsing with ASN1_TIME_to_tm; 0002 adds QT_OPENSSL4_CONST and opaque
+  # ASN1_STRING accessors. Verbatim Qt backports (Arch qt5-base carries the
+  # same pair). Idempotent apply: re-runs on a reused tree skip cleanly.
+  grep -q 'q_ASN1_TIME_to_tm' src/network/ssl/qsslsocket_openssl_symbols_p.h || \
+    patch -p1 < ../0001-QSslCertificate-remove-manual-parsing-code-for-ASN.1.patch
+  grep -q 'QT_OPENSSL4_CONST' src/network/ssl/qsslsocket_openssl_symbols_p.h || \
+    patch -p1 < ../0002-Update-sources-to-support-OpenSSL-4.patch
 
   patch -p1 < ../qt5-base-cflags.patch # Use system CFLAGS in qmake
   patch -p1 < ../qt5-base-nostrip.patch # Don't strip binaries with qmake

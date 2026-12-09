@@ -4,7 +4,7 @@
 
 pkgname=libcamera-git
 _pkgname=libcamera
-pkgver=0.8.0.r2.gbe7e83e9
+pkgver=0.8.0.r23.gda6a6ed3
 pkgrel=1.1
 pkgdesc="A complex camera support library for Linux, Android, and ChromeOS (git build)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ conflicts=('libcamera' 'libcamera-ipa')
 # always_inline — a hard "function not inlinable" LTO error with the house
 # -Wp,-D_FORTIFY_SOURCE=3. Drop the patch once upstream stops overriding
 # openat() or ships its own fortify guard for this target.
-source=("git+https://gitlab.freedesktop.org/camera/${_pkgname}.git#commit=be7e83e91348250c015aad6d6f59f1468555bae8"
+source=("git+https://gitlab.freedesktop.org/camera/${_pkgname}.git#commit=da6a6ed33ed0ab305f10b6f8b44736150d39cef4"
         0001-v4l2-compat-disable-fortify.patch)
 b2sums=('SKIP'
         'SKIP')

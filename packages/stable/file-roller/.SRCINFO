@@ -1,6 +1,6 @@
 pkgbase = file-roller
 	pkgdesc = Create and modify archives
-	pkgver = 44.7
+	pkgver = 44.8
 	pkgrel = 1.1
 	url = https://wiki.gnome.org/Apps/FileRoller
 	arch = x86_64
@@ -52,7 +52,7 @@ pkgbase = file-roller
 	optdepends = unrar: better RAR archive support
 	optdepends = unzip: better ZIP archive support
 	optdepends = zip: better ZIP archive support
-	source = git+https://gitlab.gnome.org/GNOME/file-roller.git#tag=44.7
-	b2sums = 6f3a05d08c3f0f96e54b04e725e7cb90518e25614463017fdd53e816299ecb832aaa51de606975b650af30bd4a7021fd5dd111895de5a0634b733a8a60a8219a
+	source = git+https://gitlab.gnome.org/GNOME/file-roller.git#tag=44.8
+	b2sums = 1adeabc18a5b11d93f6a5836c292bff43cdcd24ec78cd986b868cd44e7bd6138cbb3d611191c31f5884491dafd2c99346394510ebc42daf32eb19865076e8fb8
 
 pkgname = file-roller

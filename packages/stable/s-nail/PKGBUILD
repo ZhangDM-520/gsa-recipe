@@ -5,7 +5,7 @@
 
 pkgname=s-nail
 pkgver=14.9.25
-pkgrel=2.1
+pkgrel=2.2
 pkgdesc='Environment for sending and receiving mail'
 url='https://www.sdaoden.eu/code.html#s-nail'
 license=('custom:BSD')
@@ -18,9 +18,23 @@ provides=('mailx' 'mailx-heirloom' 'heirloom-mailx')
 # trim: conflicts/replaces — house standard drops stock
 # conflicts=('mailx' 'mailx-heirloom' 'heirloom-mailx')
 # replaces=('mailx' 'mailx-heirloom' 'heirloom-mailx')
-source=("git+https://git.sdaoden.eu/scm/s-nail.git?signed#tag=v${pkgver}")
-sha512sums=('9225f543455c5befc88bb7fe9f5267eff43519020e09ffd0a2117f871f2a60487e3292bbede900716a687b7ab68b5c672e314a51b1282f768f2e5e4f9fb3fd3a')
+source=("git+https://git.sdaoden.eu/scm/s-nail.git?signed#tag=v${pkgver}"
+        s-nail-openssl-4-asn1-accessors.patch)
+sha512sums=('9225f543455c5befc88bb7fe9f5267eff43519020e09ffd0a2117f871f2a60487e3292bbede900716a687b7ab68b5c672e314a51b1282f768f2e5e4f9fb3fd3a'
+            '1c5c978130409ea80bdc71f93a1059707e3b43ee69e0b8dbfbc5170961deef2bf8eba092a3e41ade8277de369c41aca578014fd21fafb3c9951d2b27c84f92f7')
 validpgpkeys=('EE19E1C1F2F7054F8D3954D8308964B51883A0DD')
+
+prepare() {
+  cd ${pkgname}
+
+  # OpenSSL 4 (4.1.1 wall, run 6 build-failed): ASN1_STRING is opaque, so
+  # xtls.c's direct ->data/->length member access no longer compiles.
+  # Same class as the socat ASN1 accessors fix: use the portable
+  # ASN1_STRING_get0_data()/ASN1_STRING_length() accessors (OpenSSL 1.1.0+).
+  # Idempotent over a warm $srcdir (rule 70 class).
+  grep -q 'ASN1_STRING_get0_data(gen->d.ia5)' src/mx/xtls.c ||
+    patch -p1 < ../s-nail-openssl-4-asn1-accessors.patch
+}
 
 build() {
 	cd ${pkgname}

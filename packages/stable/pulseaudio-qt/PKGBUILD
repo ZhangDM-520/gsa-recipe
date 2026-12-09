@@ -2,7 +2,7 @@
 
 pkgname=pulseaudio-qt
 pkgver=1.9.0
-pkgrel=1.1
+pkgrel=1.2
 pkgdesc='Qt bindings for libpulse'
 arch=(x86_64)
 url='https://community.kde.org/Frameworks'
@@ -12,7 +12,7 @@ depends=(glibc
          libpulse
          libstdc++
          qt6-base)
-makedepends=(extra-cmake-modules)
+makedepends=(clang extra-cmake-modules)
 source=(https://download.kde.org/stable/$pkgname/$pkgname-$pkgver.tar.xz{,.sig})
 sha256sums=('c2aace3ac1a9c8c9b9c57ba0ffc99a3d310737cc004db0491802e03536e27c69'
             'SKIP')

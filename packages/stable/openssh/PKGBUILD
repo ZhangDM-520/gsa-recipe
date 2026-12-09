@@ -7,7 +7,7 @@
 
 pkgname=openssh
 pkgver=10.6p2
-pkgrel=1.1
+pkgrel=1.2
 pkgdesc="SSH protocol implementation for remote login, command execution and file transfer"
 arch=(x86_64)
 url='https://www.openssh.com/portable.html'
@@ -127,7 +127,8 @@ build() {
     --with-privsep-path=/usr/share/empty.sshd
     --with-privsep-user=nobody
     --with-security-key-builtin
-    --with-ssl-engine
+    # no --with-ssl-engine: OpenSSL 4 removed the ENGINE API entirely, and the
+    # flag turns a hard configure error on; engines are hardware-accel only.
     --with-xauth=/usr/bin/xauth
     --without-zlib-version-check
   )

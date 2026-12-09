@@ -10,7 +10,7 @@ pkgname=(
   rust-git
   rust-src-git
 )
-pkgver=1.102.0.r346415.gb5fc745
+pkgver=1.102.0.r346919.g8eb778d
 pkgrel=2
 epoch=1
 _target_cpu="${GSA_TARGET_CPU:-}"
@@ -65,14 +65,13 @@ options=(
 # pin). Rebuild in the same pass as llvm-git — rustc links libLLVM and the
 # LLVM snapshots have no stable C++ ABI (see JOURNAL 2026-09-07).
 source=(
-  git+https://github.com/rust-lang/rust.git#commit=b5fc745fd7cc890cb639fa152c82c965c02b4a15
+  git+https://github.com/rust-lang/rust.git#commit=8eb778d04094d3af4b26580cab327e0413eb1e02
   0001-bootstrap-Change-libexec-dir.patch
   0002-bootstrap-Change-bash-completion-dir.patch
   0003-bootstrap-Workaround-for-system-stage0.patch
   0004-compiler-Change-LLVM-targets.patch
   0005-compiler-Use-ld.lld-by-default.patch
   0008-compiler-Swap-primary-and-secondary-lib-dirs.patch
-  0009-compiler-Update-LLVM-24-targetoptions-call.patch
   bootstrap.x86_64.toml
 )
 b2sums=('SKIP'
@@ -82,7 +81,6 @@ b2sums=('SKIP'
         'd587ff9463f09b5e04b556e22f60d0fee204931676f821d5d86b5b67429f158bd2f83693f7ed4d676b14c23ff171b91e7e28b601985e973f2b98fd2419bb704c'
         '7210f6762473d1cdc6a5e2c703be9d6d9aeeb813ec1e1dff099d90497c9fdb6cb8f298f34801bb0ff958fe2ac10635bb8631fa6cebeca203a3863bf789b069f9'
         '991cb47155fb2a0d7969e3e2cbc44d030e9eb13474a38d9c9ad88365ce6ab6ecfb69692dd420d68f439585fa2a6e0139cd6f294b5487b77f6b875b773382a459'
-        '87c52e8fbb36732e3de4bb81b614cd8ec8a5c0b606aa531dfc4859fd5ac3ffdf32720e3fead7b0c55b298952dd289e197022a9ac21de07be350877b0809e2d49'
         '64ef4657d265beaf0d1431136a29cf7bd4db840e0a28abc606ff5b83ca71bc7b5f59e20f739c5e8f1a2fa21975fa6749e97659fe8209f71ff74b983dbeb8a823')
 
 COMPRESSZST+=(--long)

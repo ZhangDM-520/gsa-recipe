@@ -1,7 +1,7 @@
 pkgbase = openssh
 	pkgdesc = SSH protocol implementation for remote login, command execution and file transfer
 	pkgver = 10.6p2
-	pkgrel = 1.1
+	pkgrel = 1.2
 	url = https://www.openssh.com/portable.html
 	arch = x86_64
 	license = 0BSD

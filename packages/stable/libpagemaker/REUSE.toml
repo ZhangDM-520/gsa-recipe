@@ -20,10 +20,3 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
-
-[[annotations]]
-path = [
-    "libpagemaker-0.0.4-const-ref-exception.patch",
-]
-SPDX-FileCopyrightText = "libpagemaker contributors"
-SPDX-License-Identifier = "MPL-2.0"

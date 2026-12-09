@@ -3,7 +3,7 @@
 
 pkgname=qt6-speech
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r1065.gd62ec4d
+pkgver=6.13.0_r1075.ge47e858
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -28,7 +28,7 @@ optdepends=('flite: flite TTS backend'
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=2ca0ed23a84e6380af04028850ccb46643259a69)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=e47e8589f852687d3c9b0f0bf9a3a51cdb7765fa)
 sha256sums=('SKIP')
 
 build() {
