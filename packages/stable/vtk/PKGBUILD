@@ -23,7 +23,7 @@ pkgver=9.7.2
 # 1.2: the broken CachyOS build on this host is already stamped 9.7.1-1.1 —
 # the same-version skip would silently leave it in place (pandoc-cli
 # precedent); 1.2 also marks this as the second local delta over stock
-pkgrel=1.3
+pkgrel=4.1
 # Remote modules pinned by VTK's Remote/*.remote.cmake files
 # See https://gitlab.kitware.com/vtk/vtk/-/tree/master/Remote
 _vtk_module_MomentInvariants_commit=ccb44911b7e1ccf99a36fe4ca6b7755ac4c87743

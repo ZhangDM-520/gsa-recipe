@@ -1,6 +1,6 @@
 pkgbase = spandsp-git
 	pkgdesc = Low-level signal processing library for telephony (FreeSWITCH fork, git build)
-	pkgver = 3.1.1.r572.g8f1e164
+	pkgver = 3.1.1.r580.g8a1ca58
 	pkgrel = 1
 	url = https://github.com/freeswitch/spandsp
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = spandsp-git
 	makedepends = git
 	depends = glibc
 	depends = libtiff
-	provides = spandsp=3.1.1.r572.g8f1e164
+	provides = spandsp=3.1.1.r580.g8a1ca58
 	provides = libspandsp.so
 	conflicts = spandsp
 	conflicts = spandsp-docs
-	source = spandsp::git+https://github.com/freeswitch/spandsp.git#commit=8f1e1646bdec99eac5fd2cd92c35563f736b9b89
+	source = spandsp::git+https://github.com/freeswitch/spandsp.git#commit=8a1ca58291c9d8bd2f5adf1f86f1e2d56f7b3b0d
 	b2sums = SKIP
 
 pkgname = spandsp-git

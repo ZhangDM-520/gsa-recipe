@@ -1,6 +1,6 @@
 pkgbase = graphviz
 	pkgdesc = Graph visualization software
-	pkgver = 16.1.2
+	pkgver = 16.1.3
 	pkgrel = 1
 	url = https://www.graphviz.org/
 	install = graphviz.install
@@ -51,8 +51,8 @@ pkgbase = graphviz
 	provides = libgvplugin_vt.so
 	provides = libgvplugin_webp.so
 	provides = libgvplugin_xlib.so
-	source = https://gitlab.com/graphviz/graphviz/-/archive/16.1.2/graphviz-16.1.2.tar.gz
-	sha256sums = 807e2ce60392e98c5cc3af160fa2946ac686d399a5baa3b6595137e9207f65ab
-	b2sums = 6b991decafa4ae010adfdd18f3debb8775a8dcfeb1730eea907ba702a7a4b4a00798a637030143d275db90c5b9e56e095eafca4d19c5027828b547cb45dc0ef4
+	source = https://gitlab.com/graphviz/graphviz/-/archive/16.1.3/graphviz-16.1.3.tar.gz
+	sha256sums = 4e80e21cd5e7a5169b83bfcd27fe1ee6c3967e13faa24735ccbf8131bdd4a07b
+	b2sums = 3e86354e256efef11682554789537a33b2863d71d135c1a1c1380b82016e723b765b4f0c80bbaa85bf24a96336fd559dec6ca2ec294534ad149ec68521a66548
 
 pkgname = graphviz

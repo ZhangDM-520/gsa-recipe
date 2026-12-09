@@ -7,7 +7,7 @@
 
 _pkgname=libpsl
 pkgname=libpsl-git
-pkgver=0.23.3.r15.g88331da
+pkgver=0.23.3.r16.g491a7a7
 pkgrel=1
 pkgdesc='Public Suffix List library (git build)'
 url='https://github.com/rockdaboot/libpsl'
@@ -21,7 +21,7 @@ depends=('libidn2' 'libunistring')
 makedepends=('git' 'publicsuffix-list' 'python')
 provides=("libpsl=$pkgver" 'libpsl.so')
 conflicts=('libpsl')
-source=("git+https://github.com/rockdaboot/${_pkgname}.git#commit=88331dae18f1824ab033f7e77880cf65814fc21a")
+source=("git+https://github.com/rockdaboot/${_pkgname}.git#commit=491a7a7d44098ea5b4c7f5d982c7c06f67d92123")
 sha512sums=('SKIP')
 
 pkgver() {

@@ -1,7 +1,7 @@
 pkgbase = libvips
 	pkgdesc = A fast image processing library with low memory needs
-	pkgver = 8.18.7
-	pkgrel = 2.1
+	pkgver = 8.19.0
+	pkgrel = 1.1
 	url = https://libvips.github.io/libvips/
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -45,8 +45,8 @@ pkgbase = libvips
 	depends = pango
 	depends = poppler-glib
 	depends = zlib
-	source = https://github.com/libvips/libvips/releases/download/v8.18.7/vips-8.18.7.tar.xz
-	sha512sums = f1fb30f15c321c686ede573b3d00a850a9b138ea82473a5ad900454923758e0ee593ee9fb724a68aff389b506996719f9220e6f1fb62be375df15a7cb08edfa4
+	source = https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz
+	sha512sums = 668538ae53a6d8a5557e8ffee8aa3e09ff4eab09c3644fab5538fc99512643ae1abcac12b77f6ee3aa6e84c47391c903c27bd1b3db77e7c0e07020e2902bc946
 
 pkgname = libvips
 	optdepends = libheif: for heif module

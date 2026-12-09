@@ -3,7 +3,7 @@
 
 pkgname=qt6-serialport
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r2291.gf64fdd97
+pkgver=6.13.0_r2312.g9ce47c5e
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -22,7 +22,7 @@ makedepends=(cmake
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=8bc4d0cbda0479f9a7e49240231fb4a45372a7fa)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=9ce47c5e36affcca4229489d638eeeecc0421df9)
 sha256sums=('SKIP')
 
 build() {

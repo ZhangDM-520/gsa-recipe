@@ -1,7 +1,7 @@
 pkgbase = vte3
 	pkgdesc = Virtual Terminal Emulator widget
-	pkgver = 0.84.1
-	pkgrel = 1.2
+	pkgver = 0.84.3
+	pkgrel = 1.1
 	url = https://gitlab.gnome.org/GNOME/vte
 	arch = x86_64
 	license = LGPL-3.0-or-later
@@ -28,8 +28,8 @@ pkgbase = vte3
 	depends = systemd
 	depends = systemd-libs
 	options = !lto
-	source = vte-0.84.1.tar.xz::https://download.gnome.org/sources/vte/0.84/vte-0.84.1.tar.xz
-	b2sums = 4bc482451287faa5194edaee72004d10ec441ed750491b475a6b5b99e5328946d3eee96a992ec33b4b90bda31fe0fac81d8d0f2a7c33c1a7ff2a0030d2e9913c
+	source = vte-0.84.3.tar.xz::https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz
+	b2sums = 90a5798f81611df1d69e68ad167ca95b0e2a8d21c27ccf04c35981a155376455c197d853ae91aeb16597c0372ec9a98b04c6d0211e4d3d437bd5b3f77cca4abd
 
 pkgname = vte-common
 	pkgdesc = Virtual Terminal Emulator widget (common files)

@@ -3,7 +3,7 @@
 # Contributor: Maxime Gauduin (stock libzip)
 
 pkgname=libzip-git
-pkgver=1.12.1.r90.g3a504555
+pkgver=1.12.1.r165.g9ef79cee
 pkgrel=1
 pkgdesc="C library for reading, creating, and modifying zip archives (git build)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("libzip=$pkgver" 'libzip.so')
 # bare libzip.so: pacman 7.1 auto-derives libzip.so=4-64 (soname libzip.so.4
 # on the 1.11.x line)
 conflicts=('libzip')
-source=('git+https://github.com/nih-at/libzip.git#commit=3a5045558b229c446e12fde911a431d673ba282c')
+source=('git+https://github.com/nih-at/libzip.git#commit=9ef79ceec38dcd4fbbe3f4c03326ce3aa3b8fe6e')
 b2sums=('SKIP')
 
 pkgver() {

@@ -1,6 +1,6 @@
 pkgbase = librevenge
 	pkgdesc = library for REVerses ENGineered formats filters
-	pkgver = 0.0.6
+	pkgver = 0.0.7
 	pkgrel = 1.1
 	url = https://sf.net/p/libwpd/librevenge/
 	arch = x86_64
@@ -12,8 +12,8 @@ pkgbase = librevenge
 	depends = glibc
 	depends = libstdc++
 	depends = libgcc
-	source = https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-0.0.6/librevenge-0.0.6.tar.xz
-	sha256sums = 19eacf5ce55d7fe6a990a45142589cdf7da0c7b68701797f133482cb44f189fa
+	source = https://sourceforge.net/projects/libwpd/files/librevenge/librevenge-0.0.7/librevenge-0.0.7.tar.xz
+	sha256sums = 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
 
 pkgname = librevenge
 	provides = librevenge-0.0.so

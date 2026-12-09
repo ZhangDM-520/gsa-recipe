@@ -8,7 +8,7 @@
 # providers (stock carries no soname provides).
 
 pkgname=pdal
-pkgver=2.10.1
+pkgver=2.10.2
 # 1.2: the hard-broken CachyOS build already on the host is stamped
 # 2.10.1-1.1 — a plain stock-pkgrel+.1 collides with it, and the
 # same-version skip would silently leave the broken package in place
@@ -52,8 +52,8 @@ makedepends=(cmake
 source=("https://github.com/PDAL/PDAL/releases/download/${pkgver}/PDAL-${pkgver}-src.tar.bz2")
 # sha512 cross-checked against the official Arch packaging repo on
 # 2026-10-22 before computing the house pair
-sha256sums=('78765f1d06584c8e9b3b4a5b58c0ebea478d42ad21f1432717b31c20def05522')
-b2sums=('616c6bad77033ecb08fbd5b5cc1fede9f270d5122c45ac1319d1db78df9f2db05e406ab25541a42e1bd13eb081836c12df7ae3805dc6be4811dd15a4be5723dd')
+sha256sums=('882b97aa3ae5db682c3b2dc8edef4e29bcc7ecea51c70592e71bc1f34112ad00')
+b2sums=('ef43312f4469fd5c8e70a9ea1db31f871c8466a05c0aa94a82a7d61328cb003ee1151ba6d2ec4fd64be8d8aae131c3eb64c8ffc3a4644640470843e3bcc6e6f5')
 
 build() {
 

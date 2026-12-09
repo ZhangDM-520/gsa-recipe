@@ -3,7 +3,7 @@
 
 pkgname=qt6-webchannel
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r1169.g1399230
+pkgver=6.13.0_r1205.g17b38b4
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -22,7 +22,7 @@ makedepends=(cmake
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=3dd081df27b71bb2fac39273e5225988bfdb5915)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=17b38b4fc664c0a388e69e1d7a886eb541f21fda)
 sha256sums=('SKIP')
 
 build() {

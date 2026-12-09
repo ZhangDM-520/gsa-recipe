@@ -8,7 +8,7 @@
 
 pkgname=libnghttp2-git
 _pkgname=libnghttp2
-pkgver=1.71.0.r109.g28d4846d
+pkgver=1.71.0.r214.g121e84e0
 pkgrel=1
 pkgdesc='Framing layer of HTTP/2 is implemented as a reusable C library (git build)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('git')
 # soname shipped: libnghttp2.so.14
 provides=("libnghttp2=$pkgver" 'libnghttp2.so')
 conflicts=('libnghttp2' 'nghttp2<1.20.0-2')
-source=('git+https://github.com/nghttp2/nghttp2.git#commit=28d4846d201f0444f208cf6373b8563258feaafb'
+source=('git+https://github.com/nghttp2/nghttp2.git#commit=121e84e09030b4f4f3f15e3b80a6644be1ab9c8c'
         'git+https://github.com/ngtcp2/munit.git'
         'git+https://github.com/mruby/mruby.git'
         'git+https://github.com/tatsuhiro-t/neverbleed.git')

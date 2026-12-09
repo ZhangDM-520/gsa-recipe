@@ -4,7 +4,7 @@
 
 pkgname=luciole-git
 _pkgname=luciole
-pkgver=0.1.0.r301.gb40c96336
+pkgver=1.1.0.r706.gff27a2d02
 pkgrel=1
 pkgdesc='A native Wayland file manager with fast previews, tabs, split view and Miller columns'
 arch=('x86_64' 'aarch64')

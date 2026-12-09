@@ -13,7 +13,7 @@ _langs=(afr amh ara asm aze aze_cyrl bel ben bod bos bre bul cat ceb ces
     tel tgk tgl tha tir ton tur uig ukr urd uzb uzb_cyrl vie yid yor)
 
 pkgname=tesseract
-pkgver=5.5.4
+pkgver=5.5.5
 pkgrel=1.1
 pkgdesc='An OCR program'
 arch=(x86_64)
@@ -39,7 +39,7 @@ for _lang in "${_langs[@]}"; do
 done
 provides=(libtesseract.so)
 source=("$url/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('a8dbf8b8c8ee427ff6ad1d99116502feaf59440af1adb893caf60a6576826cf4')
+sha256sums=('b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79')
 
 build() {
   cd "$srcdir"/$pkgname-${pkgver}

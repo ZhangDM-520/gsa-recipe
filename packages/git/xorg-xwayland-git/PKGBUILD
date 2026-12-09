@@ -7,7 +7,7 @@
 source "$startdir/../../../lib/pgo.sh"
 
 pkgname=xorg-xwayland-git
-pkgver=24.1.15.r1261.gf6839e1d9
+pkgver=24.1.15.r1318.g4ec1ebcea
 pkgrel=1
 arch=('x86_64')
 license=(
@@ -44,7 +44,7 @@ makedepends=('meson' 'xorgproto' 'xtrans' 'libxkbfile' 'dbus'
              'piglit-git' 'weston'
              'libx11' 'libxext' 'libxi' 'libxt' 'libxtst' 'libxmu' 'libxaw'
              'xorg-bdftopcf' 'xorg-mkfontdir' 'xorg-xdpyinfo' 'xorg-xset')
-source=("xserver::git+https://gitlab.freedesktop.org/xorg/xserver.git#commit=f6839e1d9bef466caf75ff0d9c57a8c9e162771b"
+source=("xserver::git+https://gitlab.freedesktop.org/xorg/xserver.git#commit=4ec1ebceaed2e4ccc4b129553dbab8a6d31ee14e"
         # Training input for the PGO phase (phase 2): the X Test Suite the
         # piglit xts-render profile runs. Pinned deliberately — it shapes
         # codegen through the profile, so it moves on purpose, never with

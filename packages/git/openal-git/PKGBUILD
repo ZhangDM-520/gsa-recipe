@@ -10,7 +10,7 @@ pkgname=(
   openal-git
   openal-examples-git
 )
-pkgver=1.25.2.r352.g20b56ce9f
+pkgver=1.25.2.r604.gf9745d281
 pkgrel=1
 pkgdesc="Cross-platform 3D audio library, software implementation (git build)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ makedepends=(
   qt6-base
   sdl3
 )
-source=('openal-soft::git+https://github.com/kcat/openal-soft.git#commit=20b56ce9f5a1cc6ed8c41547e960e37e9f47bdd2')
+source=('openal-soft::git+https://github.com/kcat/openal-soft.git#commit=f9745d2810f7bb7d41185f1976128c3732deca47')
 b2sums=('SKIP')
 
 pkgver() {

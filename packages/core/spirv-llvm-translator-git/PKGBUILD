@@ -11,7 +11,7 @@ epoch=1
 # recomputes the same value at the pin). Rebuild in the same pass as
 # llvm-git — the translator links libLLVM and the LLVM snapshots have no
 # stable C++ ABI (coupled batch, abi=must).
-pkgver=r2587.dcdce7a
+pkgver=r2607.b677c14
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/KhronosGroup/SPIRV-LLVM-Translator"
@@ -21,7 +21,7 @@ checkdepends=(python python-setuptools llvm-git clang-opencl-headers-git)
 depends=(llvm-libs-git spirv-tools gcc-libs glibc)
 provides=("spirv-llvm-translator=$pkgver")
 conflicts=(spirv-llvm-translator spirv-llvm-translator-minimal-git)
-source=("git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator.git#commit=dcdce7a823c89208045e1a710499b44e4721a0d9"
+source=("git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator.git#commit=b677c14770a0007f5ae856d45ad3276166c39157"
         # Headers generation pinned by the translator's own
         # spirv-headers-tag.conf (commit cb42dec) — the system spirv-headers
         # package lags it (missing SubgroupBitcastShuffleINTEL enums,

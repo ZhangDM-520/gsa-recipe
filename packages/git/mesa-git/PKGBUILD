@@ -16,7 +16,7 @@ source "$startdir/../../../lib/pgo.sh"
 
 pkgname=mesa-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
-pkgver=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
+pkgver=27.0.0_devel.235625.5c23a0adedd.d41d8cd
 pkgrel=1.3
 arch=('x86_64')
 makedepends=(
@@ -108,7 +108,7 @@ license=('custom')
 # llvm-git — mesa links libLLVM and the LLVM snapshots have no stable C++
 # ABI (coupled batch, abi=must).
 source=(
-    'mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git#commit=9cc3f4f7ddb3df28348f4e26a960f746ea75f389'
+    'mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git#commit=5c23a0adeddf2638eb8359271d6d881b8f695659'
     'LICENSE'
 )
 sha256sums=('SKIP'

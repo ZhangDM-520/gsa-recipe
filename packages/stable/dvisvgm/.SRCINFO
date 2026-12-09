@@ -1,6 +1,6 @@
 pkgbase = dvisvgm
 	pkgdesc = A fast DVI, EPS, and PDF to SVG converter
-	pkgver = 3.6.1
+	pkgver = 3.7
 	pkgrel = 1
 	url = https://dvisvgm.de/
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = dvisvgm
 	depends = xxhash
 	depends = zlib
 	optdepends = mupdf-tools: to process PDF files
-	source = git+https://github.com/mgieseki/dvisvgm#tag=3.6.1
-	sha256sums = 4dce7f3eedbd9c150010a7790649d0cbfbe2a4be6ef2cd1349d11df255894923
+	source = git+https://github.com/mgieseki/dvisvgm#tag=3.7
+	sha256sums = 67a9c79730931b3035a9c89edab2f9c02756c79355cff92117265e856fd99d87
 
 pkgname = dvisvgm

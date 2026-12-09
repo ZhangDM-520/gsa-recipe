@@ -4,7 +4,7 @@
 # only)
 
 pkgname=libuv-git
-pkgver=1.53.0.r64.g0dc0e0908
+pkgver=1.53.0.r86.gfea3610e5
 pkgrel=1
 pkgdesc='A multi-platform support library with a focus on asynchronous I/O (git build)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('git')
 provides=("libuv=$pkgver" 'libuv.so')
 conflicts=('libuv')
 options=('staticlibs')
-source=('git+https://github.com/libuv/libuv.git#commit=0dc0e0908d61d7adc91ab48d05d30bcb931775c0')
+source=('git+https://github.com/libuv/libuv.git#commit=fea3610e5d8c30aa927adc1b935281de6b961117')
 b2sums=('SKIP')
 
 pkgver() {

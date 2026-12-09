@@ -70,7 +70,7 @@ pkgname=(
   vlc-plugins-visualization
 )
 pkgver=3.0.24
-pkgrel=4.1
+pkgrel=5.1
 pkgdesc='Free and open source cross-platform multimedia player and framework'
 url=https://www.videolan.org/vlc/
 arch=(x86_64)

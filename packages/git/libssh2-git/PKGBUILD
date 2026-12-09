@@ -14,7 +14,7 @@
 
 pkgname=libssh2-git
 _pkgname=libssh2
-pkgver=1.11.1.r1141.ge75fa9a5
+pkgver=1.11.1.r1154.g7dd3e137
 pkgrel=2
 pkgdesc="A library implementing the SSH2 protocol as defined by Internet Drafts (git build)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ conflicts=('libssh2')
 # no pinned tag to verify — fingerprint kept for documentation only, taken
 # from the stock Arch PKGBUILD (upstream-published release signer).
 validpgpkeys=('27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2')   # Daniel Stenberg
-source=("git+https://github.com/libssh2/${_pkgname}.git#commit=e75fa9a539d21e82d4920c126662e36984e97d61")
+source=("git+https://github.com/libssh2/${_pkgname}.git#commit=7dd3e137be8749ef23b26b56c96e73f3f4db37d5")
 sha256sums=('SKIP')
 
 pkgver() {

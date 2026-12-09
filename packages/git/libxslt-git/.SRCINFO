@@ -1,6 +1,6 @@
 pkgbase = libxslt-git
 	pkgdesc = XML stylesheet transformation library (git build)
-	pkgver = 1.1.45.r3.gd4ca6edc
+	pkgver = 1.1.45.r4.g24ee4028
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/libxslt/-/wikis/home
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = libxslt-git
 	depends = libgcrypt
 	depends = libxml2
 	depends = xz
-	provides = libxslt=1.1.45.r3.gd4ca6edc
+	provides = libxslt=1.1.45.r4.g24ee4028
 	provides = libexslt.so
 	provides = libxslt.so
 	conflicts = libxslt
 	conflicts = libxslt-docs
-	source = git+https://gitlab.gnome.org/GNOME/libxslt.git#commit=d4ca6edc9b85534c586260db61068083798ca8ed
+	source = git+https://gitlab.gnome.org/GNOME/libxslt.git#commit=24ee4028314847b061c2a2a50919b36736828bea
 	b2sums = SKIP
 
 pkgname = libxslt-git

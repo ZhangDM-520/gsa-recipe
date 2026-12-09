@@ -1,6 +1,6 @@
 pkgbase = libebur128-git
 	pkgdesc = A library implementing the EBU R128 loudness standard (git build)
-	pkgver = 1.2.6.r0.g67b33ab
+	pkgver = 1.2.6.r12.g1f3fc73
 	pkgrel = 1
 	url = https://github.com/jiixyj/libebur128
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = libebur128-git
 	makedepends = git
 	makedepends = cmake
 	depends = glibc
-	provides = libebur128=1.2.6.r0.g67b33ab
+	provides = libebur128=1.2.6.r12.g1f3fc73
 	provides = libebur128.so
 	conflicts = libebur128
 	options = staticlibs
-	source = git+https://github.com/jiixyj/libebur128.git#commit=67b33abe1558160ed76ada1322329b0e9e058b02
+	source = git+https://github.com/jiixyj/libebur128.git#commit=1f3fc73c9526c462405613e4fedca5d0f9fad9fc
 	sha256sums = SKIP
 
 pkgname = libebur128-git

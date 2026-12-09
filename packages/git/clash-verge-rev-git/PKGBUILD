@@ -1,5 +1,5 @@
 pkgname=clash-verge-rev-git
-pkgver=2.6.0.r155.g186ec116f
+pkgver=2.6.0.r176.g33aba3756
 pkgrel=1
 pkgdesc='Tauri desktop client for the Mihomo proxy core (development snapshot)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('cairo' 'dbus' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3'
 makedepends=('git' 'rust>=1.100' 'nodejs' 'pnpm>=12' 'go' 'pkgconf' 'libarchive')
 provides=("clash-verge-rev=$pkgver" "clash-verge=$pkgver")
 conflicts=('clash-verge-rev' 'clash-verge-rev-bin' 'clash-verge')
-_commit=186ec116fa93ed3fb55f97ffab1e63bb6ff43cd4
+_commit=33aba37569d3239ffbc447e840e2a3790e2d8c35
 _alpha_commit=faf5a5e0a2d72a31bac4de4f50e4f2250312fd23
 _service=2.8.2
 _core=1.19.34

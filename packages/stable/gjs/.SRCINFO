@@ -1,6 +1,6 @@
 pkgbase = gjs
 	pkgdesc = Javascript Bindings for GNOME
-	pkgver = 1.90.1
+	pkgver = 1.90.2
 	pkgrel = 1.1
 	epoch = 2
 	url = https://gitlab.gnome.org/GNOME/gjs
@@ -27,10 +27,10 @@ pkgbase = gjs
 	depends = libx11
 	depends = readline
 	provides = libgjs.so
-	source = git+https://gitlab.gnome.org/GNOME/gjs.git#tag=1.90.1?signed
+	source = git+https://gitlab.gnome.org/GNOME/gjs.git#tag=1.90.2?signed
 	source = git+https://gitlab.gnome.org/GNOME/gobject-introspection-tests.git
 	validpgpkeys = 53C0524AD3AE115F69C47D2D0E9D857756977391
-	b2sums = 6a2c3739c1cc23069f7c79a79fde0e1c10795f497018bb47908892936b45ba617421163f3e1f9df5e3415fe3444ee658099ca810e5eedf73118ea766864fb079
+	b2sums = 3519068b13d0b8db7fa4b6ed8b4a56aeb61a7380ade5ef5d9e542ad1b5e0d00c21846953b6d338f2aaed1dd557c3cb1de78da808ee6522d46ab46bbfafb5a8c8
 	b2sums = SKIP
 
 pkgname = gjs

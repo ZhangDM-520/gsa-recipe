@@ -1,6 +1,6 @@
 pkgbase = libultrahdr-git
 	pkgdesc = Codec for the Ultra HDR format (git build)
-	pkgver = 2.0.2.r42.g5f11729
+	pkgver = 2.0.2.r47.g979c537
 	pkgrel = 1
 	url = https://github.com/google/libultrahdr
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = libultrahdr-git
 	depends = libgcc
 	depends = libjpeg-turbo
 	depends = libstdc++
-	provides = libultrahdr=2.0.2.r42.g5f11729
+	provides = libultrahdr=2.0.2.r47.g979c537
 	provides = libuhdr.so
 	conflicts = libultrahdr
-	source = git+https://github.com/google/libultrahdr.git#commit=5f117294cb701170b9198ed8eae16270aa84896c
+	source = git+https://github.com/google/libultrahdr.git#commit=979c53728dd1bb8f6ca5d604aaa31d8880baaf12
 	b2sums = SKIP
 
 pkgname = libultrahdr-git

@@ -1,6 +1,6 @@
 pkgbase = qt6-serialport
 	pkgdesc = Provides access to hardware and virtual serial ports
-	pkgver = 6.13.0_r2291.gf64fdd97
+	pkgver = 6.13.0_r2312.g9ce47c5e
 	pkgrel = 1
 	url = https://www.qt.io
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = qt6-serialport
 	depends = libstdc++
 	depends = qt6-base
 	depends = systemd-libs
-	source = git+https://code.qt.io/qt/qtserialport#commit=8bc4d0cbda0479f9a7e49240231fb4a45372a7fa
+	source = git+https://code.qt.io/qt/qtserialport#commit=9ce47c5e36affcca4229489d638eeeecc0421df9
 	sha256sums = SKIP
 
 pkgname = qt6-serialport

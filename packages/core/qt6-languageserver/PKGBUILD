@@ -3,7 +3,7 @@
 
 pkgname=qt6-languageserver
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r654.g9ecf481
+pkgver=6.13.0_r674.g60e9fb1
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -19,7 +19,7 @@ makedepends=(cmake
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=4f993a10d3d6d6960bb6b248058d60b9a64dea04)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=60e9fb12e531a9b99f639b9970929a06ec309e33)
 # UNPINNED 2026-09-26: the 2026-09-08 pin to r647 (d845a85) existed because
 # dba4b9f ("update LSP types to 3.18") renamed the spec types
 # (Variant{1,2} → Partial/WholeDocument; untyped QJsonObject fields → typed

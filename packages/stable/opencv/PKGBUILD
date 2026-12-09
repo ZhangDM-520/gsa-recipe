@@ -37,7 +37,7 @@ pkgver=5.1.0
 # 13.2: the python-opencv split output returns — 13.1 is the broken
 # CachyOS string already installed on the host, and the same-version skip
 # would silently leave it in place (pandoc-cli precedent)
-pkgrel=4.1
+pkgrel=5.1
 pkgdesc='Open Source Computer Vision Library'
 arch=(x86_64)
 license=(Apache-2.0)

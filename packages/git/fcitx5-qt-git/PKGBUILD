@@ -7,7 +7,7 @@ pkgbase=$_pkgname-git
 # qt4 split removed 2026-09-07: qt4 not installed (EOL toolkit, would need a
 # monster AUR build) — no qt4 apps on this system need an im module.
 pkgname=(fcitx5-qt5-git fcitx5-qt6-git)
-pkgver=5.1.16.r1.g0285a5d
+pkgver=5.1.17.r0.gbb7dfb0
 pkgrel=2
 pkgdesc="Fcitx Qt Library"
 arch=('x86_64')
@@ -15,7 +15,7 @@ url="https://github.com/fcitx/fcitx5-qt"
 license=('LGPL-2.1-or-later')
 depends=('fcitx5-git')
 makedepends=('extra-cmake-modules' 'git' 'qt5-base' 'qt6-base' 'qt6-wayland' 'ninja')
-source=("git+$url.git#commit=0285a5d18367d8f3af80dab7e4819d5555982340"
+source=("git+$url.git#commit=bb7dfb0c0bea189d1ebd2d4dab1a1dfbdaed347a"
         "qt6-context-menu-primary-keyboard.patch")
 sha512sums=('SKIP'
             '2645d41181ced11f9666603f830a0b37eba354640085fbbaeb5538c3b62ffc0afc002a9f43f7aba1e22756cb9ccca89d7c68ac2d2c83ead6dc8f5f3ecaccb09a')

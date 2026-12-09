@@ -1,6 +1,6 @@
 pkgbase = qt6-quick3d
 	pkgdesc = Qt module and API for defining 3D content in Qt Quick
-	pkgver = 6.13.0_r5545.gf6f469c8f
+	pkgver = 6.13.0_r5695.g2f149c197
 	pkgrel = 3
 	url = https://www.qt.io
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = qt6-quick3d
 	depends = qt6-shadertools
 	depends = zlib
 	optdepends = assimp: assimp import plugin
-	source = git+https://code.qt.io/qt/qtquick3d#commit=da959e75ceafcc500c6c9fa9bedf6182af36f113
+	source = git+https://code.qt.io/qt/qtquick3d#commit=2f149c19700492d02a7b87190d16514d39c659cb
 	sha256sums = SKIP
 
 pkgname = qt6-quick3d

@@ -3,7 +3,7 @@
 
 pkgname=qt6-positioning
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r4386.g4c70c89a
+pkgver=6.13.0_r4423.g496bf6c98
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -27,7 +27,7 @@ optdepends=('geoclue: geoclue2 plugin')
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=a0f9f249dbff76c66560531cb9021c91986ea597)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=496bf6c98486ae5663bda604290602b56f70aefe)
 sha256sums=('SKIP')
 
 build() {

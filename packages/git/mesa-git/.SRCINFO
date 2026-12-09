@@ -1,6 +1,6 @@
 pkgbase = mesa-git
 	pkgdesc = an open-source implementation of the OpenGL specification, git version
-	pkgver = 27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
+	pkgver = 27.0.0_devel.235625.5c23a0adedd.d41d8cd
 	pkgrel = 1.3
 	url = https://www.mesa3d.org
 	arch = x86_64
@@ -49,20 +49,20 @@ pkgbase = mesa-git
 	depends = aur-llvm-libs-git
 	optdepends = opengl-man-pages: for the OpenGL API man pages
 	optdepends = aur-llvm-git: opencl
-	provides = vulkan-mesa-layers=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
+	provides = vulkan-mesa-layers=27.0.0_devel.235625.5c23a0adedd.d41d8cd
 	provides = opengl-driver
 	provides = vulkan-driver
-	provides = vulkan-intel=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-nouveau=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-radeon=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-swrast=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-virtio=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = libva-mesa-driver=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = mesa-libgl=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = mesa=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = opencl-mesa=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-mesa-device-select=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
-	provides = vulkan-mesa-implicit-layers=27.0.0_devel.233816.9cc3f4f7ddb.d41d8cd
+	provides = vulkan-intel=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-nouveau=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-radeon=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-swrast=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-virtio=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = libva-mesa-driver=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = mesa-libgl=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = mesa=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = opencl-mesa=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-mesa-device-select=27.0.0_devel.235625.5c23a0adedd.d41d8cd
+	provides = vulkan-mesa-implicit-layers=27.0.0_devel.235625.5c23a0adedd.d41d8cd
 	provides = libva-driver
 	conflicts = vulkan-mesa-layers
 	conflicts = opencl-clover-mesa
@@ -78,7 +78,7 @@ pkgbase = mesa-git
 	conflicts = vulkan-mesa-device-select
 	conflicts = vulkan-mesa-implicit-layers
 	options = !debug
-	source = mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git#commit=9cc3f4f7ddb3df28348f4e26a960f746ea75f389
+	source = mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git#commit=5c23a0adeddf2638eb8359271d6d881b8f695659
 	source = LICENSE
 	sha256sums = SKIP
 	sha256sums = 7fdc119cf53c8ca65396ea73f6d10af641ba41ea1dd2bd44a824726e01c8b3f2

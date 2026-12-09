@@ -1,6 +1,6 @@
 pkgbase = at-spi2-core-git
 	pkgdesc = Protocol definitions and daemon for D-Bus at-spi (git build)
-	pkgver = 2.62.0.1.r12.g10fbc4b6
+	pkgver = 2.62.0.1.r22.g1049c27b
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/at-spi2-core
 	arch = x86_64
@@ -20,16 +20,16 @@ pkgbase = at-spi2-core-git
 	depends = systemd
 	depends = xorg-xprop
 	optdepends = dbus-broker: Alternative bus implementation
-	provides = at-spi2-core=2.62.0.1.r12.g10fbc4b6
-	provides = at-spi2-atk=2.62.0.1.r12.g10fbc4b6
-	provides = atk=2.62.0.1.r12.g10fbc4b6
+	provides = at-spi2-core=2.62.0.1.r22.g1049c27b
+	provides = at-spi2-atk=2.62.0.1.r22.g1049c27b
+	provides = atk=2.62.0.1.r22.g1049c27b
 	provides = libatk-1.0.so
 	provides = libatk-bridge-2.0.so
 	provides = libatspi.so
 	conflicts = at-spi2-core
 	conflicts = at-spi2-atk
 	conflicts = atk
-	source = git+https://gitlab.gnome.org/GNOME/at-spi2-core.git#commit=10fbc4b6efc9261f05782ea7f8ca4b41b9a46356
+	source = git+https://gitlab.gnome.org/GNOME/at-spi2-core.git#commit=1049c27bdc01b0992d4c18d7cda3f5e564b2a004
 	b2sums = SKIP
 
 pkgname = at-spi2-core-git

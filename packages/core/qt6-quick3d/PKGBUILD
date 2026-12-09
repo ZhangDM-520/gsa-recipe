@@ -4,7 +4,7 @@
 
 pkgname=qt6-quick3d
 # placeholder — overridden by pkgver() (git describe on dev branch)
-pkgver=6.13.0_r5545.gf6f469c8f
+pkgver=6.13.0_r5695.g2f149c197
 pkgrel=3
 arch=(x86_64)
 url='https://www.qt.io'
@@ -42,7 +42,7 @@ _pkgfn=${pkgname/6-/}
 # (2026-12-09; the --fuzz=0 tripwire aborted prepare() exactly as designed).
 # The prepare() assertions now pin UPSTREAM's variant API as the tripwire.
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=da959e75ceafcc500c6c9fa9bedf6182af36f113)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=2f149c19700492d02a7b87190d16514d39c659cb)
 sha256sums=('SKIP')
 
 prepare() {

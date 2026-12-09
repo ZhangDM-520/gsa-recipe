@@ -1,6 +1,6 @@
 pkgbase = qt6-graphs
 	pkgdesc = Qt Graphs for data visualization (2D and 3D)
-	pkgver = 6.13.0_r1749.g9dd8d391
+	pkgver = 6.13.0_r1809.ga9514041
 	pkgrel = 1
 	url = https://www.qt.io
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = qt6-graphs
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-quick3d
-	source = git+https://code.qt.io/qt/qtgraphs#commit=297f9bf5c2de498773b85d806974229805a043cc
+	source = git+https://code.qt.io/qt/qtgraphs#commit=a9514041faba0d1af7ba405bef058c48b088ef72
 	sha256sums = SKIP
 
 pkgname = qt6-graphs

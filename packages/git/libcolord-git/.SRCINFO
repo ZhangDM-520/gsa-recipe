@@ -1,6 +1,6 @@
 pkgbase = libcolord-git
 	pkgdesc = System daemon for managing color devices (client library, git build)
-	pkgver = 1.4.8.r79.g78a33c9
+	pkgver = 1.4.8.r81.g64a3a66
 	pkgrel = 1
 	url = https://www.freedesktop.org/software/colord/
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = libcolord-git
 	depends = lcms2
 	depends = libgcc
 	depends = systemd-libs
-	provides = libcolord=1.4.8.r79.g78a33c9
+	provides = libcolord=1.4.8.r81.g64a3a66
 	provides = libcolord=1.4.8-2
 	provides = libcolord.so
 	provides = libcolordcompat.so
 	conflicts = libcolord
-	source = git+https://github.com/hughsie/colord#commit=78a33c9fb83ce4cca42864ec360ce6937d2ac1f4
+	source = git+https://github.com/hughsie/colord#commit=64a3a664fdadb78c4a6b550c9986ac72a0e1c57f
 	b2sums = SKIP
 
 pkgname = libcolord-git

@@ -4,7 +4,7 @@
 # only)
 
 pkgname=libwmf-git
-pkgver=0.2.17.r11.g86dc6b1
+pkgver=0.2.17.r13.g907b305
 pkgrel=1
 pkgdesc="A library for reading vector images in Microsoft's native Windows Metafile Format (git build)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=('git' 'libxt')
 provides=("libwmf=$pkgver" 'libwmf-0.2.so' 'libwmflite-0.2.so')
 conflicts=('libwmf')
 options=('staticlibs')
-source=('git+https://github.com/caolanm/libwmf.git#commit=86dc6b163b0146acd20a768b4a9f10881824015f')
+source=('git+https://github.com/caolanm/libwmf.git#commit=907b305624dc8ef74b0fac4f6b200af5a6cb2a76')
 b2sums=('SKIP')
 
 pkgver() {

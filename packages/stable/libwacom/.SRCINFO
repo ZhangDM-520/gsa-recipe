@@ -1,6 +1,6 @@
 pkgbase = libwacom
 	pkgdesc = Library to identify Wacom tablets and their features
-	pkgver = 2.20.0
+	pkgver = 2.20.1
 	pkgrel = 1
 	url = https://github.com/linuxwacom/libwacom/wiki
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = libwacom
 	depends = libgcc
 	optdepends = python-libevdev: for libwacom-show-stylus
 	optdepends = python-pyudev: for libwacom-show-stylus
-	source = https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.0/libwacom-2.20.0.tar.xz
-	source = https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.0/libwacom-2.20.0.tar.xz.sig
+	source = https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.1/libwacom-2.20.1.tar.xz
+	source = https://github.com/linuxwacom/libwacom/releases/download/libwacom-2.20.1/libwacom-2.20.1.tar.xz.sig
 	validpgpkeys = 3C2C43D9447D5938EF4551EBE23B7E70B467F0BF
-	sha256sums = 370b45b5e05a91960df0aeb9c9481ae05846aab92ab2d4ec66945a0da4216888
+	sha256sums = 1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47
 	sha256sums = SKIP
 
 pkgname = libwacom

@@ -3,7 +3,7 @@
 # Contributor: Andreas Radke <andyrtr@archlinux.org> (stock nettle)
 
 pkgname=nettle-git
-pkgver=4.0.r79.g6625f46e
+pkgver=4.0.r87.g075f7814
 pkgrel=1
 pkgdesc="A low-level cryptographic library (git build)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=("nettle=$pkgver" 'libhogweed.so' 'libnettle.so')
 # libnettle.so.9 + libhogweed.so.7 (LIBNETTLE_MAJOR=9/LIBHOGWEED_MAJOR=7) —
 # pacman 7.1 derives versioned provides from the bare entries
 conflicts=('nettle')
-source=('nettle::git+https://git.lysator.liu.se/nettle/nettle.git#commit=6625f46e9b25d8699546edcac1b72d4bcbe54354')
+source=('nettle::git+https://git.lysator.liu.se/nettle/nettle.git#commit=075f781415cbb8ac5560d543f7436a622c9b29b4')
 b2sums=('SKIP')
 
 pkgver() {

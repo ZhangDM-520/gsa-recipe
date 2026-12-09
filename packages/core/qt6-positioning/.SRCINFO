@@ -1,6 +1,6 @@
 pkgbase = qt6-positioning
 	pkgdesc = Provides access to position, satellite and area monitoring classes
-	pkgver = 6.13.0_r4386.g4c70c89a
+	pkgver = 6.13.0_r4423.g496bf6c98
 	pkgrel = 1
 	url = https://www.qt.io
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = qt6-positioning
 	depends = qt6-declarative
 	depends = qt6-serialport
 	optdepends = geoclue: geoclue2 plugin
-	source = git+https://code.qt.io/qt/qtpositioning#commit=a0f9f249dbff76c66560531cb9021c91986ea597
+	source = git+https://code.qt.io/qt/qtpositioning#commit=496bf6c98486ae5663bda604290602b56f70aefe
 	sha256sums = SKIP
 
 pkgname = qt6-positioning

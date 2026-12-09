@@ -4,7 +4,7 @@
 
 pkgname=qt6-graphs
 # placeholder — overridden by pkgver() (git describe is unusable on dev branches)
-pkgver=6.13.0_r1749.g9dd8d391
+pkgver=6.13.0_r1809.ga9514041
 pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
@@ -24,7 +24,7 @@ makedepends=(cmake
 groups=(qt6)
 _pkgfn=${pkgname/6-/}
 _snapshot_ref=dev
-source=(git+https://code.qt.io/qt/$_pkgfn#commit=297f9bf5c2de498773b85d806974229805a043cc)
+source=(git+https://code.qt.io/qt/$_pkgfn#commit=a9514041faba0d1af7ba405bef058c48b088ef72)
 sha256sums=('SKIP')
 
 build() {

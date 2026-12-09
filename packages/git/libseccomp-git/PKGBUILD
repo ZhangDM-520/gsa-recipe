@@ -20,7 +20,7 @@
 
 pkgname=libseccomp-git
 _pkgname=libseccomp
-pkgver=2.6.1.r0.ga81cc2d
+pkgver=2.6.2.r0.g72d9090
 pkgrel=1
 pkgdesc="Enhanced seccomp library (git build)"
 arch=('x86_64')
@@ -39,7 +39,7 @@ validpgpkeys=(
   '47A68FCE37C7D7024FD65E11356CE62C2B524099' # Tom Hromatka <tom.hromatka@oracle.com>
 )
 _snapshot_ref=release-2.6
-source=("git+https://github.com/seccomp/${_pkgname}.git#commit=a81cc2de8ee7a33633defc88bb8a2d986b421613")
+source=("git+https://github.com/seccomp/${_pkgname}.git#commit=72d90906ebcc6a2706868d58404e10a3086ed142")
 sha256sums=('SKIP')
 
 pkgver() {

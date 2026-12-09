@@ -10,7 +10,7 @@ pkgname=(
   rust-git
   rust-src-git
 )
-pkgver=1.102.0.r346919.g8eb778d
+pkgver=1.102.0.r351017.g2e58491
 pkgrel=2
 epoch=1
 _target_cpu="${GSA_TARGET_CPU:-}"
@@ -65,7 +65,7 @@ options=(
 # pin). Rebuild in the same pass as llvm-git — rustc links libLLVM and the
 # LLVM snapshots have no stable C++ ABI (see JOURNAL 2026-09-07).
 source=(
-  git+https://github.com/rust-lang/rust.git#commit=8eb778d04094d3af4b26580cab327e0413eb1e02
+  git+https://github.com/rust-lang/rust.git#commit=2e58491e1b7ae529b8c9719bdad9bfac2b7f8d6f
   0001-bootstrap-Change-libexec-dir.patch
   0002-bootstrap-Change-bash-completion-dir.patch
   0003-bootstrap-Workaround-for-system-stage0.patch

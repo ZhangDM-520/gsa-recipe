@@ -1,6 +1,6 @@
 pkgbase = openal-git
 	pkgdesc = Cross-platform 3D audio library, software implementation (git build)
-	pkgver = 1.25.2.r352.g20b56ce9f
+	pkgver = 1.25.2.r604.gf9745d281
 	pkgrel = 1
 	url = https://github.com/kcat/openal-soft
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = openal-git
 	makedepends = portaudio
 	makedepends = qt6-base
 	makedepends = sdl3
-	source = openal-soft::git+https://github.com/kcat/openal-soft.git#commit=20b56ce9f5a1cc6ed8c41547e960e37e9f47bdd2
+	source = openal-soft::git+https://github.com/kcat/openal-soft.git#commit=f9745d2810f7bb7d41185f1976128c3732deca47
 	b2sums = SKIP
 
 pkgname = openal-git
@@ -29,15 +29,15 @@ pkgname = openal-git
 	depends = libstdc++
 	depends = qt6-base
 	optdepends = fluidsynth: MIDI rendering
-	provides = openal=1.25.2.r352.g20b56ce9f
+	provides = openal=1.25.2.r604.gf9745d281
 	provides = libopenal.so
 	conflicts = openal
 
 pkgname = openal-examples-git
 	pkgdesc = OpenAL Soft example programs (git build)
-	depends = openal-git=1.25.2.r352.g20b56ce9f-1
+	depends = openal-git=1.25.2.r604.gf9745d281-1
 	depends = ffmpeg
 	depends = libsndfile
 	depends = sdl3
-	provides = openal-examples=1.25.2.r352.g20b56ce9f
+	provides = openal-examples=1.25.2.r604.gf9745d281
 	conflicts = openal-examples

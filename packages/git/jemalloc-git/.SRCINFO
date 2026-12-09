@@ -1,6 +1,6 @@
 pkgbase = jemalloc-git
 	pkgdesc = General purpose malloc implementation
-	pkgver = 5.4.0.r95.gecb4556b
+	pkgver = 5.4.0.r130.gefcb1ab6
 	pkgrel = 1
 	url = https://jemalloc.net/
 	arch = i686
@@ -10,10 +10,10 @@ pkgbase = jemalloc-git
 	depends = glibc
 	depends = sh
 	optdepends = perl: for running jeprof
-	provides = jemalloc=5.4.0.r95.gecb4556b
+	provides = jemalloc=5.4.0.r130.gefcb1ab6
 	provides = libjemalloc.so
 	conflicts = jemalloc
-	source = git+https://github.com/jemalloc/jemalloc.git#commit=ecb4556becc8d0b54ab9627d8b5508a5295904ff
+	source = git+https://github.com/jemalloc/jemalloc.git#commit=efcb1ab679c3c1698d872e70a258735b17e97858
 	sha256sums = SKIP
 
 pkgname = jemalloc-git
