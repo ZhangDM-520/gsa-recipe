@@ -10,7 +10,7 @@
 
 pkgname=nodejs
 pkgver=26.14.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Evented I/O for V8 javascript ("Current" release)'
 arch=('x86_64')
 url='https://nodejs.org/'
@@ -48,7 +48,7 @@ source=("git+https://github.com/nodejs/node.git#tag=v$pkgver?signed"
         '0002-lief-include-sstream-explicitly.patch')
 
 sha512sums=('74f1ace810901dd02311ef7deac5aa04628cbd434efdd64e27a2ed066dd42a6d878f18ff2c54cf9c0c3814b07db9e564707703bf1a66695267abbdc78408c086'
-            '6d3b819a703faa6f25b118c7467afaf8900472e83f58aed68e643f36b711741d2faf1a9cc025ae222731d7013c98e1d59b61d1717c02eabebc0e8106eef52305'
+            '15a8bb3f5ea5c82180ca1ad5d5e6fbecab305dd0b522a4627c3c81cb9dd3f03d4c84348fc9a86577979160fd159be3d408793ac8f988aad28968d00e3d418758'
             'b053f6c21f5dc3d36d48a1c142038bc9f2f5d7184f9a878c5e78eba5fb025d12a5e674b6cc3d5e35e3d504551b3c90f9047cc12f9561624bdd850607fa925113')
 validpgpkeys=(
   '8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600' # Michaël Zasso (Targos) <targos@protonmail.com>
@@ -74,6 +74,10 @@ prepare() {
   # serves ECMAScript's per-code-unit, non-unicode matching). ICU master
   # (79.x, Unicode 17) added U+1DF95 to the U+00DF/U+1E9E classes, so the
   # unpatched generator aborts at build time; measured 2026-10-07.
+  # 2026-12-10: v26.14.0 refactored the generator — the check walk now calls
+  # plain `Canonicalize(c2)` (no RegExpCaseFolding:: qualification at the call
+  # site) and both walks moved ~50 lines deeper; the refreshed patch carries
+  # the v26.14.0 context (fuzz=0). BMP-only guard intent unchanged.
   patch -Np1 --fuzz=0 \
     -i "$srcdir/0001-v8-regexp-special-case-keep-class-walk-bmp-only.patch"
 

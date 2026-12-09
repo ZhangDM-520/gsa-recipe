@@ -1,6 +1,6 @@
 --- a/deps/v8/src/regexp/gen-regexp-special-case.cc
 +++ b/deps/v8/src/regexp/gen-regexp-special-case.cc
-@@ -73,6 +73,15 @@
+@@ -123,6 +123,15 @@ void PrintSpecial(std::ofstream& out) {
      for (int32_t j = 0; j < current.getRangeCount(); j++) {
        for (UChar32 c = current.getRangeStart(j); c <= current.getRangeEnd(j);
             c++) {
@@ -16,7 +16,7 @@
          if (c == i) {
            continue;
          }
-@@ -116,6 +125,12 @@
+@@ -167,6 +176,12 @@ void PrintSpecial(std::ofstream& out) {
        for (int32_t j = 0; j < current.getRangeCount(); j++) {
          for (UChar32 c2 = current.getRangeStart(j);
               c2 <= current.getRangeEnd(j); c2++) {
@@ -26,6 +26,6 @@
 +          if (c2 >= kNonBmpStart) {
 +            continue;
 +          }
-           CHECK_EQ(canonical, RegExpCaseFolding::Canonicalize(c2));
+           CHECK_EQ(canonical, Canonicalize(c2));
          }
        }
