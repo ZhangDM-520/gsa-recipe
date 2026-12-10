@@ -20,8 +20,9 @@ license=(BSD-3-Clause)
 # auto-versions stems from the built ELF).
 provides=(libopenvr_api.so)
 depends=(jsoncpp
-         # soname pin: resolves to the tree's jsoncpp-git (libjsoncpp.so.28);
-         # stock jsoncpp (libjsoncpp.so.27) must never satisfy this recipe
+         # soname pin: auto-versioned from the linked ELF at package time
+         # (libjsoncpp.so=27-64 — the tree's stock-synced jsoncpp release);
+         # a silent soname swap must never slip through
          libjsoncpp.so
          libgl)
 makedepends=(cmake)

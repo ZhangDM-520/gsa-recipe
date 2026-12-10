@@ -13,10 +13,10 @@ depends=(
   'glibc' 'ncurses' 'libassuan' 'libsecret' 'glib2'
   # Not trimmable: each shipped pinentry backend hard-links its toolkit
   # (gtk/Qt5/Qt6/gcr), so these are runtime links, not optional backends.
-  'gcr-4' 'gtk3' 'kguiaddons' 'kwindowsystem'
+  'gcr-4' 'gtk2' 'gtk3' 'kguiaddons' 'kwindowsystem'
   'libx11' 'qt5-base' 'qt5-x11extras' 'qt6-base'
 )
-makedepends=('qt6-base' 'gtk2-compat' 'gcr' 'kguiaddons' 'kwindowsystem')
+makedepends=('qt6-base' 'gtk2' 'gcr' 'kguiaddons' 'kwindowsystem')
 source=("https://www.gnupg.org/ftp/gcrypt/${pkgname}/${pkgname}-${pkgver}.tar.bz2"{,.sig}
         'pinentry')
 sha256sums=('c2970f16d6afb66ecddfca767d743936c86239bff936eed7fd7597a678414b63'
@@ -44,6 +44,7 @@ build() {
     --enable-fallback-curses \
     --enable-pinentry-emacs \
     --enable-pinentry-gnome3 \
+    --enable-pinentry-gtk2 \
     --enable-pinentry-qt \
     --enable-libsecret
 
@@ -62,7 +63,9 @@ package() {
   make DESTDIR="${pkgdir}" install
   install -Dm 755 ../pinentry -t "${pkgdir}/usr/bin"
 
-  # The -gtk backend has been built to be used with GTK3.
+  # The wrapper probes /usr/bin/pinentry-$backend names: pinentry-gtk-2 is
+  # renamed to pinentry-gtk. Built against the tree's real gtk2 (the
+  # gtk2-compat shim conflicts with gtk2 and simulates GTK2 over GTK3).
   mv "${pkgdir}/usr/bin/pinentry-gtk"{-2,}
 
   # trim: man pages (man1 pinentry family) (docs) — not shipped

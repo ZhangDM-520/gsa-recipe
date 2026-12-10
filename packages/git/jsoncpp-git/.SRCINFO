@@ -1,21 +1,20 @@
 pkgbase = jsoncpp-git
-	pkgdesc = C++ library for interacting with JSON (git build)
-	pkgver = 1.9.8.r18.g93acc7b1
-	pkgrel = 1
+	pkgdesc = C++ library for interacting with JSON (stock-synced release build)
+	pkgver = 1.9.8
+	pkgrel = 1.1
 	url = https://github.com/open-source-parsers/jsoncpp
 	arch = x86_64
 	license = MIT
 	license = custom:Public_Domain
-	makedepends = git
 	makedepends = meson
 	makedepends = ninja
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	provides = jsoncpp=1.9.8.r18.g93acc7b1
+	provides = jsoncpp=1.9.8
 	provides = libjsoncpp.so
 	conflicts = jsoncpp
-	source = git+https://github.com/open-source-parsers/jsoncpp.git#commit=93acc7b155048f1a66c43235cc205519f1e7a6ea
-	b2sums = SKIP
+	source = jsoncpp-1.9.8.tar.gz::https://github.com/open-source-parsers/jsoncpp/archive/1.9.8.tar.gz
+	b2sums = 5af250cf6d641cc7d8c4897222cc97ccdcf110db0858abf11656835e91eb1976ee82c2cdf26e0b244aa914e2b2d8ca796a9642419f6d567bbd234a6b02bf82ff
 
 pkgname = jsoncpp-git

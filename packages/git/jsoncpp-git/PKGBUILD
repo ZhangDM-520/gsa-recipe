@@ -3,23 +3,24 @@
 
 pkgname=jsoncpp-git
 _pkgname=jsoncpp
-pkgver=1.9.8.r18.g93acc7b1
-pkgrel=1
-pkgdesc="C++ library for interacting with JSON (git build)"
+pkgver=1.9.8
+pkgrel=1.1
+pkgdesc="C++ library for interacting with JSON (stock-synced release build)"
 arch=('x86_64')
 url="https://github.com/open-source-parsers/jsoncpp"
 license=('MIT' 'custom:Public_Domain')
 depends=('glibc' 'libgcc' 'libstdc++')
-makedepends=('git' 'meson' 'ninja')
+makedepends=('meson' 'ninja')
 provides=("jsoncpp=$pkgver" 'libjsoncpp.so')
 conflicts=('jsoncpp')
-source=("git+https://github.com/open-source-parsers/${_pkgname}.git#commit=93acc7b155048f1a66c43235cc205519f1e7a6ea")
-b2sums=('SKIP')
-
-pkgver() {
-  cd "$_pkgname"
-  git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//'
-}
+# 2026-12-10 (owner ruling): stock sync — drop the git tracking. Tracking
+# master's describe version (1.9.8.r18.g93acc7b1) shipped the SONAME .28 of
+# post-1.9.8 development, while stock jsoncpp 1.9.8 and the stock-substituted
+# vtk link .27 — the substitute could not load against us. Pin the 1.9.8
+# release (SONAME .27) and let the version sync track stock; vtk stays the
+# stock substitute and its consumers rebuild against the release soname.
+source=("$_pkgname-$pkgver.tar.gz::https://github.com/open-source-parsers/${_pkgname}/archive/$pkgver.tar.gz")
+b2sums=('5af250cf6d641cc7d8c4897222cc97ccdcf110db0858abf11656835e91eb1976ee82c2cdf26e0b244aa914e2b2d8ca796a9642419f6d567bbd234a6b02bf82ff')
 
 build() {
 
@@ -27,11 +28,11 @@ build() {
 
   # upstream gained a meson build after the stale AUR cmake recipe; stock
   # jsoncpp now uses it too (shared + static builds, like stock)
-  arch-meson "$_pkgname" build --default-library shared -D tests=false
+  arch-meson "$_pkgname-$pkgver" build --default-library shared -D tests=false
   meson compile -C build -j "$_jobs"
 
   CXXFLAGS="$CXXFLAGS -ffat-lto-objects" \
-    arch-meson "$_pkgname" build-static --default-library static -D tests=false
+    arch-meson "$_pkgname-$pkgver" build-static --default-library static -D tests=false
   meson compile -C build-static -j "$_jobs"
 }
 
@@ -41,5 +42,5 @@ package() {
   # jsoncpp ships a broken CMake package config (stock jsoncpp):
   # https://github.com/open-source-parsers/jsoncpp/issues/1568
   rm -rf "$pkgdir/usr/lib/cmake"
-  install -Dm644 "$_pkgname/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "$_pkgname-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
 }
