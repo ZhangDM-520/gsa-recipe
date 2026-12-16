@@ -1,0 +1,5 @@
+id = "pipewire"
+groups = ["stable", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"
+external = ["sdl2", "wireplumber"]

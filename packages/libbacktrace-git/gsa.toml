@@ -1,0 +1,3 @@
+id = "libbacktrace-git"
+groups = ["git"]
+update_mode = "devel"

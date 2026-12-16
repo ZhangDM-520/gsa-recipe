@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/core/gtk4-git"
+recipe="packages/gtk4-git"
 assets=(
     gtk-update-icon-cache.hook
     gtk-update-icon-cache.script

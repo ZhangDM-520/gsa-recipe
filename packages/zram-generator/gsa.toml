@@ -1,0 +1,4 @@
+id = "zram-generator"
+groups = ["stable"]
+tags = ["abi=should"]
+update_mode = "stable"

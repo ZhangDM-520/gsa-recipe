@@ -1,0 +1,3 @@
+id = "libgcrypt"
+groups = ["stable", "core"]
+update_mode = "stable"

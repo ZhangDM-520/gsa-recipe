@@ -1,0 +1,4 @@
+id = "qt5-speech"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"

@@ -1,0 +1,4 @@
+id = "libsasl"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["mariadb-libs", "postgresql-libs"]

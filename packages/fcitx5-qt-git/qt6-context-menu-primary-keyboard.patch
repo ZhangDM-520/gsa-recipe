@@ -1,0 +1,16 @@
+diff --git a/qt5/platforminputcontext/qfcitxplatforminputcontext.cpp b/qt5/platforminputcontext/qfcitxplatforminputcontext.cpp
+index a156b9a..4433e68 100644
+--- a/qt5/platforminputcontext/qfcitxplatforminputcontext.cpp
++++ b/qt5/platforminputcontext/qfcitxplatforminputcontext.cpp
+@@ -1055,7 +1055,11 @@ void QFcitxPlatformInputContext::forwardEvent(QWindow *window,
+             globalPos = window->screen()->handle()->cursor()->pos();
+             pos = window->mapFromGlobal(globalPos);
+         }
++#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
++        QWindowSystemInterface::handleContextMenuEvent(window, QInputDevice::primaryKeyboard(), pos,
++#else
+         QWindowSystemInterface::handleContextMenuEvent(window, false, pos,
++#endif
+                                                        globalPos, modifiers);
+     }
+     QWindowSystemInterface::handleExtendedKeyEvent(window, time, type, qtcode,

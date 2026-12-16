@@ -1,0 +1,4 @@
+id = "chromaprint"
+groups = ["stable"]
+update_mode = "stable"
+external = ["ffmpeg", "libavcodec.so", "libavformat.so", "libavutil.so", "libswresample.so"]

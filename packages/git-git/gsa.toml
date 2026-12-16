@@ -1,0 +1,4 @@
+id = "git-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["curl", "glib2", "grep", "libsecret", "perl", "shadow"]

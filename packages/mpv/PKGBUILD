@@ -1,0 +1,82 @@
+# Maintainer: Christian Hesse <mail@eworm.de>
+# Maintainer: Robin Candau <antiz@archlinux.org>
+# Contributor: Bartłomiej Piotrowski <bpiotrowski@archlinux.org>
+# Contributor: Eivind Uggedal <eivind@uggedal.com>
+
+pkgname=mpv
+epoch=1
+pkgver=0.42.0
+pkgrel=3.1
+pkgdesc='a free, open source, and cross-platform media player'
+arch=('x86_64')
+license=('GPL-2.0-or-later AND LGPL-2.1-or-later')
+url='https://mpv.io/'
+depends=('alsa-lib' 'desktop-file-utils' 'ffmpeg' 'glibc' 'hicolor-icon-theme'
+         'jack' 'lcms2' 'libarchive' 'libass' 'libbluray' 'libcdio'
+         'libcdio-paranoia' 'libdisplay-info' 'libdrm' 'libdvdnav' 'libdvdread' 'libegl' 'libgl'
+         'libglvnd' 'libjpeg-turbo' 'libplacebo' 'libpulse' 'libsixel' 'libva'
+         'libvdpau' 'libx11' 'libxext' 'libxkbcommon' 'libxpresent' 'libxrandr'
+         'libxss' 'libxv' 'luajit' 'mesa' 'mujs' 'libpipewire' 'rubberband' 'sdl2'
+         'sndio'  # x4 shipped DT_NEEDED libsndio.so.7 (rule-54 declared-deps sweep); sndio carries libsndio.so=7-64 (expac-evidenced)
+         'openal' 'uchardet' 'vapoursynth' 'vulkan-icd-loader' 'wayland' 'zlib')
+makedepends=('git' 'meson' 'python-docutils' 'ladspa' 'wayland-protocols'
+             'ffnvcodec-headers' 'vulkan-headers')
+optdepends=('yt-dlp: for video-sharing websites playback')
+provides=('libmpv.so')
+options=('!emptydirs')
+# v0.42.0 moved the release tag from sfan5 to the maintainer who signs it now;
+# makepkg matches VALIDSIG's primary-key field, so the primary is pinned even
+# though the tag carries a signing-subkey signature (verify_signature.sh arg10)
+validpgpkeys=('DE537FA4CD83E657227D6461D6CA75F6505F42A5') # Kacper Michajłow <kasper93@gmail.com>
+source=("git+https://github.com/mpv-player/mpv.git?signed#tag=v${pkgver}")
+sha256sums=('b65fdea5cb43fd2cf2899ce785bacd9b08b8494faa801e3d1106fec4d537e71b')
+
+build() {
+  local _meson_options=(
+    --auto-features auto
+
+    -Dlibmpv=true
+    -Dgl-x11=enabled
+    -Dcaca=disabled
+    -Dcdda=enabled
+    -Ddrm=enabled
+    -Ddvbin=enabled
+    -Ddvdnav=enabled
+    -Dlibarchive=enabled
+    -Dopenal=enabled
+    -Dsdl2-audio=enabled
+    -Dsdl2-video=enabled
+    -Dsdl2-gamepad=enabled
+  )
+
+  arch-meson "${pkgname}" build "${_meson_options[@]}"
+
+  meson compile -C build
+}
+
+check() {
+  meson test -C build
+}
+
+package() {
+  depends+=('libasound.so' 'libavcodec.so' 'libavdevice.so' 'libavfilter.so'
+            'libavformat.so' 'libavutil.so' 'libdisplay-info.so' 'libswresample.so' 'libswscale.so'
+            'libjack.so' 'liblcms2.so' 'libarchive.so' 'libass.so' 'libbluray.so'
+            'libjpeg.so' 'libplacebo.so' 'libpulse.so' 'libva.so' 'libva-drm.so'
+            'libva-wayland.so' 'libva-x11.so' 'libxkbcommon.so' 'librubberband.so')
+
+  meson install -C build --destdir "${pkgdir}"
+
+  # delete private entries only required for static linking
+  sed -i -e '/Requires.private/d' -e '/Libs.private/d' "${pkgdir}"/usr/lib/pkgconfig/mpv.pc
+
+  # trim: docs/man — the DOCS/{encoding.rst,tech-overview.txt} install and the
+  # generated man pages are not shipped in this lean consumer-rebuild recipe
+  rm -rf "${pkgdir}"/usr/share/doc "${pkgdir}"/usr/share/man
+
+  install -m0644 "${pkgname}"/TOOLS/{umpv,mpv_identify.sh,stats-conv.py,idet.sh,lua/*} \
+    -D -t "${pkgdir}"/usr/share/mpv/scripts
+
+  install -Dm644 "${pkgname}"/{LICENSE.GPL,LICENSE.LGPL} \
+    -t "${pkgdir}"/usr/share/licenses/"${pkgname}"
+}

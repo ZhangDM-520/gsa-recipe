@@ -22,7 +22,7 @@ set -euo pipefail
 # Static inspection only — this never runs a build.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/stable/ripgrep"
+recipe="packages/ripgrep"
 pkgbuild="$root/$recipe/PKGBUILD"
 
 fail() {
@@ -108,7 +108,7 @@ last_stmt=$(awk '
 if grep -E 'verify_no_profile_instrumentation.*\|\|' "$pkgbuild" >/dev/null; then
     fail "verify_no_profile_instrumentation is || -weakened (the gate is fatal on purpose)"
 fi
-grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" ||
+grep -Fq 'source "$startdir/../../lib/pgo.sh"' "$pkgbuild" ||
     fail "recipe does not source the shared gate module lib/pgo.sh"
 
 printf 'ripgrep-pgo fixture: PASS\n'

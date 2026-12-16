@@ -1,0 +1,16 @@
+pkgbase = jansson-git
+	pkgdesc = C library for encoding, decoding and manipulating JSON data (git build)
+	pkgver = 2.15.1.r20.g02f54e2
+	pkgrel = 1
+	url = https://www.digip.org/jansson/
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	depends = glibc
+	provides = jansson=2.15.1.r20.g02f54e2
+	provides = libjansson.so
+	conflicts = jansson
+	source = git+https://github.com/akheron/jansson.git#commit=02f54e27014e8c6d908bf66d4bf15a51e32c4bd2
+	b2sums = SKIP
+
+pkgname = jansson-git

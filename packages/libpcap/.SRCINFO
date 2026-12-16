@@ -1,0 +1,28 @@
+pkgbase = libpcap
+	pkgdesc = A system-independent interface for user-level packet capture
+	pkgver = 1.11.1
+	pkgrel = 1.1
+	url = https://www.tcpdump.org/
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = bluez-libs
+	makedepends = dbus
+	makedepends = git
+	depends = glibc
+	depends = libnl
+	depends = sh
+	depends = rdma-core
+	depends = libibverbs.so
+	provides = libpcap.so
+	source = git+https://github.com/the-tcpdump-group/libpcap?signed#tag=libpcap-1.11.1
+	validpgpkeys = 1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D
+	sha512sums = 8109c1c9998d8861785bb468052f82bc679e805e9bbce54d0c25e6f57d71bfed9a5dcc729f67bad369c6b1304262fbcb12d8638d4b4167038ba057de817970b0
+	b2sums = 1a622c8b4110a3c6cf57c3f297767e3262c5e605caae1f95893ad5995d875f1fb3d301a0e907ecf2ea51a420a7b6a7004a47b5896f02f3ba2820310f25d584b6
+
+pkgname = libpcap
+	depends = glibc
+	depends = libnl
+	depends = sh
+	depends = rdma-core
+	depends = libibverbs.so
+	depends = libdbus-1.so

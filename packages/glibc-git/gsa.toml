@@ -1,0 +1,4 @@
+id = "glibc-git"
+groups = ["core"]
+update_mode = "weekly-snapshot"
+external = ["gd", "git", "lib32-gcc-libs", "python"]

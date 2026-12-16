@@ -1,0 +1,3 @@
+id = "xorg-server"
+groups = ["stable", "core"]
+update_mode = "stable"

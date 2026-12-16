@@ -1,0 +1,3 @@
+id = "pahole"
+groups = ["stable", "core"]
+update_mode = "devel"

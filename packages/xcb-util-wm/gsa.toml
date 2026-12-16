@@ -1,0 +1,4 @@
+id = "xcb-util-wm"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libxcb"]

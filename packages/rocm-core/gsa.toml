@@ -1,0 +1,3 @@
+id = "rocm-core"
+groups = ["core"]
+update_mode = "stable"

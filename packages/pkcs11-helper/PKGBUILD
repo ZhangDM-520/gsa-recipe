@@ -1,0 +1,56 @@
+# Maintainer:
+# Contributor: Stanislaw Datskevich <me a nek0 net>
+# Contributor: Gregor Robinson <gregor@fiatflux.co.uk>
+# Contributor: Martin Perner <martin dot perner at gmail dot com>
+
+pkgname=pkcs11-helper
+pkgver=1.31.0
+pkgrel=2.2
+pkgdesc='A library that simplifies the interaction with PKCS11 providers for end-user applications using a simple API and optional OpenSSL engine'
+arch=('x86_64')
+url='https://github.com/OpenSC/pkcs11-helper'
+license=('GPL-2.0-only' 'BSD')
+depends=('gnutls' 'nss' 'openssl')
+makedepends=('git')
+provides=('libpkcs11-helper.so')
+source=("git+https://github.com/OpenSC/${pkgname}#tag=${pkgname}-${pkgver}"
+        pkcs11-helper-openssl-4-asn1-accessors.patch)
+sha256sums=('477dcf27a2d2a278ec0f06e1bd7ffcc4fd0138b342986a267d6958a69c19266a'
+            '76b1e35587e7bf0097f9e9728120b60daa045be955f53860438a012d9d23e718')
+
+prepare() {
+  cd "${pkgname}/"
+
+  # OpenSSL 4 (4.1.1 wall, run 7 build-failed): ASN1_TIME is opaque, so the
+  # notAfter validity parse's direct ->data/->length member access no longer
+  # compiles. Same class as the socat/s-nail/serf ASN1 accessor fixes: use
+  # the portable ASN1_STRING_get0_data()/ASN1_STRING_length().
+  # Idempotent over a warm $srcdir (rule 70 class).
+  grep -q 'ASN1_STRING_get0_data (notAfter)' lib/_pkcs11h-crypto-openssl.c ||
+    patch -p1 < ../pkcs11-helper-openssl-4-asn1-accessors.patch
+
+  libtoolize
+  aclocal
+  autoheader
+  automake --add-missing
+  autoreconf -v
+}
+
+build() {
+  cd "${pkgname}/"
+
+  ./configure \
+    --prefix=/usr
+  make
+}
+
+package() {
+  cd "${pkgname}/"
+
+  make DESTDIR="${pkgdir}" install
+  # trim: /usr/share/doc (README + COPYING duplicates) and man8 page — the
+  # licence texts are kept via the /usr/share/licenses install below
+  rm -rf "${pkgdir}"/usr/share/doc "${pkgdir}"/usr/share/man
+  mkdir -p "${pkgdir}"/usr/share/licenses/${pkgname}/
+  install -D -m0644 COPYING* "${pkgdir}"/usr/share/licenses/${pkgname}/
+}

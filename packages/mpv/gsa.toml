@@ -1,0 +1,3 @@
+id = "mpv"
+groups = ["app"]
+update_mode = "stable"

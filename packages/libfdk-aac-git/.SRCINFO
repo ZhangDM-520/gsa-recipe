@@ -1,0 +1,18 @@
+pkgbase = libfdk-aac-git
+	pkgdesc = Modified library of Fraunhofer AAC decoder and encoder (git build)
+	pkgver = 3.0.0.r8.gec82feb
+	pkgrel = 1
+	url = https://github.com/mstorsjo/fdk-aac
+	arch = x86_64
+	license = LicenseRef-libfdk-aac
+	makedepends = git
+	makedepends = cmake
+	depends = glibc
+	provides = libfdk-aac=3.0.0.r8.gec82feb
+	provides = libfdk-aac.so
+	conflicts = libfdk-aac
+	options = staticlibs
+	source = git+https://github.com/mstorsjo/fdk-aac.git#commit=ec82feb39662ac77e24ee9b324d5962e91bc79c5
+	sha256sums = SKIP
+
+pkgname = libfdk-aac-git

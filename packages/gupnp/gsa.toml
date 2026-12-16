@@ -1,0 +1,3 @@
+id = "gupnp"
+groups = ["stable"]
+update_mode = "stable"

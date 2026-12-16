@@ -1,0 +1,4 @@
+id = "fcitx5-configtool"
+groups = ["app"]
+tags = ["app-cluster=fcitx5"]
+update_mode = "stable"

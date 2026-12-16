@@ -1,0 +1,3 @@
+id = "clash-verge-rev-git"
+groups = ["app"]
+update_mode = "weekly-snapshot"

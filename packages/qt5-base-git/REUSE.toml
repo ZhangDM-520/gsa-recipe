@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    "qt5-base-cflags.patch",
+    "qt5-base-nostrip.patch",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "0001-QSslCertificate-remove-manual-parsing-code-for-ASN.1.patch",
+    "0002-Update-sources-to-support-OpenSSL-4.patch",
+]
+SPDX-FileCopyrightText = "The Qt Company Ltd. and other contributors"
+SPDX-License-Identifier = "GPL-3.0-only WITH Qt-GPL-exception-1.0 OR LGPL-3.0-only"

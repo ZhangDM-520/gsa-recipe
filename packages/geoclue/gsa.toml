@@ -1,0 +1,4 @@
+id = "geoclue"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libmm-glib", "libsoup3"]

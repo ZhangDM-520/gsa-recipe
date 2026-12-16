@@ -1,0 +1,4 @@
+id = "libgit2-git"
+groups = ["git", "core"]
+update_mode = "stable"
+external = ["libssh2"]

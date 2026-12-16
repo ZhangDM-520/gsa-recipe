@@ -14,21 +14,24 @@ import tempfile
 import time
 
 PUBLISHER = Path(__file__).resolve().parents[1] / "tools/recipe-catalog.py"
+SCAFFOLD = PUBLISHER.with_name("recipe-metadata.py")
 
 
 def fixture(root, binary):
     repo = root / "repo"
     package = repo / "packages/demo"
     package.mkdir(parents=True)
-    (package / "gsa.toml").write_text(
-        'id = "demo"\ngroups = ["stable"]\nupdate_mode = "stable"\n'
-        '[stock]\ndemo-lib = "libdemo"\n'
-    )
     (package / ".SRCINFO").write_text(
-        "pkgbase = demo\npkgver = 1\npkgrel = 1\npkgname = demo-lib\n"
+        "pkgbase = demo\npkgver = 1\npkgrel = 1\narch = any\npkgname = demo-lib\n"
         "depends_x86_64 = glibc\n"
     )
     (package / "PKGBUILD").write_text("pkgname=demo-lib\n")
+    subprocess.run([
+        sys.executable, SCAFFOLD, "scaffold", package, "--group", "stable",
+    ], check=True)
+    with (package / "gsa.toml").open("a") as meta:
+        meta.write('[stock]\ndemo-lib = "libdemo"\n')
+
     (package / "LICENSE").write_text("test license")
     (package / "license-copy").symlink_to("LICENSE")
     (repo / "config").mkdir()
@@ -76,6 +79,23 @@ def fixture(root, binary):
     subprocess.run(["git", "add", "packages"], cwd=repo, check=True)
     result = generate("reject")
     assert result.returncode == 0, result.stderr
+    srcinfo = package / ".SRCINFO"
+    original = srcinfo.read_text()
+    srcinfo.write_text(original + "source_x86_64 = untracked.patch\n")
+    (package / "untracked.patch").touch()
+    result = generate("missing")
+    assert result.returncode == 1 and "missing from the tracked bundle" in result.stderr
+    assert not (root / "missing").exists()
+    srcinfo.write_text(original + "install = missing.install\n")
+    result = generate("missing-install")
+    assert result.returncode == 1 and "install file 'missing.install'" in result.stderr
+    assert not (root / "missing-install").exists()
+    srcinfo.write_text(original + "changelog = changes.txt\n")
+    (package / "changes.txt").touch()
+    result = generate("missing-changelog")
+    assert result.returncode == 1 and "changelog file 'changes.txt'" in result.stderr
+    assert not (root / "missing-changelog").exists()
+    srcinfo.write_text(original)
     return manifest
 
 
@@ -85,16 +105,28 @@ def completion(root, binary, manifest):
     curl.write_text(
         '#!/bin/sh\necho called >> "$FETCH_LOG"\n'
         'for url do :; done\n'
+        'if [ -n "$EXPECTED_URL" ]; then [ "$url" = "$EXPECTED_URL" ] || exit 1; fi\n'
         'case "$url" in *.tar.gz) cat "$BUNDLE";; *) cat "$RESPONSE";; esac\n'
     )
     curl.chmod(0o755)
     config = root / "gsa.conf"
-    config.write_text("recipe_manifest_url = https://example.invalid/manifest.json\n")
     log = root / "fetch.log"
     env = dict(os.environ, PATH=f"{root}/bin:" + os.environ["PATH"],
                GSA_CONF=str(config), XDG_CACHE_HOME=str(root / "cache"),
                RESPONSE=str(manifest), FETCH_LOG=str(log),
                BUNDLE=str(next(manifest.parent.glob("*.tar.gz"))))
+
+    # A fresh host discovers the published catalog without a checkout.
+    config.write_text("")
+    fresh = dict(env, XDG_CACHE_HOME=str(root / "fresh-cache"),
+                 EXPECTED_URL="https://raw.githubusercontent.com/ZhangDM-520/gsa-recipe/main/manifest.json")
+    fresh.pop("GSA_RECIPES_DIR", None)
+    assert subprocess.check_output(
+        [binary, "--complete", "-S", "demo"], cwd=root, env=fresh, text=True
+    ) == "demo\ndemo-lib\n"
+    assert log.read_text().splitlines() == ["called"]
+    log.unlink()
+    config.write_text("recipe_manifest_url = https://example.invalid/manifest.json\n")
 
     def complete(partial):
         return subprocess.check_output(
@@ -112,7 +144,7 @@ def completion(root, binary, manifest):
 
     catalog = json.loads(manifest.read_text())
     entry, = catalog["recipes"]
-    request = {"bundles": {"demo": entry["bundle"]}, "shared": catalog["shared"], "topology": topology}
+    request = {"bundles": {"demo": entry["bundle"]}, "shared": catalog["shared"], "workers": {"demo": topology.strip()}}
 
     def stage():
         return subprocess.run(
@@ -124,6 +156,8 @@ def completion(root, binary, manifest):
     assert result.returncode == 0, result.stderr
     staged = Path(result.stdout.strip())
     assert (staged / "packages/demo/PKGBUILD").read_text() == "pkgname=demo-lib\n"
+    assert (staged / "config/workers/demo").read_text() == topology.strip()
+    assert not (staged / "config/topology.conf").exists()
     assert list(p.name for p in (staged / "packages").iterdir()) == ["demo"]
     assert stage().returncode == 0
     assert log.read_text().splitlines() == ["called", "called"]
@@ -153,6 +187,13 @@ def completion(root, binary, manifest):
     assert complete("demo") == "demo\ndemo-lib\n"
     assert log.read_text().splitlines() == ["called"] * 5
 
+    cached_bytes = cache.read_bytes()
+    invalid_catalog = {**catalog, "shared": {}}
+    manifest.write_text(json.dumps(invalid_catalog) + "\n")
+    assert complete("demo") == "demo\ndemo-lib\n"
+    assert cache.read_bytes() == cached_bytes
+    assert log.read_text().splitlines() == ["called"] * 6
+
     manifest.write_text(json.dumps(catalog) + "\n")
     url = "https://example.invalid/manifest.json"
     first = subprocess.check_output([binary, "--read-recipe-catalog", url], env=env)
@@ -163,7 +204,7 @@ def completion(root, binary, manifest):
         env=dict(env, GSA_RECIPE_CATALOG_SHA256=digest),
     )
     assert pinned == first
-    assert log.read_text().splitlines() == ["called"] * 6
+    assert log.read_text().splitlines() == ["called"] * 7
 
 
 def mapped_stock_update(root, binary, manifest):
@@ -172,6 +213,9 @@ def mapped_stock_update(root, binary, manifest):
     (package / "desc").write_text("%NAME%\ndemo-lib\n\n%VERSION%\n1-1\n")
     (package / "files").write_text("%FILES%\n")
     identity = package.stat()
+    external = root / "db/local/glibc-1-1"
+    external.mkdir()
+    (external / "desc").write_text("%NAME%\nglibc\n\n%VERSION%\n1-1\n")
     state = root / "state"
     state.mkdir()
     ownership = {"format": 1, "targets": {str((root / "db").resolve()): {
@@ -195,7 +239,7 @@ def mapped_stock_update(root, binary, manifest):
             'if [ "$1" = -Sy ]; then exit 0; fi\n'
             'for name do :; done\n'
             '[ "$1" = -Si ] && [ "$name" = libdemo ] || exit 31\n'
-            'printf "Version : 2-1\n"\n'
+            'printf "Version : %s\n" "${STOCK_VERSION:-2-1}"\n'
         ),
         "pacman-conf": '#!/bin/sh\nprintf "%s\n" "$DB_ROOT"\n',
     }
@@ -230,6 +274,50 @@ def mapped_stock_update(root, binary, manifest):
     assert (root / "pacman.argv").read_text().splitlines() == [
         "-Si", "--config", "custom.conf", "libdemo",
     ]
+    unreadable = root / "db/local/unreadable-1-1"
+    unreadable.mkdir()
+    for verb in ("-S", "-Sw"):
+        build_options = ["--no-build-dir-prompt", "--build-dir", root / "build"] if verb == "-S" else []
+        refusal = subprocess.run(
+            [*privileged, "GSA_BUILD_HISTORY=off", binary, verb, "--machine",
+             "--config", "custom.conf", *build_options, "--state-dir", state, "demo"],
+            capture_output=True, text=True,
+        )
+        diagnostics = refusal.stderr + refusal.stdout
+        assert refusal.returncode == 3, diagnostics
+        assert "the installed DB has 1 unreadable entry" in diagnostics, diagnostics
+        if verb == "-S":
+            assert "rc: 3" in refusal.stdout, diagnostics
+    refusal = subprocess.run(
+        [*privileged, binary, "-Su", "--dry-run", "--config", "custom.conf", "--state-dir", state],
+        capture_output=True, text=True,
+    )
+    assert refusal.returncode == 3, refusal.stderr + refusal.stdout
+    assert "incomplete pacman database" in refusal.stderr, refusal.stderr
+    unreadable.rmdir()
+    older_stock = subprocess.check_output(
+        [*privileged, "STOCK_VERSION=2:0-1", binary, "-Qu", "--machine",
+         "--config", "custom.conf", "--state-dir", state],
+        text=True,
+    )
+    assert older_stock == "", older_stock
+    workspace = root / "repo"
+    (workspace / "config/recipe-store.toml").write_text("version = 1\n")
+    local_config = root / "local.conf"
+    local_config.write_text(f"project = {workspace}\n")
+    local = [*privileged, f"GSA_CONF={local_config}", "env", "-u", "GSA_RECIPE_CATALOG_SHA256", binary]
+    options = ["--config", "custom.conf", "--state-dir", state]
+    result = subprocess.run(
+        [*local, "-Qu", "--machine", *options],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0 and result.stdout == "demo\n", result.stderr + result.stdout
+    result = subprocess.run(
+        [*local, "-Su", "--dry-run", "--leaf", "demo", *options,
+         "--no-build-dir-prompt", "--build-dir", root / "build"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0 and "order: demo" in result.stdout, result.stderr + result.stdout
     subprocess.run([*privileged, binary, "-Sy", "--config", "custom.conf"], check=True)
     assert (root / "pacman.argv").read_text().splitlines() == [
         "-Sy", "--noconfirm", "--config", "custom.conf",
@@ -240,10 +328,18 @@ binary = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else "gsa"
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     manifest = fixture(root, binary)
-    print("catalog metadata, reproducibility, archive digest and link rejection passed")
+    print("catalog metadata, reproducibility, archive digest, link and missing-input checks passed")
     if len(sys.argv) > 1:
         completion(root, binary, manifest)
         print("completion, topology, sparse staging, cache reuse, digest rejection and pinned replay passed")
         if "--privileged-fixture" in sys.argv[2:]:
-            mapped_stock_update(root, binary, manifest)
+            try:
+                mapped_stock_update(root, binary, manifest)
+            finally:
+                state = root / "state"
+                if state.exists():
+                    subprocess.run(
+                        ["sudo", "-n", "chown", "-R", f"{os.getuid()}:{os.getgid()}", state],
+                        check=True,
+                    )
             print("privileged query, pinned update dry run, stock package mapping and non-interactive sync passed")

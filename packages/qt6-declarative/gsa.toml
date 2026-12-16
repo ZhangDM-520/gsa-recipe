@@ -1,0 +1,4 @@
+id = "qt6-declarative"
+groups = ["core"]
+update_mode = "devel"
+tags = ["abi=must", "toolchain=clang"]

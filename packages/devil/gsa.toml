@@ -1,0 +1,3 @@
+id = "devil"
+groups = ["stable"]
+update_mode = "stable"

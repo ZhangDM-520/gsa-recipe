@@ -1,0 +1,3 @@
+id = "libopenraw"
+groups = ["stable"]
+update_mode = "stable"

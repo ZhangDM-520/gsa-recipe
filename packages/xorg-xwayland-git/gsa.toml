@@ -1,0 +1,4 @@
+id = "xorg-xwayland-git"
+groups = ["git", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "weekly-snapshot"

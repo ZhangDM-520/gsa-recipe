@@ -1,0 +1,3 @@
+id = "libmspub"
+groups = ["stable"]
+update_mode = "stable"

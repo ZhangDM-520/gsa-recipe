@@ -1,0 +1,4 @@
+id = "fcitx5-chinese-addons-git"
+groups = ["app"]
+tags = ["app-cluster=fcitx5"]
+update_mode = "devel"

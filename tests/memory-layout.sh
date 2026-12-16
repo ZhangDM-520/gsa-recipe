@@ -33,9 +33,7 @@ set -euo pipefail
 # `[[ -e ]]`. Nothing is written, no $TMPDIR workspace is synthesized and no
 # trap is needed, so the fixture can run beside every other battery member.
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib/fixture-lib.bash"
-
-root=$gsa_repo_root
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 fail() {
     printf 'memory-layout fixture: %s\n' "$1" >&2

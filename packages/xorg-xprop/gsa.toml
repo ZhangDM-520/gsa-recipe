@@ -1,0 +1,4 @@
+id = "xorg-xprop"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libx11"]

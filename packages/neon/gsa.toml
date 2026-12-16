@@ -1,0 +1,4 @@
+id = "neon"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["krb5", "libproxy", "libproxy.so"]

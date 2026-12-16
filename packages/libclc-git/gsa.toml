@@ -1,0 +1,4 @@
+id = "libclc-git"
+groups = ["core", "build-tools"]
+tags = ["abi=must", "toolchain=clang"]
+update_mode = "weekly-snapshot"

@@ -1,0 +1,4 @@
+id = "util-linux"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libsystemd.so", "libudev.so", "pam", "systemd", "systemd-libs"]

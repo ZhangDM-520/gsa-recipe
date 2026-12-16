@@ -1,0 +1,4 @@
+id = "libidn2-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["wget"]

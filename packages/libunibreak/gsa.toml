@@ -1,0 +1,4 @@
+id = "libunibreak"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc"]

@@ -1,0 +1,39 @@
+# Maintainer: AndyRTR <andyrtr@archlinux.org>
+# Contributor: Robert McCathie <archaur at rmcc dot com dot au>
+
+pkgbase=libwps
+pkgname=libwps
+pkgver=0.4.15
+pkgrel=1.1
+pkgdesc="a Microsoft Works file word processor format import filter library"
+arch=('x86_64')
+url="https://sourceforge.net/projects/libwps/"
+license=('LGPL-2.1-or-later OR MPL-2.0')
+# trim: the libwps-doc split (doxygen HTML docs) with its doxygen makedep
+# and its docs/doxygen install path, together
+makedepends=('librevenge' 'glibc')
+source=("https://downloads.sourceforge.net/project/libwps/$pkgname/$pkgname-$pkgver/$pkgname-$pkgver.tar.xz")
+sha1sums=('e9ab4f6fc66a195170ac9ca9dc33bdece01e376c')
+sha256sums=('5b29f1ccd5a0f0737d0f8ff49a1f1c01f5988833c028e7882525136c40674ccc')
+
+build() {
+	cd $pkgbase-$pkgver
+	./configure  --prefix=/usr \
+	  --disable-static
+	make
+}
+
+check() {
+	cd $pkgbase-$pkgver
+	make check
+}
+
+package() {
+  depends=('librevenge' 'libstdc++' 'libgcc' 'glibc')
+  provides=('libwps-0.4.so')
+
+  cd $pkgbase-$pkgver
+  make DESTDIR="$pkgdir" install-exec install-pkgconfDATA
+  install -Dm644 COPYING.LGPL COPYING.MPL -t "$pkgdir/usr/share/licenses/$pkgname/"
+  make -C inc/libwps DESTDIR="$pkgdir" install
+}

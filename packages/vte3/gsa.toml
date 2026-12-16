@@ -1,0 +1,3 @@
+id = "vte3"
+groups = ["stable"]
+update_mode = "stable"

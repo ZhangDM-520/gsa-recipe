@@ -1,0 +1,4 @@
+id = "qt6-quick3d"
+groups = ["core"]
+update_mode = "weekly-snapshot"
+tags = ["abi=must", "toolchain=clang"]

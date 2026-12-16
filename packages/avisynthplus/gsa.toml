@@ -1,0 +1,3 @@
+id = "avisynthplus"
+groups = ["stable"]
+update_mode = "stable"

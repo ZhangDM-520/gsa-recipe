@@ -1,0 +1,14 @@
+--- a/build/pgo/profileserver.py
++++ b/build/pgo/profileserver.py
+@@ -378,6 +378,11 @@
+             merge_cmd = [
+                 llvm_profdata,
+                 "merge",
++                # Training kills hanging browsers mid profraw-write (their
++                # files end up truncated); merge every valid profile and warn
++                # on the strays. The gates below still refuse a missing or
++                # empty merged.profdata.
++                "--failure-mode=warn",
+                 "-o",
+                 merged_profdata,
+             ] + profraw_files

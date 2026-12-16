@@ -24,7 +24,7 @@ set -euo pipefail
 #      and check() still runs `go test ./...`.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/stable/fzf"
+recipe="packages/fzf"
 pkgbuild="$root/$recipe/PKGBUILD"
 
 fail() {

@@ -1,0 +1,5 @@
+id = "glib2-git"
+groups = ["core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"
+external = ["dbus", "gobject-introspection", "libsysprof-capture"]

@@ -1,0 +1,4 @@
+id = "glu"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libgcc", "libgl", "libstdc++"]

@@ -1,0 +1,4 @@
+id = "libbpf-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libelf"]

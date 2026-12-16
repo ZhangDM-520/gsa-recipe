@@ -1,0 +1,5 @@
+id = "zip"
+groups = ["stable", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"
+external = ["bzip2"]

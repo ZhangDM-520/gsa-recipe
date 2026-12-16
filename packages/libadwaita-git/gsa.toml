@@ -1,0 +1,3 @@
+id = "libadwaita-git"
+groups = ["core"]
+update_mode = "devel"

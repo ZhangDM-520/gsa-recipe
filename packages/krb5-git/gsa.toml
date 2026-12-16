@@ -1,0 +1,3 @@
+id = "krb5-git"
+groups = ["git", "core"]
+update_mode = "devel"

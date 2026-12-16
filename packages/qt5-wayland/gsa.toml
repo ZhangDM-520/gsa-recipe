@@ -1,0 +1,4 @@
+id = "qt5-wayland"
+groups = ["stable", "core"]
+tags = ["abi=must"]
+update_mode = "stable"

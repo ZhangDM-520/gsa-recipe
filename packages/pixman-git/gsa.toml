@@ -1,0 +1,3 @@
+id = "pixman-git"
+groups = ["git", "core"]
+update_mode = "devel"

@@ -1,0 +1,4 @@
+id = "pulseaudio-qt"
+groups = ["stable"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

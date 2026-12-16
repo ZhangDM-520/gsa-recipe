@@ -1,0 +1,4 @@
+id = "qca-qt6"
+groups = ["stable", "core"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

@@ -4,7 +4,7 @@ set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root" || exit 1
 
-recipe=packages/core/glibc-git
+recipe=packages/glibc-git
 
 fail() {
     printf 'glibc package fixture: %s\n' "$1" >&2
@@ -65,20 +65,31 @@ exact_dep=$(printf '\tdepends = glibc-git=%s' "$pkgver")
 # The engine locates the workspace from the cwd upward (contract §B.8
 # amendment G11); the fixture already runs from $root.
 topology=$("$GSA_TEST_GSA_BIN" -Qt) || fail 'gsa -Qt failed'
-grep -Fqx 'glibc-git|packages/core/glibc-git|core|linux-api-headers|' \
+grep -Fqx 'glibc-git|packages/glibc-git|core|linux-api-headers|' \
     <<<"$topology" || fail 'glibc-git topology row or linux-api-headers edge is missing'
-grep -Fqx 'gcc-snapshot|packages/core/gcc-snapshot|core,build-tools|glibc-git,binutils,git-git,python,zstd-git|' \
-    <<<"$topology" || fail 'gcc-snapshot topology row, build-tools groups, or edge is missing'
+gcc_row=$(awk -F'|' '$1 == "gcc-snapshot"' <<<"$topology")
+IFS='|' read -r id path groups edges tags <<<"$gcc_row"
+[[ $path == packages/gcc-snapshot && $groups == core,build-tools && -z $tags ]] ||
+    fail "gcc-snapshot topology path, groups, or tags are wrong"
+[[ $(tr ',' '\n' <<<"$edges" | sort | paste -sd,) == binutils,git-git,glibc-git,python,zstd-git ]] ||
+    fail "gcc-snapshot topology edges are wrong"
 
+# Leaf suppresses consumers. Source prerequisites still precede the producer.
+canonical=$("$GSA_TEST_GSA_BIN" -S --dry-run --leaf glibc-git 2>&1) ||
+    fail "gsa rejected glibc-git: $canonical"
+expected=$(run_order "$canonical")
+[[ ${expected##* } == glibc-git && " $expected " != *" gcc-snapshot "* ]] ||
+    fail "unexpected leaf plan: $expected"
 for pkgname in lib32-glibc-git glibc-locales-git; do
     output=$("$GSA_TEST_GSA_BIN" -S --dry-run --leaf "$pkgname" 2>&1) ||
         fail "gsa rejected split output $pkgname: $output"
     order=$(run_order "$output")
-    [[ $order == glibc-git ]] ||
-        fail "$pkgname should resolve to the single glibc-git recipe, got: $order"
+    [[ $order == "$expected" ]] ||
+        fail "$pkgname should resolve to the glibc-git plan ($expected), got: $order"
 done
 
-output=$("$GSA_TEST_GSA_BIN" -S --dry-run linux-api-headers 2>&1) ||
+# Name each lane so the order is independent of the host's ownership ledger.
+output=$("$GSA_TEST_GSA_BIN" -S --dry-run --leaf gcc-snapshot glibc-git linux-api-headers 2>&1) ||
     fail "gsa could not dry-run the glibc toolchain chain: $output"
 order=$(run_order "$output")
 rows=$(tr ' ' '\n' <<<"$order")

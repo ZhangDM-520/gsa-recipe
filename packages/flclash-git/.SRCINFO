@@ -1,0 +1,43 @@
+pkgbase = flclash-git
+	pkgdesc = Flutter desktop proxy client with a Clash.Meta core
+	pkgver = 0.9.5.r0.gdeba70d8
+	pkgrel = 1
+	url = https://github.com/concord-net/FlClash
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = clang
+	makedepends = cmake
+	makedepends = curl
+	makedepends = git
+	makedepends = go>=1.27
+	makedepends = ninja
+	makedepends = rust>=1.99
+	makedepends = unzip
+	makedepends = zip
+	depends = gcc-libs
+	depends = glibc
+	depends = gtk3
+	depends = libsecret
+	depends = libx11
+	optdepends = polkit: authorize installation of the optional TUN helper
+	provides = flclash=0.9.5.r0.gdeba70d8
+	conflicts = flclash
+	conflicts = flclash-bin
+	options = !strip
+	options = !debug
+	source = FlClash::git+https://github.com/concord-net/FlClash.git
+	source = Clash.Meta::git+https://github.com/chen08209/Clash.Meta.git
+	source = prism_ui::git+https://github.com/chen08209/prism_ui.git
+	source = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz
+	source = https://curl.se/ca/cacert-2026-09-25.pem
+	source = flclash.desktop
+	source = rustup
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = 4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
+	sha256sums = a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505
+	sha256sums = a8fbb3174c772e3e207e8e882ecd3882c6c3a32fe406c11a84d01fcb1617bbd1
+	sha256sums = 0bde11f8ac54881056013c64db0d8817f15837bd0b27fc2b302830035ed77a7c
+
+pkgname = flclash-git

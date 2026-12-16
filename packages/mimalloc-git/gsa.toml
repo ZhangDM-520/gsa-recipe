@@ -1,0 +1,4 @@
+id = "mimalloc-git"
+groups = ["git"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

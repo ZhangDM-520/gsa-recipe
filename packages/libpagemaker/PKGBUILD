@@ -1,0 +1,41 @@
+# Maintainer: AndyRTR <andyrtr@archlinux.org>
+
+pkgname=libpagemaker
+pkgver=0.0.5
+pkgrel=1.2
+pkgdesc="a library that parses the file format of Aldus/Adobe PageMaker documents"
+arch=('x86_64')
+url="https://wiki.documentfoundation.org/DLP/Libraries/libpagemaker"
+license=('MPL-2.0')
+source=(https://dev-www.libreoffice.org/src/${pkgname}/${pkgname}-${pkgver}.tar.xz)
+depends=('librevenge' 'glibc' 'libstdc++' 'libgcc')
+provides=('libpagemaker-0.0.so')
+# trim: doxygen — doxygen API HTML docs are not shipped
+makedepends=('boost')
+sha256sums=('6411553abd9fc717a2ef3c62ac2e44b53eb3de59d2e86cd76fe1fea1185e7d84')
+
+prepare() {
+  cd ${pkgname}-${pkgver}
+  # upstream 0.0.5 landed the const-ref catch fix; the 0.0.4 patch is gone
+  autoreconf -vfi
+}
+
+build() {
+  cd ${pkgname}-${pkgver}
+  ./configure --prefix=/usr
+  make
+}
+
+check() {
+  cd ${pkgname}-${pkgver}
+  make check
+}
+
+package() {
+  cd ${pkgname}-${pkgver}
+  make DESTDIR="${pkgdir}" install
+  # trim: doxygen API HTML docs (dropped with the doxygen makedepends)
+  rm -rf "${pkgdir}"/usr/share/doc
+  install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
+}
+

@@ -1,0 +1,3 @@
+id = "hyprpicker"
+groups = ["app"]
+update_mode = "stable"

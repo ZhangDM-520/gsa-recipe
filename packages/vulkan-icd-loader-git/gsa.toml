@@ -1,0 +1,3 @@
+id = "vulkan-icd-loader-git"
+groups = ["git", "core"]
+update_mode = "devel"

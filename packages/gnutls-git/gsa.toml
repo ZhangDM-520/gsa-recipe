@@ -1,0 +1,4 @@
+id = "gnutls-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libidn2", "libp11-kit", "nettle", "p11-kit", "wget"]

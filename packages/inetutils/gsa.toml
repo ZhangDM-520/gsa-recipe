@@ -1,0 +1,3 @@
+id = "inetutils"
+groups = ["stable"]
+update_mode = "devel"

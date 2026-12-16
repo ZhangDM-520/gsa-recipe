@@ -1,0 +1,3 @@
+id = "perl-xml-parser"
+groups = ["stable"]
+update_mode = "stable"

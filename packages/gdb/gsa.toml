@@ -1,0 +1,4 @@
+id = "gdb"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["elfutils", "libelf"]

@@ -16,8 +16,8 @@ set -euo pipefail
 # Read-only: asserts on committed recipe text; mutates nothing.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-loader="$root/packages/git/vulkan-icd-loader-git"
-headers="$root/packages/git/vulkan-headers-git"
+loader="$root/packages/vulkan-icd-loader-git"
+headers="$root/packages/vulkan-headers-git"
 
 fail() {
     printf 'vulkan-pair fixture: %s\n' "$*" >&2

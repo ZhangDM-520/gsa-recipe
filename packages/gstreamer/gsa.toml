@@ -1,0 +1,3 @@
+id = "gstreamer"
+groups = ["stable", "core"]
+update_mode = "stable"

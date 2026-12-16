@@ -1,0 +1,18 @@
+pkgbase = pdfio
+	pkgdesc = Simple C library for reading and writing PDF files
+	pkgver = 1.6.7
+	pkgrel = 1.1
+	url = https://github.com/michaelrsweet/pdfio
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
+	depends = libpng
+	depends = zlib
+	depends = glibc
+	provides = libpdfio.so
+	source = pdfio-1.6.7.tar.gz::https://github.com/michaelrsweet/pdfio/releases/download/v1.6.7/pdfio-1.6.7.tar.gz
+	source = pdfio-1.6.7.tar.gz.sig::https://github.com/michaelrsweet/pdfio/releases/download/v1.6.7/pdfio-1.6.7.tar.gz.sig
+	validpgpkeys = 9086C3CDC66C3F563CF8F405BE67C75EC81F3244
+	sha256sums = 4ca478ed8399ec0176b7cb849fd9c368305f357a985d44301d669170496e432a
+	sha256sums = SKIP
+
+pkgname = pdfio

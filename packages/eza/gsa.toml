@@ -1,0 +1,3 @@
+id = "eza"
+groups = ["stable"]
+update_mode = "stable"

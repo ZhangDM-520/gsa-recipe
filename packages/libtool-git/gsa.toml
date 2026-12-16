@@ -1,0 +1,4 @@
+id = "libtool-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["tar"]

@@ -1,0 +1,4 @@
+id = "glew"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glu", "libegl", "libgl", "libx11"]

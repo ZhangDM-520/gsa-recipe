@@ -1,0 +1,4 @@
+id = "fish"
+groups = ["stable"]
+tags = ["abi=should", "toolchain=gcc"]
+update_mode = "stable"

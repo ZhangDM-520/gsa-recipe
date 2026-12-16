@@ -1,0 +1,19 @@
+pkgbase = ripgrep
+	pkgdesc = A search tool that combines the usability of ag with the raw speed of grep
+	pkgver = 16.0.0
+	pkgrel = 2
+	url = https://github.com/BurntSushi/ripgrep
+	arch = x86_64
+	license = MIT OR Unlicense
+	makedepends = rust
+	makedepends = llvm
+	depends = glibc
+	depends = libgcc
+	depends = pcre2
+	options = !debug
+	options = strip
+	options = !lto
+	source = https://github.com/BurntSushi/ripgrep/archive/16.0.0/ripgrep-16.0.0.tar.gz
+	sha256sums = 17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153
+
+pkgname = ripgrep

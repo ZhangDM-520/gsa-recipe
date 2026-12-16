@@ -1,0 +1,4 @@
+id = "coreutils"
+groups = ["stable", "core"]
+update_mode = "devel"
+external = ["libcap", "wget"]

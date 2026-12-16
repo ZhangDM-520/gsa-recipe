@@ -1,0 +1,3 @@
+id = "libsixel"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,4 @@
+id = "gcc-snapshot"
+groups = ["core", "build-tools"]
+update_mode = "weekly-snapshot"
+external = ["doxygen"]

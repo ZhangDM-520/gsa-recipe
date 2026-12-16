@@ -1,0 +1,3 @@
+id = "tar"
+groups = ["stable", "core"]
+update_mode = "devel"

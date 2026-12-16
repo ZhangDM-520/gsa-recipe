@@ -1,0 +1,4 @@
+id = "systemd"
+groups = ["core"]
+update_mode = "stable"
+external = ["bpf", "dbus", "dbus-units", "p11-kit", "pam", "quota-tools"]

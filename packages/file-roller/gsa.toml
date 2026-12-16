@@ -1,0 +1,3 @@
+id = "file-roller"
+groups = ["app"]
+update_mode = "stable"

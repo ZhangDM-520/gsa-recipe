@@ -1,0 +1,4 @@
+id = "luciole-git"
+groups = ["app"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

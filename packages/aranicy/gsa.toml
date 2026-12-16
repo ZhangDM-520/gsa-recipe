@@ -1,0 +1,3 @@
+id = "aranicy"
+groups = ["stable"]
+update_mode = "stable"

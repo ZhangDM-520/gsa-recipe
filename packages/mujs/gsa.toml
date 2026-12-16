@@ -1,0 +1,3 @@
+id = "mujs"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,4 @@
+id = "umbriel-git"
+groups = ["app", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

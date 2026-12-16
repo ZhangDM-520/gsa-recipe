@@ -1,0 +1,19 @@
+pkgbase = brotli-git
+	pkgdesc = Brotli compression library (git build)
+	pkgver = 1.2.1.r229.g717514a
+	pkgrel = 1
+	url = https://github.com/google/brotli
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	provides = brotli=1.2.1.r229.g717514a
+	provides = libbrotlicommon.so
+	provides = libbrotlidec.so
+	provides = libbrotlienc.so
+	conflicts = brotli
+	source = git+https://github.com/google/brotli.git#commit=717514a67b3f8abf53365d4471a102a60fff8ef5
+	b2sums = SKIP
+
+pkgname = brotli-git

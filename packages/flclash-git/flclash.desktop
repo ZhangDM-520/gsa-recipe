@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FlClash
+GenericName=Proxy Client
+Exec=flclash %U
+Icon=flclash
+Categories=Network;
+Keywords=Clash;ClashMeta;Proxy;
+MimeType=x-scheme-handler/clash;x-scheme-handler/clashmeta;x-scheme-handler/flclash;
+StartupNotify=true
+StartupWMClass=com.follow.clash

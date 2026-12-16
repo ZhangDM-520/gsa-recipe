@@ -1,0 +1,3 @@
+id = "libart-lgpl"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,222 @@
+diff --git a/assets/translations/en.json b/assets/translations/en.json
+index f3d224da1681ca662f56abe533083f91afc6adfa..a29387267c0baa8c2471ddaeb97d85882f49e8f8 100644
+--- a/assets/translations/en.json
++++ b/assets/translations/en.json
+@@ -2342,6 +2342,10 @@
+         "auto-hide": {
+           "description": "Off keeps the dock visible; On hides it until you move the pointer to the screen edge; Smart shows the dock on an empty workspace and hides it when windows are open"
+         },
++        "auto-hide-trigger-size": {
++          "description": "Depth of the hidden dock hit area inward from the screen edge, in logical pixels; increase it to make revealing easier between monitors",
++          "label": "Reveal Hit Area"
++        },
+         "auto-hide-reveal-delay": {
+           "description": "How long the pointer must stay at the screen edge before a hidden dock reveals; 0 reveals immediately",
+           "label": "Reveal Delay"
+diff --git a/docs/user/dock/index.mdx b/docs/user/dock/index.mdx
+index 4c8e469e5a6e2065b40a701c8e1d3691ce784faa..2047155ec98f842462a7cd63c96d028e7847a2bd 100644
+--- a/docs/user/dock/index.mdx
++++ b/docs/user/dock/index.mdx
+@@ -45,6 +45,7 @@ margin_edge         = 0
+ show_running        = true
+ auto_hide           = false
+ smart_auto_hide     = false
++auto_hide_trigger_size = 2
+ auto_hide_reveal_delay_ms = 250
+ reserve_space       = true
+ layer               = "top"
+diff --git a/src/config/config_types.cpp b/src/config/config_types.cpp
+index b1b75095b78439c86720bf8699a86a5516a94e8c..4f10ebe77a52360da2c00bf9ffad7ce5cc6ac226 100644
+--- a/src/config/config_types.cpp
++++ b/src/config/config_types.cpp
+@@ -751,6 +751,9 @@ DockConfig resolveDockMonitorOverride(const DockConfig& base, const DockMonitorO
+   if (override.smartAutoHide) {
+     resolved.smartAutoHide = *override.smartAutoHide;
+   }
++  if (override.autoHideTriggerSize) {
++    resolved.autoHideTriggerSize = *override.autoHideTriggerSize;
++  }
+   if (override.autoHideRevealDelayMs) {
+     resolved.autoHideRevealDelayMs = *override.autoHideRevealDelayMs;
+   }
+diff --git a/src/config/config_types.h b/src/config/config_types.h
+index 11bc1eab3b6f9e24babcf5bd265339d56bc2045e..ecb4f7c7ff06a37318ae500441687d9e109912ad 100644
+--- a/src/config/config_types.h
++++ b/src/config/config_types.h
+@@ -731,6 +731,7 @@ struct DockMonitorOverride {
+   std::optional<bool> autoHide;
+   std::optional<bool> smartAutoHide;
+   std::optional<std::int32_t> autoHideRevealDelayMs;
++  std::optional<std::int32_t> autoHideTriggerSize;
+   std::optional<std::string> layer;
+   std::optional<bool> reserveSpace;
+   std::optional<float> activeScale;
+@@ -777,6 +778,7 @@ struct DockConfig {
+   bool autoHide = false;                    // slide out when not hovered (overlay mode)
+   bool smartAutoHide = false;               // hide while the active workspace has windows; show when it is empty
+   std::int32_t autoHideRevealDelayMs = 250; // pointer dwell on the edge strip before revealing; 0 reveals immediately
++  std::int32_t autoHideTriggerSize = 2;     // depth of the hidden dock activation strip in logical pixels
+   std::string layer = "top";                // top | overlay
+ 
+   constexpr bool isAutoHideEnabled() const noexcept { return autoHide || smartAutoHide; }
+diff --git a/src/config/schema/config_schema_dock.cpp b/src/config/schema/config_schema_dock.cpp
+index 73dfdf4ce8749eeee88caff37beb8a4fcaada56d..47a03a97e47e11365446983e84f96195b15fd579 100644
+--- a/src/config/schema/config_schema_dock.cpp
++++ b/src/config/schema/config_schema_dock.cpp
+@@ -42,6 +42,9 @@ namespace noctalia::config::schema {
+           optionalIntField(
+               &DockMonitorOverride::autoHideRevealDelayMs, "auto_hide_reveal_delay_ms", kDockAutoHideRevealDelayMsRange
+           ),
++          optionalIntField(
++              &DockMonitorOverride::autoHideTriggerSize, "auto_hide_trigger_size", kDockAutoHideTriggerSizeRange
++          ),
+           custom<DockMonitorOverride>(
+               "layer",
+               [](const toml::table& tbl, DockMonitorOverride& out, std::string_view parentPath, Diagnostics& diag) {
+@@ -128,6 +131,7 @@ namespace noctalia::config::schema {
+         field(&DockConfig::autoHide, "auto_hide"),
+         field(&DockConfig::smartAutoHide, "smart_auto_hide"),
+         field(&DockConfig::autoHideRevealDelayMs, "auto_hide_reveal_delay_ms", kDockAutoHideRevealDelayMsRange),
++        field(&DockConfig::autoHideTriggerSize, "auto_hide_trigger_size", kDockAutoHideTriggerSizeRange),
+         custom<DockConfig>(
+             "layer",
+             [](const toml::table& tbl, DockConfig& out, std::string_view parentPath, Diagnostics& diag) {
+diff --git a/src/config/schema/ranges.h b/src/config/schema/ranges.h
+index 56358e811d79eee252556be77af4abbc8c0fb10b..dd129aad8facc20eb54a073cdc5b9bde6d3a7f5f 100644
+--- a/src/config/schema/ranges.h
++++ b/src/config/schema/ranges.h
+@@ -61,6 +61,7 @@ namespace noctalia::config::schema {
+   inline constexpr Range<std::int64_t> kDockMarginEndsRange{0, 500, 1};
+   inline constexpr Range<std::int64_t> kDockMarginEdgeRange{0, 100, 1};
+   inline constexpr Range<std::int64_t> kDockRadiusRange{0, 80, 1}; // radius + each corner
++  inline constexpr Range<std::int64_t> kDockAutoHideTriggerSizeRange{1, 64, 1};
+   inline constexpr Range<std::int64_t> kDockAutoHideRevealDelayMsRange{0, 2000, 50};
+   inline constexpr Range<float> kDockBorderWidthRange{0.0F, 20.0F, 0.5F};
+   inline constexpr Range<float> kPanelBorderWidthRange{0.0F, 20.0F, 0.5F};
+diff --git a/src/shell/dock/dock_geometry.cpp b/src/shell/dock/dock_geometry.cpp
+index b8ea2fe326588208d13382ae606dd18f290fe2bb..f74126756ac65f6d6d04e821d7caa83f7076ad70 100644
+--- a/src/shell/dock/dock_geometry.cpp
++++ b/src/shell/dock/dock_geometry.cpp
+@@ -10,7 +10,6 @@ namespace shell::dock {
+   namespace {
+ 
+     constexpr std::int32_t kCellPad = 6;
+-    constexpr std::int32_t kAutoHideTriggerPx = 2;
+     // A non-integer output scale can round the flush edge a device pixel short of the output and
+     // leave a visible gap. One logical pixel of overlap covers it. At integer scales the edge
+     // lands exactly, and the same overlap would only clip the panel's own bottom row.
+@@ -255,6 +254,10 @@ namespace shell::dock {
+         geometry.exclusiveZone =
+             cfg.reserveSpace ? (panelH + (edgeGutter > 0 ? edgeGutter : std::min(mEdge, sb.up))) : 0;
+       }
++      if (cfg.isAutoHideEnabled()) {
++        geometry.surfaceH =
++            std::max(geometry.surfaceH, static_cast<std::uint32_t>(cfg.autoHideTriggerSize + edgeOverlap));
++      }
+       return geometry;
+     }
+ 
+@@ -280,6 +283,10 @@ namespace shell::dock {
+       geometry.exclusiveZone =
+           cfg.reserveSpace ? (panelH + (edgeGutter > 0 ? edgeGutter : std::min(mEdge, sb.left))) : 0;
+     }
++    if (cfg.isAutoHideEnabled()) {
++      geometry.surfaceW =
++          std::max(geometry.surfaceW, static_cast<std::uint32_t>(cfg.autoHideTriggerSize + edgeOverlap));
++    }
+     return geometry;
+   }
+ 
+@@ -404,8 +411,11 @@ namespace shell::dock {
+       const DockEdge edge = cfg.position;
+       // The part of the surface pushed past the output edge cannot be hovered, so the trigger
+       // strip grows by the overlap to keep its on-screen thickness.
+-      const int trigger = kAutoHideTriggerPx + dockScreenEdgeOverlap(cfg, fractionalScale);
+       const bool vertical = isVerticalEdge(edge);
++      const int trigger = std::min(
++          vertical ? surfaceW : surfaceH,
++          std::max(1, cfg.autoHideTriggerSize) + dockScreenEdgeOverlap(cfg, fractionalScale)
++      );
+       if (!vertical) {
+         const int px = static_cast<int>(std::lround(panel.panelW > 0.0F ? panel.panelX : 0.0F));
+         const int pw = static_cast<int>(std::lround(panel.panelW > 0.0F ? panel.panelW : static_cast<float>(surfaceW)));
+diff --git a/src/shell/settings/settings_registry_dock.cpp b/src/shell/settings/settings_registry_dock.cpp
+index 673d8eec754938403df34c8fa3b662badf5b0649..817c3f6f34b2f9b794d3d3cd0a66afee04e39864 100644
+--- a/src/shell/settings/settings_registry_dock.cpp
++++ b/src/shell/settings/settings_registry_dock.cpp
+@@ -65,6 +65,16 @@ namespace settings::registry {
+         e.visibleWhen = [currentDock](const Config& c) { return currentDock(c).isAutoHideEnabled(); };
+         entries.push_back(std::move(e));
+       }
++      {
++        auto e = makeEntry(
++            SettingsSection::Dock, "behavior", tr("settings.schema.dock.auto-hide-trigger-size.label"),
++            tr("settings.schema.dock.auto-hide-trigger-size.description"), path("auto_hide_trigger_size"),
++            sliderFor(dock.autoHideTriggerSize, noctalia::config::schema::kDockAutoHideTriggerSizeRange, true),
++            "autohide reveal trigger hit area edge thickness depth"
++        );
++        e.visibleWhen = [currentDock](const Config& c) { return currentDock(c).isAutoHideEnabled(); };
++        entries.push_back(std::move(e));
++      }
+       entries.push_back(makeEntry(
+           SettingsSection::Dock, "behavior", tr("settings.schema.shared.reserve-space.label"),
+           tr("settings.schema.dock.reserve-space.description"), path("reserve_space"), ToggleSetting{dock.reserveSpace},
+diff --git a/tests/config_schema_roundtrip_test.cpp b/tests/config_schema_roundtrip_test.cpp
+index 9582cb6a1280d4e59ce10a6119a1c79cf6485558..e2cb908021b576481fef992a477e5e9d320b209b 100644
+--- a/tests/config_schema_roundtrip_test.cpp
++++ b/tests/config_schema_roundtrip_test.cpp
+@@ -423,6 +423,7 @@ location = "https://example.invalid/bad"
+     c.dock.launcherPosition = DockLauncherPosition::Start;
+     c.dock.pinned = {"firefox.desktop"};
+     c.dock.autoHideRevealDelayMs = 400;
++    c.dock.autoHideTriggerSize = 24;
+     c.dock.monitorOverrides = {DockMonitorOverride{
+         .tableName = "laptop",
+         .match = "eDP-1",
+@@ -433,6 +434,7 @@ location = "https://example.invalid/bad"
+         .iconSaturation = 0.25F,
+         .autoHide = true,
+         .autoHideRevealDelayMs = 0,
++        .autoHideTriggerSize = 16,
+         .launcherPosition = DockLauncherPosition::End,
+         .pinned = std::vector<std::string>{"org.gnome.Nautilus.desktop"},
+     }};
+diff --git a/tests/dock_edge_overlap_test.cpp b/tests/dock_edge_overlap_test.cpp
+index a88fdb4643b720ca0a5e48a98e8baa40f2b1c457..098f16b9ec0a4f4aa24157b01d13e2421aa11482 100644
+--- a/tests/dock_edge_overlap_test.cpp
++++ b/tests/dock_edge_overlap_test.cpp
+@@ -125,6 +125,34 @@ int main() {
+     TEST_CHECK(fractionalRegion[0].y == integerRegion[0].y - 1);
+   }
+ 
++  // Custom hit areas retain their on-screen depth on every edge and scale.
++  for (const DockEdge edge : kEdges) {
++    for (bool fractional : {false, true}) {
++      for (bool smart : {false, true}) {
++        DockConfig cfg = flushDock(edge);
++        cfg.autoHide = !smart;
++        cfg.smartAutoHide = smart;
++        cfg.iconSize = 16;
++        cfg.crossAxisPadding = 0;
++        cfg.magnification = false;
++        cfg.autoHideTriggerSize = 64;
++        const auto geo = geometryFor(cfg, fractional);
++        const ShadowStyle shadow;
++        const auto panel = shell::dock::computePanelGeometry(cfg, shadow, geo.surfaceW, geo.surfaceH, kItemCount);
++        const auto region = shell::dock::computeInputRegion(cfg, panel, geo.surfaceW, geo.surfaceH, true, fractional);
++        TEST_CHECK(region.size() == 1);
++        const bool vertical = shell::dock::isVerticalEdge(edge);
++        TEST_CHECK((vertical ? region[0].width : region[0].height) == 64 + (fractional ? 1 : 0));
++        TEST_CHECK(region[0].x >= 0 && region[0].y >= 0);
++        TEST_CHECK(region[0].x + region[0].width <= static_cast<int>(geo.surfaceW));
++        TEST_CHECK(region[0].y + region[0].height <= static_cast<int>(geo.surfaceH));
++        TEST_CHECK(panelTouchesSurfaceEdge(panel, geo, edge));
++        cfg.autoHideTriggerSize = 2;
++        TEST_CHECK(geometryFor(cfg, fractional).exclusiveZone == geo.exclusiveZone);
++      }
++    }
++  }
++
+   // The surface spans the output's main axis minus the end margins, independent of item count, so
+   // window changes never resize the layer surface and overflowing docks scroll inside it.
+   for (const DockEdge edge : kEdges) {

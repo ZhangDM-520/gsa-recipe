@@ -1,0 +1,3 @@
+id = "ffmpegthumbnailer"
+groups = ["stable"]
+update_mode = "stable"

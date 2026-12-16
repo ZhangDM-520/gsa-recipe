@@ -1,0 +1,4 @@
+id = "libpulse-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["gst-plugins-base", "gst-plugins-base-libs", "gst-plugins-good", "gstreamer"]

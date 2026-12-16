@@ -1,0 +1,4 @@
+id = "libxrender"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc", "libx11"]

@@ -1,0 +1,4 @@
+id = "shared-mime-info"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glib2"]

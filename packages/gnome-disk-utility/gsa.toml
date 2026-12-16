@@ -1,0 +1,3 @@
+id = "gnome-disk-utility"
+groups = ["app"]
+update_mode = "stable"

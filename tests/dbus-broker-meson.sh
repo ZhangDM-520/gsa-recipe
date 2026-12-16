@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe=$root/packages/git/dbus-broker-git
+recipe=$root/packages/dbus-broker-git
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gsa-dbus-broker-meson.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 

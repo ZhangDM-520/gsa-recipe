@@ -1,0 +1,4 @@
+id = "rust-git"
+groups = ["core", "build-tools"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"

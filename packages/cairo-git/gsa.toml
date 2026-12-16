@@ -1,0 +1,4 @@
+id = "cairo-git"
+groups = ["core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

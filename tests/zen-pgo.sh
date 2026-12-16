@@ -7,7 +7,7 @@ set -euo pipefail
 # extendedTimeout), and .SRCINFO agrees with the PKGBUILD on pkgrel.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/stable/zen-browser-pgo"
+recipe="packages/zen-browser-pgo"
 pkgbuild="$root/$recipe/PKGBUILD"
 patch="$root/$recipe/0007-pgo-speedometer3.patch"
 
@@ -23,6 +23,7 @@ grep -Fq 'patch -Np1 -i "$srcdir/0007-pgo-speedometer3.patch"' "$pkgbuild" ||
     fail "prepare() does not apply 0007-pgo-speedometer3.patch"
 
 vars=$(bash -c '
+    startdir=${1%/*}
     source "$1" || exit 1
     printf "pkgrel=%s\n" "$pkgrel"
     printf "src=%s\n" "${source[@]}"
@@ -39,7 +40,7 @@ test -n "$srcinfo_pkgrel" || fail ".SRCINFO has no pkgrel"
     fail ".SRCINFO pkgrel ($srcinfo_pkgrel) != PKGBUILD pkgrel ($pkgrel)"
 
 # Rebuild the hunk states from the patch itself: post = context + added,
-# pre = context + removed. A single one-deletion hunk proves every other
+# pre = context + removed. A single five-line deletion proves every other
 # workload entry survives byte-for-byte by construction.
 [[ $(grep -c '^diff --git' "$patch") -eq 1 ]] ||
     fail "patch must touch exactly one file"
@@ -56,8 +57,8 @@ pre=$(printf '%s\n' "${body[@]}" | grep -E '^[- ]' | cut -c2- || true)
 
 deletions=$(printf '%s\n' "${body[@]}" | grep -c '^-' || true)
 additions=$(printf '%s\n' "${body[@]}" | grep -c '^+' || true)
-[[ $deletions -eq 1 && $additions -eq 0 ]] ||
-    fail "expected exactly one removed line and no additions (got -$deletions/+$additions)"
+[[ $deletions -eq 5 && $additions -eq 0 ]] ||
+    fail "expected exactly five removed lines and no additions (got -$deletions/+$additions)"
 
 grep -Fq 'webkit/PerformanceTests/Speedometer/index.html' <<<"$pre" ||
     fail "pre-state does not contain the deprecated Speedometer 2.0 entry"
@@ -90,7 +91,7 @@ printf 'zen-pgo-workload fixture: PASS\n'
 # single-file unified diff.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/stable/zen-browser-pgo"
+recipe="packages/zen-browser-pgo"
 pkgbuild="$root/$recipe/PKGBUILD"
 patch="$root/$recipe/0007-pgo-speedometer3.patch"
 
@@ -103,6 +104,7 @@ test -f "$pkgbuild" || fail "missing $recipe/PKGBUILD"
 test -f "$patch" || fail "missing $recipe/0007-pgo-speedometer3.patch"
 
 vars=$(bash -c '
+    startdir=${1%/*}
     source "$1" || exit 1
     printf "src=%s\n" "${source[@]}"
     printf "sum=%s\n" "${sha256sums[@]}"

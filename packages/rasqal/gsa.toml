@@ -1,0 +1,3 @@
+id = "rasqal"
+groups = ["stable"]
+update_mode = "stable"

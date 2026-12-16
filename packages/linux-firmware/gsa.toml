@@ -1,0 +1,3 @@
+id = "linux-firmware"
+groups = ["stable"]
+update_mode = "stable"

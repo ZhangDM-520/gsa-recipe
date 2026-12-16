@@ -1,0 +1,23 @@
+pkgbase = openvr
+	pkgdesc = API and runtime that allows access to VR hardware from multiple vendors
+	pkgver = 2.18.4
+	pkgrel = 1.1
+	url = https://github.com/ValveSoftware/openvr
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	depends = jsoncpp
+	depends = libjsoncpp.so
+	depends = libgl
+	provides = libopenvr_api.so
+	source = https://github.com/ValveSoftware/openvr/archive/v2.18.4/openvr-2.18.4.tar.gz
+	source = openvr-fix-vsprintf_s.patch::https://github.com/ValveSoftware/openvr/pull/594.patch
+	source = openvr-use-system-jsoncpp-1.23.7.patch::https://github.com/ValveSoftware/openvr/pull/1716.patch
+	sha256sums = 1c26aedd0f65f70e654cbf8bc6cee1cec7d9047c240ae8cb0bb86ac7f0bc4462
+	sha256sums = 1d954060f27b16485e398654d6730105abc251d372da03fbba38496db17885ae
+	sha256sums = f79c6edf25efa1aac42b60db48d72f4e3c771039c9cd0fc0870fd51f17712229
+	b2sums = 327e271bb73e6a2f97ee05cf30ffaf1bda014910f0f9aed13ea2b81ac9efbc051b39b75f7c7da9d97b69f25b9110fc68963a2a656d25e071086d3f1abe29f271
+	b2sums = 212a7a48051ac913e7c9585a86b7513117314af6e405bd051766ec6f161c9c30daa38d3d09bd8a5ac0a1f87c4af38578d82edb67004a38f7cf3dfa7cedccb3c5
+	b2sums = 193d67d4831be5ae21ba202674554e93915cf9be958d1c65aa425a68b3e6b71abdf27ce167ce4e63ac7a7cc8d382a3e740f144db5a2633215afd44efb16b00e1
+
+pkgname = openvr

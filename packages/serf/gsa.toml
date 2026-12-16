@@ -1,0 +1,3 @@
+id = "serf"
+groups = ["stable"]
+update_mode = "stable"

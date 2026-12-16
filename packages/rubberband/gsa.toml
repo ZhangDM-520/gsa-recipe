@@ -1,0 +1,4 @@
+id = "rubberband"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["java-environment", "ladspa-host", "lv2-host", "vamp-host"]

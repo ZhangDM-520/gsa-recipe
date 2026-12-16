@@ -1,0 +1,3 @@
+id = "libmythes"
+groups = ["stable"]
+update_mode = "stable"

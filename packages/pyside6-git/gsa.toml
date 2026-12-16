@@ -1,0 +1,4 @@
+id = "pyside6-git"
+groups = ["git"]
+update_mode = "weekly-snapshot"
+tags = ["abi=should", "toolchain=clang"]

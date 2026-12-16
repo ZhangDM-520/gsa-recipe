@@ -1,0 +1,4 @@
+id = "subversion"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["java-environment"]

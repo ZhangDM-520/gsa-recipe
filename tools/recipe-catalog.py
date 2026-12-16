@@ -2,6 +2,7 @@
 """Build an index and content-addressed recipe bundles without evaluating recipes."""
 
 import argparse
+from fnmatch import fnmatchcase
 import gzip
 import hashlib
 import io
@@ -95,6 +96,27 @@ def bundle(root, directory, members):
     return out.getvalue()
 
 
+def validate_packaging_inputs(directory, members, sections, fetched_only):
+    fields_by_output = [sections["base"], *sections["outputs"].values()]
+    for fields in fields_by_output:
+        for key, values in fields.items():
+            source_field = key == "source" or key.startswith("source_")
+            if not source_field and key not in {"install", "changelog"}:
+                continue
+            for value in values:
+                target = value.split("::", 1)[-1] if source_field else value
+                if source_field and "://" in target:
+                    continue
+                path = PurePosixPath(target)
+                if not path.parts or path.is_absolute() or ".." in path.parts:
+                    raise ValueError(f"{directory}: invalid local {key} path {target!r}")
+                if directory / path in members:
+                    continue
+                if source_field and any(fnmatchcase(path.name, pattern) for pattern in fetched_only):
+                    continue
+                raise ValueError(f"{directory}: {key} file {target!r} is missing from the tracked bundle")
+
+
 def recipe(root, directory, members, base_url):
     def read(member):
         path = directory / member
@@ -119,6 +141,11 @@ def recipe(root, directory, members, base_url):
     ):
         raise ValueError(f"{directory}: invalid tags")
     sections = srcinfo(read(".SRCINFO"), directory)
+    fetched_only = (
+        [line for line in read("FETCHED-ONLY").splitlines() if line and not line.startswith("#")]
+        if directory / "FETCHED-ONLY" in members else []
+    )
+    validate_packaging_inputs(directory, members, sections, fetched_only)
     stock = metadata.get("stock", {})
     if (not isinstance(stock, dict) or (stock and update_mode != "stable")
             or any(key not in sections["outputs"] or not name_valid(value)

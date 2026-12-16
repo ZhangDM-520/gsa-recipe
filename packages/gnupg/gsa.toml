@@ -1,0 +1,4 @@
+id = "gnupg"
+groups = ["stable"]
+update_mode = "stable"
+external = ["pinentry"]

@@ -1,0 +1,23 @@
+pkgbase = woff2
+	pkgdesc = Web Open Font Format 2 reference implementation
+	pkgver = 1.0.3
+	pkgrel = 1.1
+	url = https://github.com/google/woff2
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	depends = brotli
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = libwoff2common.so
+	provides = libwoff2dec.so
+	provides = libwoff2enc.so
+	source = git+https://github.com/google/woff2#tag=v1.0.3
+	source = 0001-HACK-Install-binaries.patch
+	b2sums = 8953d676253da20ffdf53268e119c8054cbbaaf85c6c7bee3ee55579631eab18cb3baccc68b8919df42365ae9d2101800feced6c91bd0cf8271b81c9cb82c694
+	b2sums = b42fba4cd444210eae198cca9a9dc537e3b8698b2cd8657d10d7ffcecebc642657cd615fbd9656b16229497cd7b9b5ee3f4a12dd9fa88ff70ea31bda281b46a4
+
+pkgname = woff2

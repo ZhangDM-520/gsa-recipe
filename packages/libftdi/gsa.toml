@@ -1,0 +1,3 @@
+id = "libftdi"
+groups = ["stable"]
+update_mode = "stable"

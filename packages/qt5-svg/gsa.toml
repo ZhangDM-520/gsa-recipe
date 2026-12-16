@@ -1,0 +1,4 @@
+id = "qt5-svg"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"

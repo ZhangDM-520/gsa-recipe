@@ -1,0 +1,6 @@
+id = "pdal"
+groups = ["stable", "core"]
+update_mode = "stable"
+
+[provider_overrides]
+"libxml2.so" = "libxml2-git"

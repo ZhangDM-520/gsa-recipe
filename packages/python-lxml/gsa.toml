@@ -1,0 +1,4 @@
+id = "python-lxml"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libxml2", "libxslt"]

@@ -1,0 +1,3 @@
+id = "libstaroffice"
+groups = ["stable"]
+update_mode = "stable"

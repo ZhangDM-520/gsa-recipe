@@ -1,0 +1,102 @@
+# Maintainer: Fabian Bornschein <fabiscafe@archlinux.org>
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Contributor: Jan de Groot <jgc@archlinux.org>
+
+pkgbase=evince
+# trim: evince-lib-docs split (gi-docgen API docs) — dropped with its _pick
+# machinery below and the docs options in build()
+pkgname=(
+  evince
+)
+pkgver=48.5
+pkgrel=1.1
+epoch=1
+pkgdesc="Document viewer (PDF, PostScript, XPS, djvu, dvi, tiff, cbr, cbz, cb7, cbt)"
+url="https://gitlab.gnome.org/GNOME/evince"
+arch=(x86_64)
+license=(GPL-2.0-or-later)
+depends=(
+  at-spi2-core
+  cairo
+  dconf
+  djvulibre
+  exempi
+  gdk-pixbuf2
+  glib2
+  glibc
+  gnome-desktop
+  gsettings-desktop-schemas
+  gsfonts
+  gspell
+  gst-plugins-base-libs
+  gstreamer
+  gtk3
+  gvfs
+  hicolor-icon-theme
+  # kpathsea/libkpathsea.so: /usr/lib/evince/4/backends/libdvidocument.so
+  # hard-links libkpathsea.so.6 (declared-deps sweep + archive-seam) — hard
+  # DT_NEEDED, so the texlive-bin optdepends is retired. Stock+soname
+  # pairing per curl/file/mariadb-libs: texlive-bin carries kpathsea +
+  # stamped libkpathsea.so=6-64 (expac-evidenced).
+  kpathsea
+  libkpathsea.so
+  libarchive
+  libgcc
+  libgxps
+  libhandy
+  libsecret
+  libspectre
+  libsynctex
+  libtiff
+  libxml2
+  pango
+  poppler-glib
+)
+makedepends=(
+  appstream
+  # trim: gi-docgen (API reference docs) + yelp-tools (user help) — see the
+  # -D gtk_doc=false/-D user_doc=false pair in build()
+  git
+  glib2-devel
+  gobject-introspection
+  meson
+  texlive-bin
+)
+source=(
+  "git+https://gitlab.gnome.org/GNOME/evince.git?signed#tag=${pkgver/[a-z]/.&}"
+)
+b2sums=('c968b1c0c3a1f541d3914953063005f49beb689a53b57a302d0662a88c714ce7d7119c615706abd6e1f8d98abaa591253f5fed4987489686290b02211695216d')
+validpgpkeys=(
+  3289FDCF12AC2321BB41E9EF342B349ED9FE78F0 # Germán Poo-Caamaño <gpoo@gnome.org>
+)
+
+prepare() {
+  cd evince
+}
+
+build() {
+  local meson_options=(
+    -D ps=enabled
+    # trim: gi-docgen API reference + yelp user help (docs) — pairs with the
+    # dropped gi-docgen/yelp-tools makedeps and the dropped evince-lib-docs
+    -D gtk_doc=false
+    -D user_doc=false
+  )
+
+  arch-meson evince build "${meson_options[@]}"
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
+}
+
+package_evince() {
+  provides=(libev{document,view}3.so)
+
+  meson install -C build --destdir "$pkgdir"
+
+  install -Dm644 evince/COPYING -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+
+# vim:set sw=2 sts=-1 et:

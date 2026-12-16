@@ -1,0 +1,4 @@
+id = "libxxf86vm"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc", "libx11", "libxext"]

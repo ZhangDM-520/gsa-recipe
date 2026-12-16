@@ -1,0 +1,4 @@
+id = "libotf"
+groups = ["stable"]
+update_mode = "stable"
+external = ["freetype2", "libxaw"]

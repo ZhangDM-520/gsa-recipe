@@ -1,0 +1,4 @@
+id = "lilv-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["libsndfile", "libsndfile.so", "libsord-0.so", "sord"]

@@ -1,0 +1,3 @@
+id = "handbrake"
+groups = ["app"]
+update_mode = "stable"

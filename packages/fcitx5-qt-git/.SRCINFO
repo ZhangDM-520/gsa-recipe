@@ -1,0 +1,44 @@
+pkgbase = fcitx5-qt-git
+	pkgdesc = Fcitx Qt Library
+	pkgver = 5.1.17.r0.gbb7dfb0
+	pkgrel = 2
+	url = https://github.com/fcitx/fcitx5-qt
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = qt5-base
+	makedepends = qt6-base
+	makedepends = qt6-wayland
+	makedepends = ninja
+	depends = fcitx5-git
+	source = git+https://github.com/fcitx/fcitx5-qt.git#commit=bb7dfb0c0bea189d1ebd2d4dab1a1dfbdaed347a
+	source = qt6-context-menu-primary-keyboard.patch
+	sha512sums = SKIP
+	sha512sums = 2645d41181ced11f9666603f830a0b37eba354640085fbbaeb5538c3b62ffc0afc002a9f43f7aba1e22756cb9ccca89d7c68ac2d2c83ead6dc8f5f3ecaccb09a
+
+pkgname = fcitx5-qt5-git
+	pkgdesc = Fcitx Qt Library, for Qt5
+	depends = fcitx5-git
+	depends = qt5-base
+	depends = libxkbcommon
+	depends = gcc-libs
+	depends = libxcb
+	depends = glibc
+	provides = fcitx5-qt5=5.1.17.r0.gbb7dfb0
+	conflicts = fcitx5-qt5
+
+pkgname = fcitx5-qt6-git
+	pkgdesc = Fcitx Qt Library, for Qt6
+	depends = fcitx5-git
+	depends = qt6-base
+	depends = qt6-wayland
+	depends = libxkbcommon
+	depends = gcc-libs
+	depends = wayland
+	depends = glibc
+	depends = libxcb
+	provides = fcitx5-qt6=5.1.17.r0.gbb7dfb0
+	provides = fcitx5-qt=5.1.17.r0.gbb7dfb0
+	conflicts = fcitx5-qt6
+	conflicts = fcitx5-qt

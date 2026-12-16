@@ -1,0 +1,3 @@
+id = "openvpn"
+groups = ["stable"]
+update_mode = "stable"

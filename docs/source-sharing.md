@@ -9,7 +9,7 @@ type: note
 `gsa -Mm` (the former `--link-sources` operation) scans the `git+` entries in
 every `PKGBUILD`, groups them by effective URL, and points duplicate local
 source names at one canonical runtime mirror per URL. Canonical selection
-prefers an existing valid mirror, then `packages/core/` paths.
+prefers an existing valid mirror, then recipes in the `core` group, then lexical path order.
 
 The operation:
 

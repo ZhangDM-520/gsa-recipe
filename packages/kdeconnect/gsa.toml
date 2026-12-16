@@ -1,0 +1,4 @@
+id = "kdeconnect"
+groups = ["app"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

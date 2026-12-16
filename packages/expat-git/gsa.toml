@@ -1,0 +1,4 @@
+id = "expat-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["cmake", "git", "glibc"]

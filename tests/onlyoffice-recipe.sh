@@ -2,8 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-source "$(dirname "${BASH_SOURCE[0]}")/lib/fixture-lib.bash"
-recipe="packages/git/onlyoffice-git"
+recipe="packages/onlyoffice-git"
 pkgbuild="$root/$recipe/PKGBUILD"
 
 fail() {
@@ -140,7 +139,7 @@ done
 
 # --------------------------------------------------------------- local assets
 # Anything in source=() that is not a URL is a file this recipe must ship.
-locals=0
+local_files=()
 for src in "${srcs[@]}"; do
     path=$src
     url=$src
@@ -151,7 +150,7 @@ for src in "${srcs[@]}"; do
     # A remote source is a URL; only bare filenames are ours to ship.
     [[ $url == *'://'* ]] && continue
 
-    locals=$((locals + 1))
+    local_files+=("$path")
     test -f "$root/$recipe/$path" || fail "local source is missing: $path"
     git -C "$root" ls-files --error-unmatch "$recipe/$path" >/dev/null 2>&1 ||
         fail "local source is not committed: $path"
@@ -159,7 +158,8 @@ for src in "${srcs[@]}"; do
         fail "local source is hidden by .gitignore: $path"
     fi
 done
-((locals >= 18)) || fail "expected at least 18 local assets, found $locals"
+mapfile -t declared < <(awk '$1 == "source" && $3 !~ /:\/\// { print $3 }' "$root/$recipe/.SRCINFO")
+((${#declared[@]} == 17)) && [[ ${local_files[*]} == "${declared[*]}" ]] || fail "local source list disagrees with the 17 declared assets"
 
 # The CEF tarball is unpacked by hand, selecting only Release/ and Resources/.
 # Without noextract makepkg would unpack all of it first and throw it away.
@@ -246,7 +246,7 @@ grep -Fq 'v8.data' "$pkgbuild" ||
 # expansion).
 topo=$(cd "$root" && "$GSA_TEST_GSA_BIN" -Qt) || fail "gsa -Qt failed"
 rec=$(printf '%s\n' "$topo" | awk -F'|' -v id=onlyoffice-git '$1 == id')
-[[ -n $rec ]] || fail "not registered in config/topology.conf (no record)"
+[[ -n $rec ]] || fail "missing resolved recipe record"
 [[ $(printf '%s\n' "$rec" | cut -d'|' -f2) == "$recipe" ]] ||
     fail "topology record does not point at $recipe"
 [[ ",$(printf '%s\n' "$rec" | cut -d'|' -f3)," == *,app,* ]] ||
@@ -254,7 +254,7 @@ rec=$(printf '%s\n' "$topo" | awk -F'|' -v id=onlyoffice-git '$1 == id')
 
 # The dependency edge must name the same capabilities the recipe declares, or
 # the recorded build order would not describe a real rebuild trigger. Ids are
-# the ones config/topology.conf publishes: the VCS recipe keeps its -git
+# the ones gsa -Qt reports: the VCS recipe keeps its -git
 # suffix, but the Qt5 module recipes are stable-named (qt5-multimedia, not
 # qt5-multimedia-git), so the ids cannot simply be derived by appending one.
 qtdeps=$(printf '%s\n' "$rec" | cut -d'|' -f4)
@@ -266,7 +266,7 @@ for dep in qt5-base-git qt5-multimedia qt5-svg qt5-x11extras; do
 done
 
 # .SRCINFO must match the recipe.
-if ! makepkg_printsrcinfo "$root/$recipe" |
+if ! GIT_CONFIG_COUNT=0 makepkg --printsrcinfo --dir "$root/$recipe" |
     diff -q - "$root/$recipe/.SRCINFO" >/dev/null; then
     fail ".SRCINFO is out of sync with the PKGBUILD"
 fi

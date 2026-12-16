@@ -1,0 +1,3 @@
+id = "perl-xml-libxml"
+groups = ["stable"]
+update_mode = "stable"

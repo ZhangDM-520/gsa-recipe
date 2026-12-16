@@ -1,0 +1,4 @@
+id = "fontconfig-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["freetype2"]

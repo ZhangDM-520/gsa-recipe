@@ -1,0 +1,4 @@
+id = "wlroots0.20"
+groups = ["stable", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"

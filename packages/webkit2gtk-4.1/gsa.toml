@@ -1,0 +1,5 @@
+id = "webkit2gtk-4.1"
+groups = ["stable", "core"]
+tags = ["toolchain=clang"]
+update_mode = "stable"
+external = ["gst-plugins-bad", "gst-plugins-bad-libs", "gst-plugins-base-libs", "gstreamer"]

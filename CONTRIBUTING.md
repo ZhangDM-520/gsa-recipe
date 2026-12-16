@@ -42,20 +42,15 @@ that boundary.
    confirm with `git check-ignore -v <asset>` (no output = visible). Never let
    a recipe `.gitignore` match itself: an ignore file that hides itself cannot
    be committed, so on a clean checkout the rule is simply absent.
-4. Update `config/topology.conf` when adding or relocating a recipe. The
-   record format is exactly `id|path|groups|edges[|tags]`; the loader rejects
-   any other shape, and the record is the only place that binds an ID to a
-   path.
-5. Record group membership (`groups`, a comma list from the group roster —
-   `gsa -Qg` prints it) and any local build-order edges (`edges`) in the same
-   record, and only after verifying the relationship against the package
-   metadata and a build-order reason. Coupled-batch tags
-   (`abi=must`/`abi=should`) belong in the same record's `tags` field — see
-   `AGENTS.md` rules 13, 14 and 23 for the coupled-batch contract.
+4. Add the recipe under `packages/<id>/` and declare its ID, groups and update
+   mode in `gsa.toml`.
+5. Declare dependencies in the PKGBUILD. Put any additional GSA requirements,
+   providers or bootstrap choices in the same recipe’s `gsa.toml`. Record
+   coupled-batch tags there. See `AGENTS.md` rules 13, 14 and 23.
 6. Regenerate `.SRCINFO` from the repository root:
 
    ```sh
-   makepkg --printsrcinfo --dir packages/<category>/<pkg> > packages/<category>/<pkg>/.SRCINFO
+   makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO
    ```
 
 ### Source verification and signing keys
@@ -165,7 +160,12 @@ Trim packaging to the maintained target:
   never copy its implementation; a new PGO family earns a fixture and extends
   the module when its leak shapes are new (the 2026-09-28 C-autotools and Go
   flavors needed no module change) — and the engine's fail-closed payload
-  check at the install seam does not make the call optional; and
+  check at the install seam does not make the call optional; a profile is
+  only representative of the workload that produced it, so a
+  compositor-dependent hot path ships as a `-pgo-<workload>` variant
+  (`noctalia-pgo-{umbriel,niri,hyprland}-git`, `wlroots0.20-pgo-umbriel`)
+  with versioned `provides` and a `conflicts` entry against the base
+  recipe, which itself stays plain LTO; and
 - never use invalid `options` such as `!check` or `autodeps` to paper over a
   recipe problem.
 
@@ -182,8 +182,8 @@ workspace of `ZhangDM-520/gentoo-style-arch`, whose `gsa-pm` recipe installs
 `/usr/bin/gsa`. Before submitting a recipe change, run:
 
 ```sh
-bash -n packages/<category>/<pkg>/PKGBUILD
-makepkg --printsrcinfo --dir packages/<category>/<pkg> > packages/<category>/<pkg>/.SRCINFO
+bash -n packages/<pkg>/PKGBUILD
+makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO
 gsa -Ma                       # audit lints are report-only; read the report
 gsa -Sl                       # listing re-validates map, graph and sort
 gsa -S --dry-run @git         # repeat for @stable, @core
@@ -220,41 +220,27 @@ child-process cleanup.
 Keep ABI-coupled packages in the same documented batch. LLVM consumers,
 Rust, Qt private-API modules, ROCm, and the system replacement packages are
 not ordinary independent leaf updates. Batch membership is declared in the
-`tags` field of the package's `config/topology.conf` record
+`tags` field of the recipe's `gsa.toml`
 (`abi=must` / `abi=should`); the batch itself is derived from the edge graph.
 Record the reason for a new edge in the maintainer's private warehouse and
 update the maintainer rules in `AGENTS.md` when the operational contract
 changes.
 
-## Preparing recipe-local topology
+## Adding recipe-local topology
 
-The active store still uses the central file. To evaluate a decentralized
-cutover, use a disposable copy and an engine that supports recipe-local
-topology. Run `python3 tools/recipe-metadata.py migrate <copy>` to scaffold
-each recipe's `gsa.toml` from its ID, groups and tags. Add
-`config/recipe-store.toml` containing `version = 1` in the copy to enable
-resolution. From the engine checkout, run:
-
-```sh
-cargo run -p gsa-topo --example topology-report -- <legacy-store> <copy>
-```
-
-Review added and removed edges and ABI batch membership before switching the
-active store. Use recipe-local `external` for a documented bootstrap input
-or a package-manager provider choice. Use `[provider_overrides]` for a
-verified local provider choice. A cycle diagnostic lists the requirements
-and providers in the loop. Verify which input is already available at
-bootstrap before exempting it from scheduling.
-
-In a decentralized store, scaffold a new recipe after reviewing the
+Scaffold a new recipe after reviewing the
 PKGBUILD and generating its committed `.SRCINFO`:
 
 ```sh
-python3 tools/recipe-metadata.py scaffold packages/stable/foo --group stable
+python3 tools/recipe-metadata.py scaffold packages/foo --group stable
 ```
 
-Additional GSA-only requirements and capabilities go in the manifest's
-`depends` and `provides` arrays. Set `checks = true` when the recipe's
+Scaffolding defaults to stable updates. Pass `--update-mode devel` or
+`--update-mode weekly-snapshot` where appropriate.
+
+Put additional GSA-only requirements and capabilities in the recipe's
+`gsa.toml` under `depends` and `provides`. The exporter copies those declarations
+into the generated catalog. Set `checks = true` when the recipe's
 build enables makepkg checks so that check dependencies participate in
 scheduling. To investigate a built archive, run
 `python3 tools/recipe-metadata.py evidence <recipe-dir> <archive>`. The
@@ -273,6 +259,20 @@ clean, reviewed release tree. Stage from flat `packages/<id>/` directories
 with tracked PKGBUILD, .SRCINFO, and gsa.toml files. Set `update_mode` to
 `stable`, `devel`, or `weekly-snapshot` in gsa.toml. Use its optional
 `[stock]` table to map an output name to a different Arch package name.
-Bundles contain regular files. A link to a tracked file inside the same
-recipe is copied into the bundle. Publish the manifest after its bundles
-are available at their advertised URLs.
+The exporter checks local sources, install scripts, and changelogs declared in `.SRCINFO`
+against each tracked bundle. Source entries covered by a recipe's
+`FETCHED-ONLY` patterns may be absent. A link to a tracked file inside the same
+recipe is copied into the bundle.
+
+For the production catalog, choose a release tag for this generation, such
+as `catalog-2026-12-01`. Stage with
+`--bundle-base-url https://github.com/ZhangDM-520/gsa-recipe/releases/download/<tag>`.
+Upload the digest-named bundles to that release and verify they are available
+at their advertised URLs before adding the validated `manifest.json` at the
+repository root on `main`. Keep earlier releases available for clients with
+cached manifests. GitHub allows up to 1,000 assets per release.
+[GitHub release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+
+The production manifest endpoint is
+`https://raw.githubusercontent.com/ZhangDM-520/gsa-recipe/main/manifest.json`.
+Publish the first catalog before deploying the engine that uses this URL by default.

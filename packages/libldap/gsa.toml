@@ -1,0 +1,4 @@
+id = "libldap"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libsasl", "libsasl2.so"]

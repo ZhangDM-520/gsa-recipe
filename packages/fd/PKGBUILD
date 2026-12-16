@@ -1,0 +1,65 @@
+# Maintainer: Daniel M. Capella <polyzen@archlinux.org>
+# Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Contributor: Maxim Baz <archlinux at maximbaz dot com>
+
+pkgname=fd
+pkgver=10.5.2
+pkgrel=1.2
+pkgdesc='Simple, fast and user-friendly alternative to find'
+arch=(x86_64)
+url=https://github.com/sharkdp/fd
+license=('MIT OR Apache-2.0')
+depends=(
+  glibc
+  jemalloc
+  libgcc
+)
+makedepends=(
+  git
+  rust
+)
+# Tag source like Arch's (no ?signed: Arch does not gate this tag; the tagged
+# commit carries GitHub's web-flow signature only). makepkg hashes the tag
+# tree via `git archive`, so the sum is deterministic across clones.
+source=("git+$url.git#tag=v$pkgver")
+sha256sums=('edc3bf4b7440f475050998db07fdad7e3cfc53b4fcedbdf8a9b555e0fd8bb3d4')
+
+prepare() {
+  cd fd
+  # The old jemalloc-by-default fix (upstream 1765d0817b) is in the tagged
+  # tree since v10.5.2 (`default = ["use-jemalloc", "completions"]`); no
+  # patch step remains.
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+# Base build, kept phase-friendly for a later PGO wave: upstream
+# [profile.release] already sets lto=true and codegen-units=1.
+build() {
+  cd fd
+  export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
+  export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
+  cargo build --release --locked --offline
+}
+
+check() {
+  cd fd
+  export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
+  export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
+  cargo test --locked --offline
+}
+
+package() {
+  cd fd
+  install -Dm755 target/release/fd "$pkgdir"/usr/bin/fd
+
+  make completions
+  install -Dm644 autocomplete/fd.bash "$pkgdir"/usr/share/bash-completion/completions/fd
+  install -Dm644 autocomplete/fd.fish "$pkgdir"/usr/share/fish/vendor_completions.d/fd.fish
+  install -Dm644 autocomplete/_fd "$pkgdir"/usr/share/zsh/site-functions/_fd
+
+  install -Dm644 doc/fd.1 "$pkgdir"/usr/share/man/man1/fd.1
+  install -Dm644 LICENSE-MIT "$pkgdir"/usr/share/licenses/fd/LICENSE-MIT
+  install -Dm644 LICENSE-APACHE "$pkgdir"/usr/share/licenses/fd/LICENSE-APACHE
+}
+
+# vim:set ts=2 sw=2 et:

@@ -32,7 +32,7 @@ set -euo pipefail
 # unknown `--print-future` seam each fail naming what broke.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="$root/packages/core/gsa-pm/PKGBUILD"
+recipe="$root/packages/gsa-pm/PKGBUILD"
 
 fail() {
     printf 'gsa-pm shipped-files fixture: %s\n' "$1" >&2
@@ -115,7 +115,9 @@ mkdir -p "$pkgdir"
     cd "$tmp"
     # shellcheck disable=SC1090
     source "$recipe" >/dev/null 2>&1
-    startdir="$root/packages/core/gsa-pm"
+    [[ " ${depends[*]} " == *" git "* ]] || fail "external recipe discovery requires git at runtime"
+    grep -qxE "[[:space:]]+depends = git" "$(dirname "$recipe")/.SRCINFO" || fail "missing git runtime metadata"
+    startdir="$root/packages/gsa-pm"
     srcdir="$tmp"
     pkgdir="$pkgdir"
     package

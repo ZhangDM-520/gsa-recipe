@@ -1,0 +1,4 @@
+id = "dbus"
+groups = ["core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"

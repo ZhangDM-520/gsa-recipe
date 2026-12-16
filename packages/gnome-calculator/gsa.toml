@@ -1,0 +1,3 @@
+id = "gnome-calculator"
+groups = ["app"]
+update_mode = "stable"

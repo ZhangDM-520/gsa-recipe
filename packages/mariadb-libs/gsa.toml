@@ -1,0 +1,3 @@
+id = "mariadb-libs"
+groups = ["stable", "core"]
+update_mode = "devel"

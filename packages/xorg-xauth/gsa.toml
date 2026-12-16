@@ -1,0 +1,4 @@
+id = "xorg-xauth"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libx11", "libxau", "libxext"]

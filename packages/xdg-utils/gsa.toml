@@ -1,0 +1,3 @@
+id = "xdg-utils"
+groups = ["stable", "core"]
+update_mode = "stable"

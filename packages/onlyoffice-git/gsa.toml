@@ -1,0 +1,5 @@
+id = "onlyoffice-git"
+groups = ["app"]
+tags = ["abi=should"]
+update_mode = "weekly-snapshot"
+external = ["java-environment"]

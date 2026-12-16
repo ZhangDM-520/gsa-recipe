@@ -1,0 +1,4 @@
+id = "xcb-util-cursor"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libxcb", "xcb-util-image", "xcb-util-renderutil"]

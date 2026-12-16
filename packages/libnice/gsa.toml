@@ -1,0 +1,4 @@
+id = "libnice"
+groups = ["stable"]
+update_mode = "stable"
+external = ["gstreamer"]

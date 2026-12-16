@@ -1,0 +1,4 @@
+id = "libtiff-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["freeglut", "libgl", "libwebp", "mesa"]

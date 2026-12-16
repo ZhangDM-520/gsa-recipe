@@ -1,0 +1,23 @@
+pkgbase = libzip-git
+	pkgdesc = C library for reading, creating, and modifying zip archives (git build)
+	pkgver = 1.12.1.r165.g9ef79cee
+	pkgrel = 1
+	url = https://libzip.org
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	depends = glibc
+	depends = bzip2
+	depends = gnutls
+	depends = openssl
+	depends = xz
+	depends = zlib
+	depends = zstd
+	provides = libzip=1.12.1.r165.g9ef79cee
+	provides = libzip.so
+	conflicts = libzip
+	source = git+https://github.com/nih-at/libzip.git#commit=9ef79ceec38dcd4fbbe3f4c03326ce3aa3b8fe6e
+	b2sums = SKIP
+
+pkgname = libzip-git

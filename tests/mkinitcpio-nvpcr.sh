@@ -29,7 +29,7 @@ build() {
 EOF
 
 patch -d "$fixture" -Np1 -i \
-    "$root/packages/stable/mkinitcpio/0001-skip-missing-optional-nvpcr-files.patch" \
+    "$root/packages/mkinitcpio/0001-skip-missing-optional-nvpcr-files.patch" \
     >/dev/null
 
 cat >"$fixture/run-hooks.sh" <<'EOF'

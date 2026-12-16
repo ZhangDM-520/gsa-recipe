@@ -1,0 +1,4 @@
+id = "libx11-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libxcb"]

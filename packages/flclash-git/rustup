@@ -1,0 +1,14 @@
+#!/bin/bash
+# native_toolchain_rust uses rustup to discover and invoke the Rust toolchain.
+# This build uses the compiler and Cargo supplied by the package manager.
+case "$*" in
+  'show active-toolchain')
+    exec /usr/bin/rustc --version
+    ;;
+esac
+if [[ $1 == run && $3 == cargo && $4 == build ]]; then
+  shift 4
+  exec /usr/bin/cargo build --locked "$@"
+fi
+printf 'Unsupported rustup invocation: %s\n' "$*" >&2
+exit 1

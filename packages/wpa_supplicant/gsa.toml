@@ -1,0 +1,3 @@
+id = "wpa_supplicant"
+groups = ["stable"]
+update_mode = "stable"

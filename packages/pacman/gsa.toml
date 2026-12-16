@@ -1,0 +1,4 @@
+id = "pacman"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["gnupg"]

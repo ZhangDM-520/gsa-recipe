@@ -1,0 +1,3 @@
+id = "bat"
+groups = ["stable"]
+update_mode = "stable"

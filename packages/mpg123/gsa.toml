@@ -1,0 +1,4 @@
+id = "mpg123"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc", "jack", "libpulse", "sdl2"]

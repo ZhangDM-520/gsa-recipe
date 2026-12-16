@@ -1,0 +1,4 @@
+id = "bluez-libs"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["cups", "libical"]

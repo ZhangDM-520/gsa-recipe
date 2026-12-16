@@ -1,0 +1,3 @@
+id = "alsa-plugins"
+groups = ["stable"]
+update_mode = "stable"

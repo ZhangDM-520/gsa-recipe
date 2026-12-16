@@ -1,0 +1,4 @@
+id = "mold-git"
+groups = ["core", "build-tools"]
+tags = ["abi=should"]
+update_mode = "devel"

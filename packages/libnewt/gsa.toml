@@ -1,0 +1,3 @@
+id = "libnewt"
+groups = ["stable"]
+update_mode = "stable"

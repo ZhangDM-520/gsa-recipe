@@ -1,0 +1,4 @@
+id = "zlib-ng-compat-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["cmake", "git", "glibc"]

@@ -1,0 +1,27 @@
+pkgbase = man-db
+	pkgdesc = A utility for reading man pages
+	pkgver = 2.13.3
+	pkgrel = 1.1
+	url = https://gitlab.com/man-db/man-db
+	arch = x86_64
+	license = GPL-2.0-or-later AND GPL-3.0-or-later
+	depends = bash
+	depends = gdbm
+	depends = zlib
+	depends = groff
+	depends = libpipeline
+	depends = less
+	depends = libseccomp
+	depends = glibc
+	optdepends = gzip
+	provides = man
+	backup = etc/man_db.conf
+	source = https://download-mirror.savannah.gnu.org/releases/man-db/man-db-2.13.3.tar.xz
+	source = https://download-mirror.savannah.gnu.org/releases/man-db/man-db-2.13.3.tar.xz.asc
+	source = man-db-remove-cache.hook
+	validpgpkeys = AC0A4FF12611B6FCCF01C111393587D97D86500B
+	sha512sums = e97bf13f0e37e4f7cb3d7ee7c32cf87874d311e17c4658ff050bfe34ec1cf5028dee254afa97aa6e49f096099f6b0a82266f277d1465edc416bb139e0fef474f
+	sha512sums = SKIP
+	sha512sums = 5aec4f7d1c8cfacd23287dd60905cb27ff36b9e7ff38be9d7d98537678ec2c402330b453f1475c545261c13dc8b3d02cf4c76d7d12af30b8992cd1c53da1b5f5
+
+pkgname = man-db

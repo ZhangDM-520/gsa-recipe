@@ -1,0 +1,4 @@
+id = "acl-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["git", "glibc"]

@@ -1,0 +1,36 @@
+pkgbase = rio-git
+	pkgdesc = A GPU-accelerated terminal emulator
+	pkgver = 0.6.0.r4776.gdfe1937ab
+	pkgrel = 2
+	url = https://github.com/raphamorim/rio
+	arch = x86_64
+	license = MIT
+	license = BSD-2-Clause
+	makedepends = cargo
+	makedepends = git
+	makedepends = jq
+	makedepends = pkgconf
+	makedepends = rust>=1.100
+	makedepends = scdoc
+	depends = alsa-lib
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = ncurses
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = wayland
+	provides = rio=0.6.0.r4776.gdfe1937ab
+	conflicts = rio
+	source = rio::git+https://github.com/raphamorim/rio.git
+	sha256sums = SKIP
+
+pkgname = rio-git

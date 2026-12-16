@@ -1,0 +1,63 @@
+pkgname=rio-git
+pkgver=0.6.0.r4776.gdfe1937ab
+pkgrel=2
+pkgdesc='A GPU-accelerated terminal emulator'
+arch=('x86_64')
+url='https://github.com/raphamorim/rio'
+license=('MIT' 'BSD-2-Clause')
+depends=('alsa-lib' 'fontconfig' 'freetype2' 'glibc' 'hicolor-icon-theme'
+         'libgcc' 'libstdc++' 'libx11' 'libxcb' 'libxcursor' 'libxkbcommon' 'libxkbcommon-x11'
+         'ncurses' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
+makedepends=('cargo' 'git' 'jq' 'pkgconf' 'rust>=1.100' 'scdoc')
+provides=("rio=$pkgver")
+conflicts=('rio')
+source=("rio::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd rio
+  local version revision commit
+  version=$(sed -n '/^\[workspace\.package\]/,/^\[/{s/^version = "\(.*\)"/\1/p;}' Cargo.toml)
+  [[ -n $version ]] || return 1
+  # Keep the revision increasing when an upstream release tag lands.
+  revision=$(git rev-list --count HEAD) || return 1
+  commit=$(git rev-parse --short=9 HEAD) || return 1
+  printf '%s.r%s.g%s\n' "$version" "$revision" "$commit"
+}
+
+prepare() {
+  cd rio
+  /usr/bin/cargo fetch --locked --target "$(/usr/bin/rustc --print host-tuple)"
+}
+
+build() {
+  cd rio
+  # Build Oniguruma from the locked onig_sys crate.
+  RUSTONIG_SYSTEM_LIBONIG=0 RUSTONIG_DYNAMIC_LIBONIG=0 \
+    RUSTC=/usr/bin/rustc CARGO_INCREMENTAL=0 \
+      /usr/bin/cargo build --release --locked --offline -p rioterm --features audio \
+        -j "${GSA_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN)}"
+  make -C extra/man
+}
+
+package() {
+  cd rio
+  install -Dm755 target/release/rio "$pkgdir/usr/bin/rio"
+  install -Dm644 misc/rio.desktop "$pkgdir/usr/share/applications/rio.desktop"
+  # Match the working-directory option exposed by the command line.
+  sed -i 's/^X-TerminalArgDir=--working-directory=$/X-TerminalArgDir=--working-dir=/' \
+    "$pkgdir/usr/share/applications/rio.desktop"
+  install -Dm644 misc/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/rio.svg"
+  install -Dm644 misc/com.rioterm.Rio.metainfo.xml -t "$pkgdir/usr/share/metainfo"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/rio"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  local onig_manifest
+  onig_manifest=$(
+    /usr/bin/cargo metadata --locked --offline --format-version=1 \
+      --filter-platform "$(/usr/bin/rustc --print host-tuple)" |
+      jq -er '.packages[] | select(.name == "onig_sys") | .manifest_path'
+  ) || return 1
+  install -Dm644 "${onig_manifest%/*}/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/onig_sys-LICENSE.md"
+  install -Dm644 "${onig_manifest%/*}/oniguruma/COPYING" "$pkgdir/usr/share/licenses/$pkgname/oniguruma-COPYING"
+  make -C extra/man install DESTDIR="$pkgdir" MANDIR=/usr/share/man
+}

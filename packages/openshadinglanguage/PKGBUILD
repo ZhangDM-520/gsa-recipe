@@ -1,0 +1,73 @@
+# Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+
+pkgname=openshadinglanguage
+pkgver=1.15.8.0
+pkgrel=1.2
+pkgdesc="Advanced shading language for production GI renderers"
+arch=('x86_64')
+url="https://github.com/imageworks/OpenShadingLanguage"
+license=('BSD-3-Clause')
+depends=('openimageio' 'imath' 'freetype2' 'libpng' 'libtiff' 'zlib' 'pugixml'
+         'ncurses' 'clang' 'qt6-base' 'fmt' 'glibc' 'llvm-libs' 'libstdc++')
+makedepends=('cmake' 'python' 'llvm' 'ninja' 'git' 'pybind11')
+optdepends=('python: the Python module')
+source=($pkgname-$pkgver.tar.gz::https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/archive/refs/tags/v${pkgver}.tar.gz
+        osl-llvm-compat.patch)
+sha512sums=('f8e466765db8d1313ead5a950c93504532cbb97415e9ff7cda69dcf675358d39e9e8ae5c3bb07bc678a7b21d96e4b75bda0bfdd2c288e3a7c30bc50bc76babf9'
+            'ef67ad28bb51a53aca55f99904bc12ff916dc4a6ee92949a638f019cfccfb12461dc2708d9c5333fee6ec64407dd97cbea1cec93a7696d32ad01d922fad2da9d')
+prepare() {
+  cd OpenShadingLanguage-$pkgver
+
+  # Openshadinglanguage 1.15.7.0 upstream already carries the LLVM 22/23
+  # TargetOptions guards (UnsafeFPMath <220, NoInfs/NoNaNs/NoSignedZeros <230).
+  # This patch completes the port to system llvm-git 24: it extends the
+  # checked_find_package LLVM version gate (23.9 -> 24.9) and guards the
+  # TargetOptions fields removed in the LLVM 24 cycle -- AllowFPOpFusion/
+  # llvm::FPOpFusion (llvm/llvm-project PR #222683; FP contraction is now
+  # driven by the per-instruction 'contract' fast-math flag, which OSL never
+  # sets), NoTrappingFPMath, HonorSignDependentRoundingFPMathOption (PR
+  # #222027, superseded by strictfp) and FloatABIType. NoTrappingFPMath,
+  # HonorSignDependentRoundingFPMathOption and FloatABIType were set to
+  # LLVM's own defaults, and the fusion choice is inert because OSL emits
+  # neither llvm.fmuladd nor the 'contract' fast-math flag (verified against
+  # the 1.15.7.0 source), so dropping the assignments is behavior-neutral
+  # on LLVM 24+.
+  # It also updates the new-PM pass plumbing for LLVM 24: the pass derives
+  # from llvm::OptionalPassInfoMixin and createModuleToFunctionPassAdaptor is
+  # llvm::-qualified, and op_alloca's insertion-point assertion moves to save
+  # time (IRBuilderBase::InsertPoint became a bare BasicBlock::iterator alias
+  # in LLVM 24, losing isSet()). The LLVM 24 cycle also removed the
+  # `PassBuilder(TargetMachine*)` constructor — setup_new_optimization_passes
+  # passes the context first (r605529 wall, 2026-10-31).
+  patch -Np1 < "$srcdir"/osl-llvm-compat.patch
+}
+
+build() {
+  cd OpenShadingLanguage-$pkgver
+
+  # house: pin the system interpreter (uv/pyenv shims lead PATH; JOURNAL 2026-10-10)
+  cmake \
+    -B build \
+    -DPython_EXECUTABLE=/usr/bin/python \
+    -DPython3_EXECUTABLE=/usr/bin/python \
+    -GNinja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_CXX_STANDARD=17 \
+    -DSTOP_ON_WARNING=OFF
+  ninja -C build
+}
+
+package() {
+  cd OpenShadingLanguage-$pkgver
+
+  DESTDIR="$pkgdir/" ninja -C build install
+
+  # Fixup an upstream fucky (See #1)
+  rm -r "$pkgdir"/usr/build-scripts
+  rm -r "$pkgdir"/usr/cmake
+
+  install -Dm644 LICENSE.md "$pkgdir"/usr/share/licenses/$pkgname/LICENSE.md
+}
+
+# vim:set ts=2 sw=2 et:

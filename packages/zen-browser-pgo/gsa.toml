@@ -1,0 +1,4 @@
+id = "zen-browser-pgo"
+groups = ["app"]
+tags = ["abi=should", "version-sync=nvchecker", "toolchain=clang"]
+update_mode = "stable"

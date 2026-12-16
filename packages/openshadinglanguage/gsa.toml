@@ -1,0 +1,4 @@
+id = "openshadinglanguage"
+groups = ["stable"]
+tags = ["abi=must"]
+update_mode = "stable"

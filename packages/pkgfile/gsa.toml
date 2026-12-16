@@ -1,0 +1,3 @@
+id = "pkgfile"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,3 @@
+id = "gupnp-dlna"
+groups = ["stable"]
+update_mode = "stable"

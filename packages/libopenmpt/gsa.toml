@@ -1,0 +1,4 @@
+id = "libopenmpt"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libpulse", "portaudio"]

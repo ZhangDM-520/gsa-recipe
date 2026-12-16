@@ -1,0 +1,3 @@
+id = "fuzzel"
+groups = ["stable"]
+update_mode = "stable"

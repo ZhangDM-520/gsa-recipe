@@ -1,0 +1,4 @@
+id = "ncurses-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["git", "glibc", "libgcc", "libstdc++"]

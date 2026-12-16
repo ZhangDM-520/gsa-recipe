@@ -1,0 +1,4 @@
+id = "libbluray"
+groups = ["stable", "core"]
+update_mode = "devel"
+external = ["java-environment", "libxml2"]

@@ -1,0 +1,3 @@
+id = "gtksourceview4"
+groups = ["stable"]
+update_mode = "stable"

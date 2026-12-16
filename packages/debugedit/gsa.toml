@@ -1,0 +1,3 @@
+id = "debugedit"
+groups = ["stable"]
+update_mode = "stable"

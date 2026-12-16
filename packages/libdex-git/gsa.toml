@@ -1,0 +1,4 @@
+id = "libdex-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["sysprof"]

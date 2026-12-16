@@ -1,0 +1,4 @@
+id = "unixodbc"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libltdl"]

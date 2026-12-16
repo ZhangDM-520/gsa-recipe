@@ -1,0 +1,4 @@
+id = "libldacdec"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["gcc"]

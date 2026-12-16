@@ -1,0 +1,3 @@
+id = "kmod-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"

@@ -1,0 +1,19 @@
+pkgbase = libsrtp
+	pkgdesc = Library for SRTP (Secure Realtime Transport Protocol)
+	pkgver = 2.8.3
+	pkgrel = 1.1
+	epoch = 1
+	url = https://github.com/cisco/libsrtp
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = libpcap
+	makedepends = meson
+	depends = glibc
+	depends = nspr
+	depends = nss
+	provides = libsrtp2.so
+	source = git+https://github.com/cisco/libsrtp#tag=v2.8.3
+	b2sums = a3414b1e407678d9924af09800d1a5ecd3db43a1b7283820c88afea75a75e4dfec46ca3ec8a110f4c0a9f117fdd67ade898d365cf56b06c40c42bd73db39a1f7
+
+pkgname = libsrtp

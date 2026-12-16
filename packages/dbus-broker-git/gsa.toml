@@ -1,0 +1,3 @@
+id = "dbus-broker-git"
+groups = ["git"]
+update_mode = "devel"

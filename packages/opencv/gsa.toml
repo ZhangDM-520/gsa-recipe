@@ -1,0 +1,5 @@
+id = "opencv"
+groups = ["stable", "core"]
+update_mode = "stable"
+tags = ["toolchain=clang"]
+external = ["gst-plugins-base", "gst-plugins-base-libs", "gstreamer"]

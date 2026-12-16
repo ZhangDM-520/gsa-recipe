@@ -1,0 +1,5 @@
+id = "qt6-base-git"
+groups = ["core"]
+update_mode = "devel"
+tags = ["abi=must", "toolchain=clang"]
+external = ["gst-plugins-base-libs"]

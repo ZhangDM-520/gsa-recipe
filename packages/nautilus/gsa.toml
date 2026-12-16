@@ -1,0 +1,3 @@
+id = "nautilus"
+groups = ["app"]
+update_mode = "stable"

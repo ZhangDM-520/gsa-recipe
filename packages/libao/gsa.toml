@@ -1,0 +1,3 @@
+id = "libao"
+groups = ["stable"]
+update_mode = "stable"

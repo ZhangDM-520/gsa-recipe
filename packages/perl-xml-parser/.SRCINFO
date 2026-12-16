@@ -1,0 +1,19 @@
+pkgbase = perl-xml-parser
+	pkgdesc = Expat-based XML parser module for perl
+	pkgver = 2.61
+	pkgrel = 1.1
+	url = https://github.com/cpan-authors/XML-Parser
+	arch = x86_64
+	license = GPL-1.0-or-later
+	license = Artistic-1.0-Perl
+	makedepends = git
+	makedepends = perl-file-sharedir-install
+	makedepends = perl-devel-checklib
+	depends = perl-file-sharedir
+	depends = perl-libwww
+	depends = expat
+	options = !emptydirs
+	source = git+https://github.com/cpan-authors/XML-Parser.git#tag=2.61
+	sha512sums = f0b82a60a19e9d2b98950397c142586c357d801be435a33c96213d34dfc9a952078a227478f456b967716c31a53bdcaa20d739b6b5b773047f05a8e668892d05
+
+pkgname = perl-xml-parser

@@ -1,0 +1,4 @@
+id = "wl-screenrec-git"
+groups = ["git"]
+tags = ["abi=should"]
+update_mode = "devel"

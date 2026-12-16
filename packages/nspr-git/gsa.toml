@@ -1,0 +1,4 @@
+id = "nspr-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["glibc", "sh"]

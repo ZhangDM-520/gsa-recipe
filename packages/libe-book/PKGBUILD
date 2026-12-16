@@ -1,0 +1,49 @@
+# Maintainer: AndyRTR <andyrtr@archlinux.org>
+# Contributor: Thomas Arnhold <thomas at arnhold dot org>
+
+pkgname=libe-book
+pkgver=0.1.5
+pkgrel=1.1
+pkgdesc="Library for import of reflowable e-book formats."
+arch=('x86_64')
+url="https://sourceforge.net/projects/libebook/"
+license=('MPL-2.0')
+depends=('librevenge' 'libxml2' 'liblangtag'
+         'zlib' 'icu' 'glibc' 'libstdc++' 'libgcc')
+makedepends=('gperf' 'boost' 'cppunit' 'doxygen')
+provides=('libe-book-0.1.so')
+source=(https://sourceforge.net/projects/${pkgname//-/}/files//${pkgname}-${pkgver}/${pkgname}-${pkgver}.tar.xz)
+sha1sums=('5ace42ba419ffab6314de0b054043983b5f33123')
+sha256sums=('ca91df988c43a6742f0f5bd5c70b293b54d570f5b9b7eca7fa0d3bc76308f6f8')
+
+prepare() {
+  cd "${pkgname}"-${pkgver}
+  autoreconf -vfi
+}
+
+build() {
+  cd "${pkgname}"-${pkgver}
+  ./configure --prefix=/usr
+  sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+  make
+}
+
+check() {
+  cd "${pkgname}"-${pkgver}
+  make check
+}
+
+package() {
+  cd "${pkgname}"-${pkgver}
+  make DESTDIR="$pkgdir" install
+
+  # trim: drop the doxygen API docs and man pages (this library recipe ships
+  # only the shared library + headers)
+  rm -rf "$pkgdir/usr/share/doc" "$pkgdir/usr/share/man" "$pkgdir/usr/share/info"
+
+  # license: ship upstream licence text(s) (MPL-2.0)
+  local _l
+  for _l in COPYING COPYING.MPL; do
+    if [[ -f $_l ]]; then install -Dm644 "$_l" -t "$pkgdir/usr/share/licenses/$pkgname/"; fi
+  done
+}

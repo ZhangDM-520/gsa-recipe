@@ -1,0 +1,3 @@
+id = "libmng"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,4 @@
+id = "phonon-qt6"
+groups = ["stable"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

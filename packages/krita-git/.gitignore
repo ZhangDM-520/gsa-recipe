@@ -1,0 +1,7 @@
+*
+!PKGBUILD
+!*.patch
+!.SRCINFO
+!.gitignore
+!.gitattributes
+!gsa.toml

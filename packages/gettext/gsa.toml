@@ -1,0 +1,4 @@
+id = "gettext"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["emacs", "libxml2"]

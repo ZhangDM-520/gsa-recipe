@@ -1,0 +1,4 @@
+id = "noctalia-pgo-umbriel-git"
+groups = ["app"]
+update_mode = "devel"
+tags = ["app-cluster=noctalia", "toolchain=gcc"]

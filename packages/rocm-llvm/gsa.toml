@@ -1,0 +1,4 @@
+id = "rocm-llvm"
+groups = ["core", "build-tools"]
+tags = ["abi=must"]
+update_mode = "stable"

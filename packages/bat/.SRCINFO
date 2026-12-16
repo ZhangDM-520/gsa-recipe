@@ -1,0 +1,24 @@
+pkgbase = bat
+	pkgdesc = Cat clone with syntax highlighting and git integration
+	pkgver = 0.27.0
+	pkgrel = 1.1
+	url = https://github.com/sharkdp/bat
+	arch = x86_64
+	license = Apache-2.0 OR MIT
+	makedepends = git
+	makedepends = rust
+	depends = libgcc
+	depends = glibc
+	depends = libgit2
+	depends = oniguruma
+	depends = zlib
+	source = git+https://github.com/sharkdp/bat.git#tag=v0.27.0
+	b2sums = 036797ae6c550f18915cdff6ed8a74ee1cd72c735fd6171bee65d5b4bec5ebb93058d432ca20067c661ac81814cf009d9841c1ba2ad7d8e65eb47e4db438427f
+
+pkgname = bat
+	depends = libgcc
+	depends = glibc
+	depends = libgit2
+	depends = oniguruma
+	depends = zlib
+	depends = libgit2.so

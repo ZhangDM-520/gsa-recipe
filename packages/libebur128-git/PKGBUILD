@@ -1,0 +1,41 @@
+# Maintainer: auto-generated
+# AUR reference: libebur128-git (Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>)
+pkgname=libebur128-git
+_pkgname=libebur128
+pkgver=1.2.6.r12.g1f3fc73
+pkgrel=1
+pkgdesc="A library implementing the EBU R128 loudness standard (git build)"
+arch=('x86_64')
+url="https://github.com/jiixyj/libebur128"
+license=('MIT')
+depends=('glibc')
+makedepends=('git' 'cmake')
+provides=("libebur128=$pkgver" 'libebur128.so')
+conflicts=('libebur128')
+options=('staticlibs')
+source=("git+https://github.com/jiixyj/libebur128.git#commit=1f3fc73c9526c462405613e4fedca5d0f9fad9fc")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//g'
+}
+
+build() {
+
+  # CMAKE_BUILD_TYPE=None: the engine's makepkg config owns the opt level (no hard-coded -O3;
+  # the AUR reference's "Release" would inject one)
+  # CMAKE_POLICY_VERSION_MINIMUM=3.5: upstream's cmake_minimum_required predates
+  # 3.5 and CMake 4 removed that compatibility (run #69 wall).
+  cmake -B _build -S "$_pkgname" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+  cmake --build _build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install _build
+  install -Dm644 "$_pkgname/COPYING" -t "$pkgdir/usr/share/licenses/$pkgname"
+}

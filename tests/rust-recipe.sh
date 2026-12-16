@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/core/rust-git"
+recipe="packages/rust-git"
 pkgbuild="$root/$recipe/PKGBUILD"
 srcinfo="$root/$recipe/.SRCINFO"
 

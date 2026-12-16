@@ -1,0 +1,19 @@
+pkgbase = libwps
+	pkgdesc = a Microsoft Works file word processor format import filter library
+	pkgver = 0.4.15
+	pkgrel = 1.1
+	url = https://sourceforge.net/projects/libwps/
+	arch = x86_64
+	license = LGPL-2.1-or-later OR MPL-2.0
+	makedepends = librevenge
+	makedepends = glibc
+	source = https://downloads.sourceforge.net/project/libwps/libwps/libwps-0.4.15/libwps-0.4.15.tar.xz
+	sha1sums = e9ab4f6fc66a195170ac9ca9dc33bdece01e376c
+	sha256sums = 5b29f1ccd5a0f0737d0f8ff49a1f1c01f5988833c028e7882525136c40674ccc
+
+pkgname = libwps
+	depends = librevenge
+	depends = libstdc++
+	depends = libgcc
+	depends = glibc
+	provides = libwps-0.4.so

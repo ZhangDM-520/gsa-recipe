@@ -1,0 +1,3 @@
+id = "libgweather-4"
+groups = ["stable"]
+update_mode = "stable"

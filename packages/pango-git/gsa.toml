@@ -1,0 +1,4 @@
+id = "pango-git"
+groups = ["core"]
+update_mode = "devel"
+external = ["libsysprof-capture"]

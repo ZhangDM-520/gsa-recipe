@@ -1,0 +1,3 @@
+id = "opusfile"
+groups = ["stable"]
+update_mode = "stable"

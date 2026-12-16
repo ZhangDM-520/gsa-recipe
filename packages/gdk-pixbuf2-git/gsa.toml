@@ -1,0 +1,4 @@
+id = "gdk-pixbuf2-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["glycin"]

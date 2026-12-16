@@ -1,0 +1,57 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+
+pkgname=woff2
+pkgver=1.0.3
+pkgrel=1.1
+pkgdesc="Web Open Font Format 2 reference implementation"
+url="https://github.com/google/woff2"
+arch=(x86_64)
+license=(MIT)
+depends=(
+  brotli
+  glibc
+  libgcc
+  libstdc++
+)
+makedepends=(
+  cmake
+  git
+  ninja
+)
+provides=(libwoff2{common,dec,enc}.so)
+source=(
+  "git+$url#tag=v$pkgver"
+  0001-HACK-Install-binaries.patch
+)
+b2sums=('8953d676253da20ffdf53268e119c8054cbbaaf85c6c7bee3ee55579631eab18cb3baccc68b8919df42365ae9d2101800feced6c91bd0cf8271b81c9cb82c694'
+        'b42fba4cd444210eae198cca9a9dc537e3b8698b2cd8657d10d7ffcecebc642657cd615fbd9656b16229497cd7b9b5ee3f4a12dd9fa88ff70ea31bda281b46a4')
+
+prepare() {
+  cd woff2
+
+  # Fix build with GCC 15+
+  git cherry-pick -n 08ece7871775c0d7bf4fdff64b961cdc256adf6c
+
+  # Install binaries
+  git apply -3 ../0001-HACK-Install-binaries.patch
+}
+
+build() {
+
+  local cmake_options=(
+    -D CMAKE_BUILD_TYPE=None
+    -D CMAKE_INSTALL_LIBDIR=/usr/lib
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+  )
+
+  cmake -S woff2 -B build -G Ninja "${cmake_options[@]}"
+  cmake --build build --parallel "${GSA_BUILD_JOBS:-$(nproc)}"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dt "$pkgdir/usr/share/licenses/$pkgname" -m644 woff2/LICENSE
+}
+
+# vim:set sw=2 sts=-1 et:

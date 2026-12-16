@@ -1,0 +1,3 @@
+id = "speech-dispatcher"
+groups = ["stable", "core"]
+update_mode = "stable"

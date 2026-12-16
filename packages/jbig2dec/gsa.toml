@@ -1,0 +1,3 @@
+id = "jbig2dec"
+groups = ["stable", "core"]
+update_mode = "stable"

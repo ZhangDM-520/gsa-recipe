@@ -20,21 +20,21 @@ if (($# == 0)); then
     while read -r pkg proj recipe style; do
         bash "${BASH_SOURCE[0]}" "$pkg" "$proj" "$recipe" "$style" || status=1
     done <<'PAIRS'
-cairo-git cairo packages/core/cairo-git meson
-glib2-git glib packages/core/glib2-git meson
-gtk3-git gtk packages/core/gtk3-git meson
-gtk4-git gtk packages/core/gtk4-git meson
-xorg-xwayland-git xserver packages/git/xorg-xwayland-git meson
-jq - packages/stable/jq autotools
-file - packages/stable/file autotools
-rsync - packages/stable/rsync autotools
+cairo-git cairo packages/cairo-git meson
+glib2-git glib packages/glib2-git meson
+gtk3-git gtk packages/gtk3-git meson
+gtk4-git gtk packages/gtk4-git meson
+xorg-xwayland-git xserver packages/xorg-xwayland-git meson
+jq - packages/jq autotools
+file - packages/file autotools
+rsync - packages/rsync autotools
 PAIRS
     exit $status
 fi
 
 package_id="${1:-glib2-git}"
 project_dir="${2:-glib}"
-recipe_path="${3:-packages/core/glib2-git}"
+recipe_path="${3:-packages/glib2-git}"
 style="${4:-}"
 if test -z "$style"; then
     if grep -q '^[[:space:]]*[.]/configure' "$root/$recipe_path/PKGBUILD"; then

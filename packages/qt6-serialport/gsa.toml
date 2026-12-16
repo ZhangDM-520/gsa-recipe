@@ -1,0 +1,4 @@
+id = "qt6-serialport"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"
