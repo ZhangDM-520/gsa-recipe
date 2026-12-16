@@ -1,0 +1,3 @@
+id = "powertop"
+groups = ["stable"]
+update_mode = "stable"

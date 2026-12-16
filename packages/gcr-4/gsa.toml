@@ -1,0 +1,3 @@
+id = "gcr-4"
+groups = ["stable", "core"]
+update_mode = "stable"

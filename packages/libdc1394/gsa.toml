@@ -1,0 +1,4 @@
+id = "libdc1394"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libusb"]

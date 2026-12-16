@@ -1,0 +1,4 @@
+id = "foot-git"
+groups = ["git", "app"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

@@ -1,0 +1,4 @@
+id = "xorg-xkbcomp"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libxkbfile"]

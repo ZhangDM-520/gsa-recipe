@@ -1,0 +1,3 @@
+id = "libdrm-git"
+groups = ["core"]
+update_mode = "devel"

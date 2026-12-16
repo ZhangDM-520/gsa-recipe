@@ -1,0 +1,4 @@
+id = "apr-util"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libldap", "libxcrypt", "mariadb-libs", "nss", "postgresql-libs"]

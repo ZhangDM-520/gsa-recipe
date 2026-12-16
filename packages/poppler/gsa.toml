@@ -1,0 +1,4 @@
+id = "poppler"
+groups = ["stable", "core"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

@@ -1,0 +1,3 @@
+id = "libtatsu"
+groups = ["stable"]
+update_mode = "stable"

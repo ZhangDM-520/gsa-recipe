@@ -1,0 +1,4 @@
+id = "xdg-desktop-portal-gtk-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["xdg-desktop-portal"]

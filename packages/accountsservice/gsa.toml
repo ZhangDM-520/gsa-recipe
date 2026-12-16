@@ -1,0 +1,3 @@
+id = "accountsservice"
+groups = ["stable"]
+update_mode = "stable"

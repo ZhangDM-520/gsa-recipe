@@ -1,0 +1,3 @@
+id = "usb_modeswitch"
+groups = ["stable"]
+update_mode = "stable"

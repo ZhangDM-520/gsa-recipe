@@ -1,0 +1,5 @@
+id = "gtk3-git"
+groups = ["core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"
+external = ["gtk-update-icon-cache"]

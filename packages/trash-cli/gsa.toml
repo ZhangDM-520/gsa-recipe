@@ -1,0 +1,3 @@
+id = "trash-cli"
+groups = ["stable"]
+update_mode = "stable"

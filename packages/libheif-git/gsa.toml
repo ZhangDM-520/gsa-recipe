@@ -1,0 +1,4 @@
+id = "libheif-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["ffmpeg", "libde265", "libjpeg-turbo", "libtiff", "libwebp", "openjpeg2", "sdl2"]

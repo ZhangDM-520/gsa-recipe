@@ -1,0 +1,4 @@
+id = "bpftune-git"
+groups = ["git"]
+tags = ["toolchain=clang"]
+update_mode = "devel"

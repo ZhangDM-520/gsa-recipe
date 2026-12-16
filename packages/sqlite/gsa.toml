@@ -1,0 +1,3 @@
+id = "sqlite"
+groups = ["stable", "core"]
+update_mode = "stable"

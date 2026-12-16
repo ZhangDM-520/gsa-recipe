@@ -1,0 +1,3 @@
+id = "libxml2-legacy"
+groups = ["stable"]
+update_mode = "stable"

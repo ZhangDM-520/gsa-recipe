@@ -15,7 +15,7 @@ this repository is the data that engine consumes.
 
 The set exists to rebuild a large, dependency-coupled desktop and toolchain
 stack from `PKGBUILD` recipes with one command: the engine resolves the build
-order from `config/topology.conf`, builds and installs each package before its
+order from each recipe’s dependencies, builds and installs each package before its
 consumers compile, and keeps the whole run accountable — plan, outcome, and
 continuation — as one run record. Everything is tuned to the machine that
 builds it, so the result is a local, self-optimizing system rather than a
@@ -28,12 +28,12 @@ redistributable binaries — they are tuned to the building machine.
 
 ## What is here
 
-- **Recipes** — `packages/<category>/<package-id>/`: one `PKGBUILD` per recipe
+- **Recipes** — `packages/<package-id>/`: one `PKGBUILD` per recipe
   with its committed `.SRCINFO`, local patches and assets, and upstream license
-  material. The physical categories (`git`, `stable`, `core`, `misc`, plus the
-  reserved `deprecated` tier) are a filing system, not the build order.
-- **Topology** — `config/topology.conf` binds each package id to its path, its
-  groups, and its local build-order edges; `config/build-defaults.conf` holds
+  material. Each recipe declares its groups and GSA policy in `gsa.toml`.
+  Retired recipes live under `archive/deprecated/`.
+- **Topology** — GSA resolves local build-order edges from the recipe metadata
+  and publishes the result through the recipe catalog. `config/build-defaults.conf` holds
   lanes/jobs/intensity and the memory budgets; `config/abi-exclusions.conf`
   holds the reviewed ABI-exclusion rows. The engine validates the whole map on
   every invocation.
@@ -42,7 +42,7 @@ redistributable binaries — they are tuned to the building machine.
 - **Host diagnostics** — `tools/` (outside the battery: heavy and mutating).
 
 The engine (`crates/`, the `format: 2` run record, the `gsa` binary) is not
-here. `packages/core/gsa-pm` is the one recipe that builds it — a bootstrap
+here. `packages/gsa-pm` is the one recipe that builds it — a bootstrap
 recipe, so a broken engine is always recoverable with plain `makepkg`.
 
 ## Quickstart
@@ -54,13 +54,13 @@ On an Arch-based system:
 git clone https://github.com/ZhangDM-520/gsa-recipe
 cd gsa-recipe
 sudo pacman -S --needed base-devel git rust
-GIT_CONFIG_COUNT=0 makepkg -f --dir packages/core/gsa-pm   # builds the engine
-sudo pacman -U packages/core/gsa-pm/gsa-pm-*.pkg.tar.zst
+GIT_CONFIG_COUNT=0 makepkg -f --dir packages/gsa-pm   # builds the engine
+sudo pacman -U packages/gsa-pm/gsa-pm-*.pkg.tar.zst
 ```
 
-From then on, `gsa` runs every build. It finds this repository from the
-`project` key in `gsa.conf`, from the current directory inside the checkout, or
-from the canonical recipe store that `sudo gsa -Sy` fetches and refreshes.
+Outside a development workspace, GSA caches the published manifest and downloads
+recipes on demand. Use `project` or run inside this checkout to work locally.
+`sudo gsa -Sy` refreshes only pacman databases.
 
 Inspect before building anything:
 

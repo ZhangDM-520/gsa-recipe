@@ -1,0 +1,4 @@
+id = "frei0r-plugins"
+groups = ["app", "core"]
+update_mode = "stable"
+external = ["opencv"]

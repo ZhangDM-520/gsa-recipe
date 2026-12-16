@@ -1,0 +1,4 @@
+id = "libarchive-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libxml2"]

@@ -1,0 +1,4 @@
+id = "zam-plugins-lv2"
+groups = ["app"]
+update_mode = "devel"
+external = ["lv2-host"]

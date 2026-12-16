@@ -1,0 +1,4 @@
+id = "aspell"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libstdc++"]

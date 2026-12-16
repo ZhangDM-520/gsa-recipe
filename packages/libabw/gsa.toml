@@ -1,0 +1,3 @@
+id = "libabw"
+groups = ["stable"]
+update_mode = "stable"

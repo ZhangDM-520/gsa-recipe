@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/deprecated/texlive-texmf"
+recipe="archive/deprecated/texlive-texmf"
 pkgbuild="$root/$recipe/PKGBUILD"
 
 fail() {

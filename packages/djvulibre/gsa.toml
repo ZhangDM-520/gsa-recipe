@@ -1,0 +1,4 @@
+id = "djvulibre"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libjpeg-turbo", "libtiff"]

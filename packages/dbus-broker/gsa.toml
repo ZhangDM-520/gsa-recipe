@@ -1,0 +1,3 @@
+id = "dbus-broker"
+groups = ["stable", "core"]
+update_mode = "stable"

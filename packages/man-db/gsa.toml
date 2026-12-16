@@ -1,0 +1,3 @@
+id = "man-db"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,5 @@
+id = "zstd-git"
+groups = ["git", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"
+external = ["git", "lz4", "xz"]

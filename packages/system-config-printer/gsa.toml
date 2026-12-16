@@ -1,0 +1,3 @@
+id = "system-config-printer"
+groups = ["app"]
+update_mode = "stable"

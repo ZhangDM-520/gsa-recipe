@@ -1,0 +1,3 @@
+id = "libunwind-git"
+groups = ["git", "core"]
+update_mode = "stable"

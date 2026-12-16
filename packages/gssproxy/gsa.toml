@@ -1,0 +1,3 @@
+id = "gssproxy"
+groups = ["stable"]
+update_mode = "stable"

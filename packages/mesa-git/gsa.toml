@@ -1,0 +1,5 @@
+id = "mesa-git"
+groups = ["git", "core"]
+tags = ["abi=must", "toolchain=gcc"]
+update_mode = "weekly-snapshot"
+external = ["libglvnd", "libva"]

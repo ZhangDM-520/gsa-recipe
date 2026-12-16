@@ -10,10 +10,10 @@ Last reviewed: 2026-11-18. This is the agent-facing README: the mental model, th
 
 ## 0 · What this repository is
 
-`gsa-recipe` is the **data half** of the `gsa` system: recipes under `packages/<category>/<id>/` (`PKGBUILD` plus committed `.SRCINFO` and any local patch, asset or licence), the declarative build topology in `config/{topology,build-defaults,abi-exclusions}.conf`, shared recipe modules in `lib/`, host diagnostics in `tools/`, and the `$TMPDIR`-scoped fixture battery in `tests/`.
+`gsa-recipe` is the **data half** of the `gsa` system: recipes under `packages/<id>/` (`PKGBUILD` plus committed `.SRCINFO` and `gsa.toml` and any local patch, asset or licence), shared build policy in `config/{build-defaults,abi-exclusions}.conf`, shared recipe modules in `lib/`, host diagnostics in `tools/`, and the `$TMPDIR`-scoped fixture battery in `tests/`.
 
-- **Boundary.** The engine — a Rust workspace that produces `/usr/bin/gsa` — lives in `ZhangDM-520/gentoo-style-arch`; this repository never vendors or patches engine code, and `packages/core/gsa-pm` builds and installs it as a self-tracking recipe. `docs/gsa-contract.md` in that repository is authoritative over every document here.
-- **Topology, not directories.** `config/topology.conf` binds an id to its path, groups and build-order edges; the physical categories (`git`, `stable`, `core`, `misc`, `deprecated`) are only a filing system, and one malformed record breaks every command. The engine also composes the compiler and linker line over `/etc/gsa/{gcc,clang}-makepkg.conf`, so a recipe keeps only a reasoned delta.
+- **Boundary.** The engine — a Rust workspace that produces `/usr/bin/gsa` — lives in `ZhangDM-520/gentoo-style-arch`; this repository never vendors or patches engine code, and `packages/gsa-pm` builds and installs it as a self-tracking recipe. `docs/gsa-contract.md` in that repository is authoritative over every document here.
+- **Recipe topology.** GSA resolves dependencies from each recipe’s `.SRCINFO` and `gsa.toml`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing dependency policy or staging a catalog.
 - **Landmines.** Build in the store or a copy, never in the checkout (a repo-cwd build rewrites `pkgver=`); never run two heavy builds concurrently; `gsa --print-*` seams must reach a shipped file or the seam fixture fails by name.
 
 ## 1 · Read before changing anything
@@ -30,13 +30,13 @@ Last reviewed: 2026-11-18. This is the agent-facing README: the mental model, th
 
 ```sh
 bash tests/run-all.sh [filter|--serial|-j N]               # the battery; tests installed /usr/bin/gsa
-bash -n packages/<cat>/<pkg>/PKGBUILD                      # recipe syntax
-GIT_CONFIG_COUNT=0 makepkg --printsrcinfo --dir packages/<cat>/<pkg> > packages/<cat>/<pkg>/.SRCINFO
+bash -n packages/<pkg>/PKGBUILD                      # recipe syntax
+GIT_CONFIG_COUNT=0 makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO
 gsa -Sl @git && gsa -Ma && gsa -S --dry-run @git           # listing, report-only audit (always rc 0 — read it), plan
 gsa --qa-check <declared-deps|abi-closure|abi-exposure|provides-versioning|purged-tools|stale-ignorepkg|swap-drift>
 sudo gsa -S --leaf <pkg>                                   # one recipe, no consumer expansion
 sudo gsa -S @core                                          # the ABI-coupled core batch, install as you go
-GIT_CONFIG_COUNT=0 makepkg -f --dir packages/core/gsa-pm   # engine bootstrap
+GIT_CONFIG_COUNT=0 makepkg -f --dir packages/gsa-pm   # engine bootstrap
 ```
 
 Never use a real rebuild as a syntax check. Tests stay `$TMPDIR`-scoped, non-mutating and parallel-safe (`tests/assets/` is the frozen oracle and never runs standalone); a new fixture needs no runner edit.
@@ -86,7 +86,7 @@ Rule numbers are preserved forever: recipe comments, `CONTRIBUTING.md` and `gent
 - **55, 56 — Rebuild order and non-interactive children**: Detect broken links with `ldd | grep 'not found'` and rebuild direct consumers first; always pass `--noconfirm` to `makepkg -s` chains.
 - **60 — Store boundary**: Never write `/var/lib/gsa` from a recipe.
 - **61 — Installed `/usr/bin/gsa`**: Keep `gsa-pm` self-tracking (no `_commit` pin); deploy via `sudo gsa -Sy && sudo gsa -S gsa-pm`, then run the battery.
-- **63 — Volatile `-Sy` store**: Copy uncommitted `-Sy` rewrites to the dev tree and preserve the authored `pkgver`/`pkgrel`.
+- **63 — Recipe preparation**: Preserve authored `pkgver`/`pkgrel` when reviewing staged rewrites. `-Sy` refreshes pacman databases.
 - **64 — Monday snapshot pins**: Pin `@core`/`@build-tools` moving VCS refs to the last commit ≤ Monday 00:00 UTC; `<id>-snapshot` is an input alias only, so keep the `-git` id and its provides.
 - **70 — Clean build dir**: Wipe meson `build/` on flag edits and force rebuilds.
 - **75 — `SRCDEST` authority**: A single `SRCDEST` authority in `/etc/gsa/gsa.conf`; keep the environment empty.
@@ -97,7 +97,7 @@ The engine owns the compiler line: generated `makepkg --config` composites over 
 
 - **Never append a baseline flag** (`-O3`, `-march`, `-mtune`, `-pipe`, `-fno-plt`, `-fuse-ld=mold`, LTO/RELRO). Removing a shipped flag is a substitution — `CFLAGS=${CFLAGS/-fno-math-errno/}` — never a re-assignment; the one level change is `${CFLAGS/-Ofast/-O3}` for a fast-math victim.
 - **LTO per family**: meson `-Db_lto=true`; PGO phase 1 `false` → phase 2 `true`; `options=(!lto)` where the link breaks; `!lto` on `llvm-git`/`rust-git` only to neutralize makepkg's `LTOFLAGS` while upstream keeps its own.
-- **PGO is one shared gate**: `source "$startdir/../../../lib/pgo.sh"` at top level and `verify_no_profile_instrumentation "$pkgdir"` LAST in every `package*()` (fatal `exit 1`); thresholds are per-recipe `local`s (`pgo_min_gcda`/`pgo_min_profraw`/`pgo_min_samples`), never a module knob.
+- **PGO is one shared gate**: `source "$startdir/../../lib/pgo.sh"` at top level and `verify_no_profile_instrumentation "$pkgdir"` LAST in every `package*()` (fatal `exit 1`); thresholds are per-recipe `local`s (`pgo_min_gcda`/`pgo_min_profraw`/`pgo_min_samples`), never a module knob.
 - **A profile is scoped to its workload**: when the hot path depends on the host compositor, train in a compositor-scoped recipe (`pgo_train_noctalia_compositor` / `pgo_train_umbriel` in `lib/pgo.sh`) and ship it as a transparent `-pgo-<workload>` variant with versioned `provides` and `conflicts` against the base recipe — never let one workload's profile masquerade as universal.
 - **Named exceptions**: `rust-git`, Zen (`--enable-optimize=-O3`), `gcc-snapshot` (`STAGE*_CFLAGS=-O2`), `qt5-base-git`, Electron/JavaScript (`!strip !debug !lto`), `texlive-texmf` (`arch=(any)`, optimized by trimming).
 
@@ -116,7 +116,7 @@ One line per mechanism; bodies and probe commands live in the maintainer's priva
 Delete a finished item. Dated rulings, blockers and per-campaign detail live in the maintainer's private warehouse.
 
 - **Snapshot-pin waves**: W1 pinned (64 recipes, nothing installed yet); W2–W4 and the `-Sy` provider wait behind the owner's full rebuild.
-- **Parks**: `libdisplay-info-git`, `libpng-git` (the so.18 consumer batch), `libseccomp-git`, `libgit2-git`, `logseq-desktop-git` and `vencord-git` stay in `packages/deprecated/` and are revived only by a dated decision.
+- **Parks**: `libdisplay-info-git`, `libpng-git` (the so.18 consumer batch), `libseccomp-git`, `libgit2-git`, `logseq-desktop-git` and `vencord-git` stay in `archive/deprecated/` and are revived only by a dated decision.
 - **Topology debt**: the flag-revision validation rebuild, missing prereq and epoch `provides` sweeps, `abi=` tags, and the `icu-git` soname skew before the next `-Syu`.
 
 ## 7 · How to work here

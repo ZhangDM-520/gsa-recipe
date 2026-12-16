@@ -202,18 +202,18 @@ untracked=0
 seen=()
 while IFS= read -r recipe; do
     walk_recipe "$root" "$recipe"
-done < <(find packages -mindepth 3 -maxdepth 3 -name PKGBUILD -printf '%h\n' | sort)
+done < <(find packages -mindepth 2 -maxdepth 2 -name PKGBUILD -printf '%h\n' | sort)
 
 ((missing == 0)) || fail "$missing local source(s) do not exist"
 ((untracked == 0)) || fail "$untracked local source(s) are not committed"
 
 # An ignore file that hides itself cannot be committed, so on a clean checkout
 # the rule is simply gone and the recipe's own hygiene is untestable — the
-# shape packages/git/xorg-xwayland-git had (a bare `*` with no negations).
+# shape packages/xorg-xwayland-git had (a bare `*` with no negations).
 while IFS= read -r ignore_file; do
     git -C "$root" ls-files --error-unmatch -- "$ignore_file" >/dev/null 2>&1 ||
         fail "recipe ignore file is not committed (it hides itself): $ignore_file"
-done < <(find packages -mindepth 3 -maxdepth 3 -name .gitignore | sort)
+done < <(find packages -mindepth 2 -maxdepth 2 -name .gitignore | sort)
 
 # Tracked files that the ignore rules would exclude: either a rule was added
 # after the file was committed, or a rule is broader than anyone intended.
@@ -226,9 +226,9 @@ fi
 # A recipe directory whose only tracked file is the PKGBUILD is fine (all of its
 # sources are remote), but every recipe must at least be committed in full:
 # a clean checkout has to be able to build what the map advertises.
-if ! git -C "$root" ls-files --error-unmatch -- packages/*/*/PKGBUILD >/dev/null 2>&1; then
+if ! git -C "$root" ls-files --error-unmatch -- packages/*/PKGBUILD >/dev/null 2>&1; then
     fail 'one or more PKGBUILDs are not committed'
 fi
 
 printf 'recipe sources fixture: PASS (%d local sources and %d install script(s) across %d recipes, all tracked)\n' \
-    "$checked" "$installs" "$(find packages -mindepth 3 -maxdepth 3 -name PKGBUILD | wc -l)"
+    "$checked" "$installs" "$(find packages -mindepth 2 -maxdepth 2 -name PKGBUILD | wc -l)"

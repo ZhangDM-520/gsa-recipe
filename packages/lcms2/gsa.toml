@@ -1,0 +1,4 @@
+id = "lcms2"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libjpeg-turbo", "libtiff"]

@@ -1,0 +1,3 @@
+id = "libvips"
+groups = ["stable"]
+update_mode = "stable"

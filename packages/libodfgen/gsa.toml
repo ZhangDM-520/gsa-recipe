@@ -1,0 +1,3 @@
+id = "libodfgen"
+groups = ["stable"]
+update_mode = "stable"

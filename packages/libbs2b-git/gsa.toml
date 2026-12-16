@@ -1,0 +1,4 @@
+id = "libbs2b-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["libsndfile", "libstdc++"]

@@ -1,0 +1,3 @@
+id = "libepubgen"
+groups = ["stable"]
+update_mode = "stable"

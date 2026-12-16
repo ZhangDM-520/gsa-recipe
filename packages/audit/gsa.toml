@@ -1,0 +1,4 @@
+id = "audit"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["krb5", "libcap-ng", "libcap-ng.so", "libgssapi_krb5.so", "libkrb5.so", "libldap"]

@@ -1,0 +1,4 @@
+id = "rust-bindgen-git"
+groups = ["core", "build-tools"]
+tags = ["abi=should"]
+update_mode = "weekly-snapshot"

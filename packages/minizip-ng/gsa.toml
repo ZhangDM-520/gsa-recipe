@@ -1,0 +1,3 @@
+id = "minizip-ng"
+groups = ["stable"]
+update_mode = "stable"

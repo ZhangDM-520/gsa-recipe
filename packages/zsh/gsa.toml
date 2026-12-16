@@ -1,0 +1,4 @@
+id = "zsh"
+groups = ["stable"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"

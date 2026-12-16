@@ -1,0 +1,3 @@
+id = "net-snmp"
+groups = ["stable", "core"]
+update_mode = "stable"

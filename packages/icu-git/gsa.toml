@@ -1,0 +1,5 @@
+id = "icu-git"
+groups = ["git", "core"]
+tags = ["abi=must", "toolchain=gcc"]
+update_mode = "devel"
+external = ["libgcc", "libstdc++"]

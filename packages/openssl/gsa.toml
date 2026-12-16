@@ -1,0 +1,4 @@
+id = "openssl"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["perl"]

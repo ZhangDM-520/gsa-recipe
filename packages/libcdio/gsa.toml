@@ -1,0 +1,4 @@
+id = "libcdio"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libgcc", "libstdc++"]

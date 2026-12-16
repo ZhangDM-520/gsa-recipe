@@ -1,0 +1,4 @@
+id = "libxfont2"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["freetype2"]

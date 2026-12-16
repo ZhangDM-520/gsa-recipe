@@ -1,0 +1,4 @@
+id = "throne-git"
+groups = ["app"]
+update_mode = "devel"
+tags = ["toolchain=clang"]

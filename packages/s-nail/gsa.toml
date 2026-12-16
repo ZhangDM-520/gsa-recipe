@@ -1,0 +1,3 @@
+id = "s-nail"
+groups = ["stable"]
+update_mode = "stable"

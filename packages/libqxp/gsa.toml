@@ -1,0 +1,3 @@
+id = "libqxp"
+groups = ["stable"]
+update_mode = "stable"

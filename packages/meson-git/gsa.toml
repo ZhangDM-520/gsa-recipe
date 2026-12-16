@@ -1,0 +1,3 @@
+id = "meson-git"
+groups = ["core", "build-tools"]
+update_mode = "devel"

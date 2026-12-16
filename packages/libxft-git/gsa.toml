@@ -1,0 +1,4 @@
+id = "libxft-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["fontconfig", "freetype2"]

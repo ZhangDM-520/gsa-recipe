@@ -1,0 +1,4 @@
+id = "shadow"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libpam.so", "libpam_misc.so", "pam"]

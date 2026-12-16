@@ -1,0 +1,4 @@
+id = "imlib2"
+groups = ["stable"]
+update_mode = "stable"
+external = ["cairo", "glib2", "libavif", "libheif", "libjpeg-turbo", "libjxl", "librsvg", "libtiff", "libwebp", "libyuv", "openjpeg2"]

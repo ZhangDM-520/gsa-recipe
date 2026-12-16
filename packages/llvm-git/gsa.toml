@@ -1,0 +1,5 @@
+id = "llvm-git"
+groups = ["core", "build-tools"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"
+external = ["cmake", "gcc-libs", "git", "jsoncpp", "libffi", "libxml2", "perl", "python"]

@@ -1,0 +1,3 @@
+id = "ripgrep-all"
+groups = ["stable"]
+update_mode = "stable"

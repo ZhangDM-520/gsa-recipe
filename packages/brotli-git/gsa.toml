@@ -1,0 +1,4 @@
+id = "brotli-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["cmake", "git", "glibc"]

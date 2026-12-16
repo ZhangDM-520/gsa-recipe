@@ -1,0 +1,3 @@
+id = "xcb-util-errors"
+groups = ["stable", "core"]
+update_mode = "stable"

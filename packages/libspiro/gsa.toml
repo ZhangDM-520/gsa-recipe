@@ -1,0 +1,3 @@
+id = "libspiro"
+groups = ["stable"]
+update_mode = "stable"

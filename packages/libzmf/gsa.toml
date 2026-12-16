@@ -1,0 +1,3 @@
+id = "libzmf"
+groups = ["stable"]
+update_mode = "stable"

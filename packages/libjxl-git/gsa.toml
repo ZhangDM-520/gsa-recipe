@@ -1,0 +1,4 @@
+id = "libjxl-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["graphviz", "java-environment"]

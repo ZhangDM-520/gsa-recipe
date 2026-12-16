@@ -1,0 +1,4 @@
+id = "qt5-tools"
+groups = ["core", "build-tools"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"

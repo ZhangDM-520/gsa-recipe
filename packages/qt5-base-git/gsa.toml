@@ -1,0 +1,5 @@
+id = "qt5-base-git"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "devel"
+external = ["gst-plugins-base-libs"]

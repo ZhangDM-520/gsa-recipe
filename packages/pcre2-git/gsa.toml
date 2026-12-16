@@ -1,0 +1,4 @@
+id = "pcre2-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["bzip2", "git", "glibc"]

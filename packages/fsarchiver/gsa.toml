@@ -1,0 +1,3 @@
+id = "fsarchiver"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,5 @@
+id = "libreoffice-fresh"
+groups = ["app"]
+update_mode = "stable"
+tags = ["toolchain=clang"]
+external = ["java-environment"]

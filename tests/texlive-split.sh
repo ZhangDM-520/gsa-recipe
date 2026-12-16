@@ -3,7 +3,7 @@ set -euo pipefail
 
 # texlive-texmf split-loop equivalence fixture.
 #
-# prepare() in packages/deprecated/texlive-texmf splits texmf-dist into one directory
+# prepare() in archive/deprecated/texlive-texmf splits texmf-dist into one directory
 # per TeX Live collection, by parsing tlpkg/texlive.tlpdb. That loop was
 # rewritten on 2026-09-18 (one awk pass instead of ~4.1k full-file rescans,
 # renames batched per destination instead of one mkdir+mv per file) because it
@@ -19,7 +19,7 @@ set -euo pipefail
 # Everything happens in a scratch tree; the real tree is never touched.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="$root/packages/deprecated/texlive-texmf"
+recipe="$root/archive/deprecated/texlive-texmf"
 legacy="$root/tests/assets/texlive-split-legacy.sh"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gsa-texlive-split.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT

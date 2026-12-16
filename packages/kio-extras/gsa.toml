@@ -1,0 +1,4 @@
+id = "kio-extras"
+groups = ["stable"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

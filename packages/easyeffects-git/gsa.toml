@@ -1,0 +1,4 @@
+id = "easyeffects-git"
+groups = ["app"]
+update_mode = "devel"
+tags = ["abi=should", "toolchain=clang"]

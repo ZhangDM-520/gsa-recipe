@@ -1,0 +1,3 @@
+id = "jemalloc-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"

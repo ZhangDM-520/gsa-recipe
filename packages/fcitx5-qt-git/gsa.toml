@@ -1,0 +1,4 @@
+id = "fcitx5-qt-git"
+groups = ["app", "core"]
+tags = ["abi=should", "app-cluster=fcitx5"]
+update_mode = "weekly-snapshot"

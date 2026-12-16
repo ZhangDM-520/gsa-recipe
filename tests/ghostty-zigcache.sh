@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ghostty-git zig cache unpack fixture.
 #
-# prepare() in packages/git/ghostty-git materialises the zig dependency
+# prepare() in packages/ghostty-git materialises the zig dependency
 # cache for `zig build --system`: the pinned mirror tarballs pack the source
 # archive VERBATIM under the package id (<id>/<src-top-dir>/…), but --system
 # resolves <pkgdir>/<id>/ as the package ROOT — a nested extraction makes
@@ -19,7 +19,7 @@ set -euo pipefail
 # Everything happens in a scratch tree; fetch-zig-cache.sh is a no-op stub.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="$root/packages/git/ghostty-git"
+recipe="$root/packages/ghostty-git"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gsa-ghostty-zigcache.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 

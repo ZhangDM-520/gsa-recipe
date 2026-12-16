@@ -1,0 +1,3 @@
+id = "libva-git"
+groups = ["git", "core"]
+update_mode = "devel"

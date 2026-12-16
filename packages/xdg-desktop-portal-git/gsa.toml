@@ -1,0 +1,3 @@
+id = "xdg-desktop-portal-git"
+groups = ["git"]
+update_mode = "devel"

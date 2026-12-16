@@ -1,0 +1,3 @@
+id = "foomatic-db-engine"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,4 @@
+id = "python"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["bluez-libs", "gdb", "libffi", "libxcrypt", "xorg-server-xvfb"]

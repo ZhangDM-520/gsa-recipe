@@ -1,0 +1,3 @@
+id = "wayland-git"
+groups = ["core", "build-tools"]
+update_mode = "devel"

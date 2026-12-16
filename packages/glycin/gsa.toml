@@ -1,0 +1,3 @@
+id = "glycin"
+groups = ["stable", "core"]
+update_mode = "devel"

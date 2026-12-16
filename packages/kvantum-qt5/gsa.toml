@@ -1,0 +1,3 @@
+id = "kvantum-qt5"
+groups = ["stable"]
+update_mode = "stable"

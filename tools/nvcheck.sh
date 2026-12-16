@@ -42,11 +42,11 @@ die() { printf 'nvcheck: %s\n' "$*" >&2; exit 2; }
 
 # Every config, sorted, so the report is stable between runs.
 mapfile -t configs < <(
-    find "$root/packages" -mindepth 3 -maxdepth 3 -name .nvchecker.toml -print | sort
+    find "$root/packages" -mindepth 2 -maxdepth 2 -name .nvchecker.toml -print | sort
 )
 ((${#configs[@]})) || die "no .nvchecker.toml files found under $root/packages"
 
-# The id is the recipe path with the filename dropped: packages/<group>/<id>.
+# The id is the recipe path with the filename dropped: packages/<id>.
 config_id() {
     local cfg=$1
     cfg=${cfg#"$root"/packages/}

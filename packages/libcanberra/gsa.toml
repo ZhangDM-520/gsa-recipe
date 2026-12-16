@@ -1,0 +1,3 @@
+id = "libcanberra"
+groups = ["stable"]
+update_mode = "stable"

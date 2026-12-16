@@ -1,0 +1,3 @@
+id = "python-pycups"
+groups = ["stable"]
+update_mode = "stable"

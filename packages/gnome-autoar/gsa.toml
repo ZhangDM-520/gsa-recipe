@@ -1,0 +1,3 @@
+id = "gnome-autoar"
+groups = ["stable"]
+update_mode = "stable"

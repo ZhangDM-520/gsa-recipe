@@ -1,0 +1,4 @@
+id = "libsoup3"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libsysprof-capture"]

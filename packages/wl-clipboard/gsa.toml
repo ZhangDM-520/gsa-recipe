@@ -1,0 +1,3 @@
+id = "wl-clipboard"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,3 @@
+id = "nodejs"
+groups = ["stable", "core"]
+update_mode = "stable"

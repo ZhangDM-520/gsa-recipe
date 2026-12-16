@@ -1,0 +1,5 @@
+id = "rsync"
+groups = ["stable", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"
+external = ["lz4", "openssl"]

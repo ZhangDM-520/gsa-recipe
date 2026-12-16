@@ -1,0 +1,4 @@
+id = "xwayland-satellite-git"
+groups = ["git"]
+tags = ["abi=should"]
+update_mode = "devel"

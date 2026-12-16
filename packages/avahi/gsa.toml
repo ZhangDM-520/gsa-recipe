@@ -1,0 +1,4 @@
+id = "avahi"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["graphviz", "gtk3", "python-gobject"]

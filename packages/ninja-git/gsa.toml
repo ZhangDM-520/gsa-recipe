@@ -1,0 +1,4 @@
+id = "ninja-git"
+groups = ["core", "build-tools"]
+update_mode = "devel"
+external = ["cmake", "gcc-libs", "git", "python"]

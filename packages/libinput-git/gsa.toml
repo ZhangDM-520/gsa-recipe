@@ -1,0 +1,4 @@
+id = "libinput-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["gtk4"]

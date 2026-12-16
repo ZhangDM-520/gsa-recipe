@@ -1,0 +1,3 @@
+id = "stress-ng"
+groups = ["stable"]
+update_mode = "stable"

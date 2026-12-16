@@ -1,0 +1,3 @@
+id = "freetype2-git"
+groups = ["git", "core"]
+update_mode = "devel"

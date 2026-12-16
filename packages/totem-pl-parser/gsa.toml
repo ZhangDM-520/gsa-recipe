@@ -1,0 +1,3 @@
+id = "totem-pl-parser"
+groups = ["stable"]
+update_mode = "stable"

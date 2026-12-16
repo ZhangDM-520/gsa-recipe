@@ -1,0 +1,4 @@
+id = "elfutils-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libmicrohttpd", "libmicrohttpd.so"]

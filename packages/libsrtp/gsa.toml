@@ -1,0 +1,4 @@
+id = "libsrtp"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libpcap", "nss"]

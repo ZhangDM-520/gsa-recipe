@@ -1,0 +1,4 @@
+id = "python-pillow"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["freetype2", "libavif", "libjpeg-turbo", "libraqm", "libtiff", "libwebp", "openjpeg2"]

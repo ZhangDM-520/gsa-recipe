@@ -1,0 +1,4 @@
+id = "qt6-speech"
+groups = ["core"]
+update_mode = "weekly-snapshot"
+tags = ["abi=must", "toolchain=clang"]

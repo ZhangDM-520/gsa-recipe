@@ -1,0 +1,4 @@
+id = "xorg-setxkbmap"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libx11", "libxkbfile", "libxrandr"]

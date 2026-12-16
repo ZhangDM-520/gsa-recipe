@@ -1,0 +1,4 @@
+id = "bettbox"
+groups = ["app"]
+tags = ["abi=should", "version-sync=nvchecker"]
+update_mode = "stable"

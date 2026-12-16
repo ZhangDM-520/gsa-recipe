@@ -1,0 +1,4 @@
+id = "gtk2"
+groups = ["stable"]
+update_mode = "stable"
+tags = ["toolchain=gcc"]

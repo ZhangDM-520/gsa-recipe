@@ -1,0 +1,3 @@
+id = "gobject-introspection"
+groups = ["stable", "core"]
+update_mode = "devel"

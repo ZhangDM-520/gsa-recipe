@@ -1,0 +1,4 @@
+id = "libxdamage"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc", "libx11"]

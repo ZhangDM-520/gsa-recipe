@@ -1,0 +1,3 @@
+id = "libbytesize"
+groups = ["stable"]
+update_mode = "stable"

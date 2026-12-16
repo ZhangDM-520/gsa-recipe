@@ -1,0 +1,4 @@
+id = "libwmf-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["freetype2", "gd", "gdk-pixbuf2", "glib2", "libjpeg-turbo", "libx11"]

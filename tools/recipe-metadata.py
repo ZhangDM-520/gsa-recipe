@@ -8,8 +8,10 @@ import subprocess
 import tempfile
 
 
-def declaration(recipe_id, groups, tags):
+def declaration(recipe_id, groups, tags, update_mode):
     fields = {"id": recipe_id, "groups": groups}
+    if update_mode is not None:
+        fields["update_mode"] = update_mode
     if tags:
         fields["tags"] = tags
     return "".join(f"{key} = {json.dumps(value)}\n" for key, value in fields.items())
@@ -23,9 +25,9 @@ def validate_recipe(recipe):
         raise ValueError(f"{recipe / 'gsa.toml'} already exists")
 
 
-def scaffold(recipe, recipe_id, groups, tags):
+def scaffold(recipe, recipe_id, groups, tags, update_mode=None):
     with (recipe / "gsa.toml").open("x", encoding="utf-8") as manifest:
-        manifest.write(declaration(recipe_id, groups, tags))
+        manifest.write(declaration(recipe_id, groups, tags, update_mode))
 
 
 def archive_evidence(recipe, archive):
@@ -44,6 +46,8 @@ def archive_evidence(recipe, archive):
     sections = {None: {}}
     section = sections[None]
     for line in (recipe / ".SRCINFO").read_text().splitlines():
+        if line.lstrip().startswith("#"):
+            continue
         key, sep, value = line.strip().partition("=")
         if not sep:
             continue
@@ -104,8 +108,9 @@ def main():
     init.add_argument("--id")
     init.add_argument("--group", action="append", required=True)
     init.add_argument("--tag", action="append", default=[])
-    migrate = sub.add_parser("migrate")
-    migrate.add_argument("store", type=Path)
+    init.add_argument(
+        "--update-mode", choices=("stable", "devel", "weekly-snapshot"), default="stable",
+    )
     evidence = sub.add_parser("evidence")
     evidence.add_argument("recipe", type=Path)
     evidence.add_argument("archive", type=Path)
@@ -113,24 +118,12 @@ def main():
     try:
         if args.action == "scaffold":
             validate_recipe(args.recipe)
-            scaffold(args.recipe, args.id or args.recipe.name, args.group, args.tag)
+            scaffold(
+                args.recipe, args.id or args.recipe.resolve().name,
+                args.group, args.tag, args.update_mode,
+            )
         elif args.action == "evidence":
             archive_evidence(args.recipe, args.archive)
-        else:
-            topology = args.store / "config/topology.conf"
-            records = []
-            for line in topology.read_text().splitlines():
-                if not line.strip() or line.lstrip().startswith("#"):
-                    continue
-                recipe_id, path, groups, _, *tags = line.split("|")
-                recipe = args.store / path
-                if not recipe.resolve().is_relative_to(args.store.resolve()):
-                    raise ValueError(f"recipe path escapes store: {path}")
-                records.append((recipe, recipe_id, groups.split(","), tags[0].split(",") if tags else []))
-            for recipe, _, _, _ in records:
-                validate_recipe(recipe)
-            for recipe, recipe_id, groups, tags in records:
-                scaffold(recipe, recipe_id, groups, tags)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
 

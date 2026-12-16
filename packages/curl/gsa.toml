@@ -1,0 +1,4 @@
+id = "curl"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libssh2", "libssh2.so"]

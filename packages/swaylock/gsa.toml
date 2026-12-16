@@ -1,0 +1,3 @@
+id = "swaylock"
+groups = ["app"]
+update_mode = "stable"

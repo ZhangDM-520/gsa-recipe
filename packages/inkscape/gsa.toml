@@ -1,0 +1,7 @@
+id = "inkscape"
+groups = ["app"]
+update_mode = "devel"
+tags = ["toolchain=clang"]
+
+[provider_overrides]
+"libxml2.so" = "libxml2-git"

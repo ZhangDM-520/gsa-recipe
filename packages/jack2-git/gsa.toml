@@ -1,0 +1,4 @@
+id = "jack2-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libportaudio.so", "portaudio"]

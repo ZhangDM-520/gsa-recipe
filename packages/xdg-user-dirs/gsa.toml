@@ -1,0 +1,3 @@
+id = "xdg-user-dirs"
+groups = ["stable"]
+update_mode = "stable"

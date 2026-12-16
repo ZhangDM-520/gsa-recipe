@@ -1,0 +1,3 @@
+id = "niri-focused-booster"
+groups = ["stable"]
+update_mode = "stable"

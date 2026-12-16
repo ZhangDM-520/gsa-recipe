@@ -1,0 +1,4 @@
+id = "r"
+groups = ["app"]
+update_mode = "stable"
+external = ["texlive-fontsrecommended", "texlive-latexrecommended"]

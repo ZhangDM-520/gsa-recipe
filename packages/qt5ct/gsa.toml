@@ -1,0 +1,4 @@
+id = "qt5ct"
+groups = ["app"]
+tags = ["abi=must"]
+update_mode = "stable"

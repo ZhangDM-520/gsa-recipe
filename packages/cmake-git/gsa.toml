@@ -1,0 +1,4 @@
+id = "cmake-git"
+groups = ["core", "build-tools"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

@@ -54,11 +54,11 @@ last_package_statement() {
 }
 
 # ─── noctalia-git: plain LTO, no PGO payload ────────────────────────────────
-recipe=packages/git/noctalia-git
+recipe=packages/noctalia-git
 pkgbuild=$root/$recipe/PKGBUILD
 check_srcinfo "$recipe" "$pkgbuild" "$root/$recipe/.SRCINFO"
 
-grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" &&
+grep -Fq 'source "$startdir/../../lib/pgo.sh"' "$pkgbuild" &&
     fail "noctalia-git still sources the PGO gate"
 grep -Fq '_pgo_train' "$pkgbuild" &&
     fail "noctalia-git still carries a training workload"
@@ -88,7 +88,7 @@ sibling[niri]='noctalia-pgo-umbriel-git noctalia-pgo-hyprland-git'
 sibling[hyprland]='noctalia-pgo-umbriel-git noctalia-pgo-niri-git'
 
 for name in umbriel niri hyprland; do
-    recipe=packages/git/noctalia-pgo-$name-git
+    recipe=packages/noctalia-pgo-$name-git
     pkgbuild=$root/$recipe/PKGBUILD
     srcinfo=$root/$recipe/.SRCINFO
     check_srcinfo "$recipe" "$pkgbuild" "$srcinfo"
@@ -96,7 +96,7 @@ for name in umbriel niri hyprland; do
     test -f "$root/$recipe/0001-dock-configurable-auto-hide-trigger.patch" ||
         fail "$name variant is missing the carried dock patch"
 
-    grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" ||
+    grep -Fq 'source "$startdir/../../lib/pgo.sh"' "$pkgbuild" ||
         fail "$name variant does not source the shared PGO module"
     grep -Fq "_pgo_compositor=$name" "$pkgbuild" ||
         fail "$name variant does not name its training compositor"
@@ -140,14 +140,14 @@ for name in umbriel niri hyprland; do
 done
 
 # ─── wlroots0.20-pgo-umbriel ────────────────────────────────────────────────
-recipe=packages/stable/wlroots0.20-pgo-umbriel
+recipe=packages/wlroots0.20-pgo-umbriel
 pkgbuild=$root/$recipe/PKGBUILD
 srcinfo=$root/$recipe/.SRCINFO
 check_srcinfo "$recipe" "$pkgbuild" "$srcinfo"
 
 test -f "$root/$recipe/libinput-switch-compat.patch" ||
     fail "wlroots variant is missing the carried libinput patch"
-grep -Fq 'source "$startdir/../../../lib/pgo.sh"' "$pkgbuild" ||
+grep -Fq 'source "$startdir/../../lib/pgo.sh"' "$pkgbuild" ||
     fail "wlroots variant does not source the shared PGO module"
 grep -Fq "provides=('libwlroots-0.20.so' \"wlroots0.20=\$pkgver\")" "$pkgbuild" ||
     fail "wlroots variant does not provide the stock package and soname"
@@ -173,18 +173,14 @@ last=$(last_package_statement "$pkgbuild")
     fail "wlroots variant's final package statement is not the PGO payload gate"
 
 # ─── topology ───────────────────────────────────────────────────────────────
-topology=$root/config/topology.conf
-grep -Fq 'noctalia-pgo-umbriel-git|packages/git/noctalia-pgo-umbriel-git|app|' "$topology" ||
-    fail "topology has no noctalia-pgo-umbriel-git record"
-grep -Fq 'noctalia-pgo-niri-git|packages/git/noctalia-pgo-niri-git|app|' "$topology" ||
-    fail "topology has no noctalia-pgo-niri-git record"
-grep -Fq 'noctalia-pgo-hyprland-git|packages/git/noctalia-pgo-hyprland-git|app|' "$topology" ||
-    fail "topology has no noctalia-pgo-hyprland-git record"
-grep -Fq 'wlroots0.20-pgo-umbriel|packages/stable/wlroots0.20-pgo-umbriel|stable|' "$topology" ||
-    fail "topology has no wlroots0.20-pgo-umbriel record"
-grep -Eq '^noctalia-git\|.*\|app\|.*,sway(,|\|)' "$topology" &&
-    fail "noctalia-git still has a sway build-order edge"
-grep -Eq '^noctalia-git\|.*\|app\|.*,dbus(,|\|)' "$topology" &&
-    fail "noctalia-git still has a dbus build-order edge"
+for id in noctalia-pgo-{umbriel,niri,hyprland}-git wlroots0.20-pgo-umbriel; do
+    group=app
+    [[ $id == wlroots* ]] && group=stable
+    grep -Fxq "id = \"$id\"" "$root/packages/$id/gsa.toml" || fail "missing $id"
+    grep -Fxq "groups = [\"$group\"]" "$root/packages/$id/gsa.toml" || fail "wrong group for $id"
+done
+topology=$(cd "$root" && "${GSA_TEST_GSA_BIN:-/usr/bin/gsa}" -Qt) || fail "gsa -Qt failed"
+grep -Eq '^noctalia-git\|[^|]*\|[^|]*\|([^|]*,)?(sway|dbus)(,|\||$)' <<<"$topology" &&
+    fail "noctalia-git still has a sway or dbus build-order edge"
 
 printf 'noctalia-pgo fixture: PASS\n'

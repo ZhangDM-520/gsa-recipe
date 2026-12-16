@@ -1,0 +1,4 @@
+id = "spandsp-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["libtiff"]

@@ -128,7 +128,7 @@ fi
 
 # --- 2. resolution: consumers source the TRACKED module ---------------------
 
-mapfile -t consumers < <(grep -l 'lib/pgo\.sh' "$root"/packages/*/*/PKGBUILD | sort)
+mapfile -t consumers < <(grep -l 'lib/pgo\.sh' "$root"/packages/*/PKGBUILD | sort)
 test "${#consumers[@]}" -gt 0 || fail "no recipe consumes lib/pgo.sh"
 
 for pkgbuild in "${consumers[@]}"; do
@@ -188,7 +188,7 @@ done
 # One implementation: recipes call the module, they never copy it.
 while IFS= read -r pkgbuild; do
     fail "${pkgbuild#"$root"/}: defines verify_no_profile_instrumentation inline — source lib/pgo.sh instead"
-done < <(grep -lE '^[[:space:]]*verify_no_profile_instrumentation\(\)' "$root"/packages/*/*/PKGBUILD)
+done < <(grep -lE '^[[:space:]]*verify_no_profile_instrumentation\(\)' "$root"/packages/*/PKGBUILD)
 
 # --- 3. training bound: pgo_train_meson ------------------------------------
 # A training run may never fail the build (the contract tests/fzf-pgo.sh pins
@@ -308,10 +308,10 @@ EOF
     # gtk4 incident and its sibling chain) route through the bounded runner —
     # a hand-rolled `timeout … meson test` line next to it would silently
     # reintroduce the storm.
-    for rel in packages/core/glib2-git packages/core/gtk4-git \
-        packages/core/cairo-git packages/core/gtk3-git \
-        packages/git/libinput-git packages/git/pixman-git \
-        packages/core/wayland-git packages/git/xorg-xwayland-git; do
+    for rel in packages/glib2-git packages/gtk4-git \
+        packages/cairo-git packages/gtk3-git \
+        packages/libinput-git packages/pixman-git \
+        packages/wayland-git packages/xorg-xwayland-git; do
         pkb="$root/$rel/PKGBUILD"
         grep -qE 'pgo_train_meson( --display-suite)? [^ ]+ [0-9]+' "$pkb" ||
             fail "$rel: training is not routed through pgo_train_meson <builddir> <budget>"
@@ -323,7 +323,7 @@ EOF
     # gtk4-git's measured storm class is excluded headless (8240 of 9665 rows
     # abort at gtk_init and write zero profiles) while a display gets the
     # full suite.
-    pkb="$root/packages/core/gtk4-git/PKGBUILD"
+    pkb="$root/packages/gtk4-git/PKGBUILD"
     grep -q 'pgo_display_available' "$pkb" ||
         fail "gtk4-git: display selection missing"
     grep -qE -- '--no-suite gsk-compare( |$)' "$pkb" ||

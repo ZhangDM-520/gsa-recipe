@@ -1,0 +1,4 @@
+id = "qt5-multimedia"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "weekly-snapshot"

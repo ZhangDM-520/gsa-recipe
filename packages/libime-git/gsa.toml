@@ -1,0 +1,4 @@
+id = "libime-git"
+groups = ["app"]
+tags = ["app-cluster=fcitx5"]
+update_mode = "devel"

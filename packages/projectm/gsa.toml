@@ -1,0 +1,3 @@
+id = "projectm"
+groups = ["app"]
+update_mode = "stable"

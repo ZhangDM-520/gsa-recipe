@@ -1,0 +1,4 @@
+id = "libxv"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libx11", "libxext"]

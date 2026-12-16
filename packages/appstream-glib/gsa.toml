@@ -1,0 +1,3 @@
+id = "appstream-glib"
+groups = ["stable"]
+update_mode = "stable"

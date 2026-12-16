@@ -1,0 +1,3 @@
+id = "sdl2-git"
+groups = ["git", "core"]
+update_mode = "devel"

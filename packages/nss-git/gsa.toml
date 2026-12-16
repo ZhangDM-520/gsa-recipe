@@ -1,0 +1,4 @@
+id = "nss-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["p11-kit"]

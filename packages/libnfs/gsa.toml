@@ -1,0 +1,3 @@
+id = "libnfs"
+groups = ["stable", "core"]
+update_mode = "stable"

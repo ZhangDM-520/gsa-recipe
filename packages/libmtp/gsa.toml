@@ -1,0 +1,3 @@
+id = "libmtp"
+groups = ["stable", "core"]
+update_mode = "stable"

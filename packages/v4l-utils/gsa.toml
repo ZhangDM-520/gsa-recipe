@@ -1,0 +1,4 @@
+id = "v4l-utils"
+groups = ["stable", "core"]
+update_mode = "stable"
+tags = ["toolchain=clang"]

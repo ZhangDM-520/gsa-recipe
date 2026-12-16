@@ -1,0 +1,3 @@
+id = "pavucontrol"
+groups = ["stable"]
+update_mode = "stable"

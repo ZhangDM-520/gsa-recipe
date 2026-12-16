@@ -1,0 +1,3 @@
+id = "libetonyek"
+groups = ["stable", "core"]
+update_mode = "stable"

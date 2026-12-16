@@ -22,16 +22,16 @@ bash -n "$tool" || fail "tools/nvcheck.sh does not parse"
 
 # --list must see every config the repository has, not a remembered inventory.
 listed=$("$tool" --list)
-configured=$(find "$root/packages" -mindepth 3 -maxdepth 3 -name .nvchecker.toml | wc -l)
+configured=$(find "$root/packages" -mindepth 2 -maxdepth 2 -name .nvchecker.toml | wc -l)
 ((configured > 0)) || fail "no .nvchecker.toml files found at all"
 [[ $(wc -l <<<"$listed") -eq $configured ]] ||
     fail "--list reported $(wc -l <<<"$listed") configs but $configured exist"
-grep -Fq 'packages/git/onlyoffice-git/.nvchecker.toml' <<<"$listed" ||
+grep -Fq 'packages/onlyoffice-git/.nvchecker.toml' <<<"$listed" ||
     fail "--list does not include the onlyoffice-git config"
 
 # The merge must preserve the original bytes exactly. bash is the hard case: it
 # has three sections, one of them quoted, and a combiner referencing the others.
-multi="$root/packages/stable/bash/.nvchecker.toml"
+multi="$root/packages/bash/.nvchecker.toml"
 if [[ -f $multi ]]; then
     merged=$("$tool" --print-config "$multi")
     grep < <(head -n1 <<<"$merged") -Fxq '[__config__]' ||
@@ -72,7 +72,7 @@ trap 'rm -rf "$tmp"' EXIT
 # --resolve runs one config with disposable old/new state and prints only the
 # requested version. nvchecker reads and writes the paths in the merged config;
 # nvcmp is present as a tripwire because its human output is not an API.
-query_config="$root/packages/stable/bettbox/.nvchecker.toml"
+query_config="$root/packages/bettbox/.nvchecker.toml"
 query_bin="$tmp/query-bin"
 normal_state="$tmp/normal-state"
 mkdir -p "$query_bin" "$normal_state"
@@ -288,7 +288,7 @@ github_provider=$(
 zen_provider=$(
     PATH="$query_bin:$PATH" TMPDIR="$tmp" NVCHECK_STATE_DIR="$normal_state" \
         FAKE_NVCHECKER_LOG="$tmp/nvchecker.log" \
-        "$tool" --provider "$root/packages/stable/zen-browser-pgo/.nvchecker.toml" zen-browser
+        "$tool" --provider "$root/packages/zen-browser-pgo/.nvchecker.toml" zen-browser
 )
 [[ $zen_provider == $'github\nzen-browser/desktop' ]] ||
     fail "--provider did not read Zen's GitHub source"
@@ -376,21 +376,21 @@ grep -Fq 'unsupported digest' "$tmp/unsupported-digest.err" ||
 aggregate_state="$tmp/aggregate-state"
 if PATH="$query_bin:$PATH" NVCHECK_STATE_DIR="$aggregate_state" \
     FAKE_NVCHECKER_LOG="$tmp/nvchecker.log" FAKE_NVCMP_MODE=outdated \
-    "$tool" --only stable/bettbox >"$tmp/aggregate.out"; then
+    "$tool" --only bettbox >"$tmp/aggregate.out"; then
     fail "the aggregate mode did not return its existing outdated status"
 else
     aggregate_status=$?
 fi
 [[ $aggregate_status -eq 1 ]] || fail "the aggregate mode returned $aggregate_status instead of 1"
-grep -Fq 'UPDATE stable/bettbox' "$tmp/aggregate.out" ||
+grep -Fq 'UPDATE bettbox' "$tmp/aggregate.out" ||
     fail "--only did not report the selected outdated recipe"
 grep -Fq '1 checked, 1 outdated, 0 failed' "$tmp/aggregate.out" ||
     fail "--only did not preserve aggregate counts"
 [[ $(cat "$aggregate_state/outdated.txt") == 'fake outdated: 1.2.3-pre4' ]] ||
     fail "the aggregate outdated report changed format"
-aggregate_config="$aggregate_state/configs/stable/bettbox.toml"
+aggregate_config="$aggregate_state/configs/bettbox.toml"
 [[ -f $aggregate_config ]] || fail "the aggregate config was not persisted in NVCHECK_STATE_DIR"
-grep -Fq "$aggregate_state/state/stable/bettbox/new_ver.json" "$aggregate_config" ||
+grep -Fq "$aggregate_state/state/bettbox/new_ver.json" "$aggregate_config" ||
     fail "the aggregate config did not retain its persistent newver path"
 
 # --take continues to visit every configured file and writes its merged
@@ -404,7 +404,7 @@ fi
     fail "--take output changed"
 [[ $(wc -l <"$tmp/nvtake.log") -eq $configured ]] ||
     fail "--take did not visit every configured file"
-[[ -f $take_state/configs/stable/bettbox.toml ]] ||
+[[ -f $take_state/configs/bettbox.toml ]] ||
     fail "--take stopped persisting merged configs in NVCHECK_STATE_DIR"
 
 printf '[__config__]\noldver = "x"\nnewver = "y"\n\n[foo]\nsource = "git"\n' >"$tmp/already.toml"

@@ -1,0 +1,3 @@
+id = "calf"
+groups = ["app"]
+update_mode = "stable"

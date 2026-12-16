@@ -17,7 +17,7 @@ set -euo pipefail
 # Everything happens in a scratch tree; gclient is a PATH stub.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="$root/packages/git/onlyoffice-git"
+recipe="$root/packages/onlyoffice-git"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gsa-onlyoffice-gclient.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 

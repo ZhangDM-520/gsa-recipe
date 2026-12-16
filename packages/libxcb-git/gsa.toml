@@ -1,0 +1,4 @@
+id = "libxcb-git"
+groups = ["git", "core"]
+update_mode = "devel"
+external = ["libxau", "libxslt"]

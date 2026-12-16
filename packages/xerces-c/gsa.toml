@@ -1,0 +1,4 @@
+id = "xerces-c"
+groups = ["stable", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "stable"

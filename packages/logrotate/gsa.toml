@@ -1,0 +1,3 @@
+id = "logrotate"
+groups = ["stable"]
+update_mode = "stable"

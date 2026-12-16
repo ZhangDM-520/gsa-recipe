@@ -1,0 +1,3 @@
+id = "wget"
+groups = ["stable", "core"]
+update_mode = "devel"

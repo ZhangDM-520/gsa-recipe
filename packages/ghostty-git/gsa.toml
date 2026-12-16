@@ -1,0 +1,3 @@
+id = "ghostty-git"
+groups = ["app"]
+update_mode = "devel"

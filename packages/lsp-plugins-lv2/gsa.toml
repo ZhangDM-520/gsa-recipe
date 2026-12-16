@@ -1,0 +1,4 @@
+id = "lsp-plugins-lv2"
+groups = ["app"]
+update_mode = "stable"
+external = ["lv2-host"]

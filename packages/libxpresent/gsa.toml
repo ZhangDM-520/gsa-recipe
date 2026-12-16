@@ -1,0 +1,3 @@
+id = "libxpresent"
+groups = ["stable"]
+update_mode = "stable"

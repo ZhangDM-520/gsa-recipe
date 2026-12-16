@@ -1,0 +1,4 @@
+id = "qt6-5compat"
+groups = ["stable", "core"]
+update_mode = "stable"
+tags = ["abi=must", "toolchain=clang"]

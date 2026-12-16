@@ -1,0 +1,3 @@
+id = "babl-git"
+groups = ["core"]
+update_mode = "weekly-snapshot"

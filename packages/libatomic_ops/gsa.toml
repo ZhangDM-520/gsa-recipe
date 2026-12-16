@@ -1,0 +1,3 @@
+id = "libatomic_ops"
+groups = ["stable"]
+update_mode = "stable"

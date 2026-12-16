@@ -1,0 +1,4 @@
+id = "graphviz"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["poppler-glib"]

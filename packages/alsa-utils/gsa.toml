@@ -1,0 +1,3 @@
+id = "alsa-utils"
+groups = ["stable"]
+update_mode = "stable"

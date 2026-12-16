@@ -1,0 +1,4 @@
+id = "libxtst"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["glibc", "libx11", "libxext", "libxi"]

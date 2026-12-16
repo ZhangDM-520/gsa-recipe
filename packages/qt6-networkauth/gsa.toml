@@ -1,0 +1,4 @@
+id = "qt6-networkauth"
+groups = ["core"]
+tags = ["abi=must"]
+update_mode = "devel"

@@ -1,0 +1,3 @@
+id = "xorg-xrandr"
+groups = ["stable"]
+update_mode = "stable"

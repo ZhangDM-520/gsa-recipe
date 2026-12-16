@@ -1,0 +1,23 @@
+pkgbase = gsa-pm
+	pkgdesc = Native package manager engine for the Gentoo-style Arch package set
+	pkgver = 0.1.0+r785+gad2a77bc52df
+	pkgrel = 2
+	url = https://github.com/ZhangDM-520/gentoo-style-arch
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	depends = gcc-libs
+	depends = glibc
+	depends = git
+	depends = curl
+	depends = pacman
+	depends = sudo
+	depends = util-linux
+	options = !debug
+	backup = etc/gsa/gsa.conf
+	backup = etc/gsa/gcc-makepkg.conf
+	backup = etc/gsa/clang-makepkg.conf
+	source = gentoo-style-arch::git+https://github.com/ZhangDM-520/gentoo-style-arch
+	sha256sums = SKIP
+
+pkgname = gsa-pm

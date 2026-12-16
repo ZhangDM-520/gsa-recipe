@@ -1,0 +1,3 @@
+id = "vim"
+groups = ["app"]
+update_mode = "stable"

@@ -1,0 +1,3 @@
+id = "libp11-kit"
+groups = ["stable", "core"]
+update_mode = "devel"

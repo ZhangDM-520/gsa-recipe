@@ -2,7 +2,7 @@
 #
 # Sourced by each PGO recipe's PKGBUILD:
 #
-#     source "$startdir/../../../lib/pgo.sh"
+#     source "$startdir/../../lib/pgo.sh"
 #
 # and called as the LAST statement of every package function, against that
 # function's own staged payload (a split recipe gates each `package_*`
@@ -78,7 +78,7 @@ _pgo_fail() {
 #
 # `--display-suite`: when the host exposes no display but ships xvfb-run, the
 # suite runs under `xvfb-run -a -s '-nolisten local'` (the display-suite
-# convention of packages/stable/libnotify and zen-browser-pgo) so
+# convention of packages/libnotify and zen-browser-pgo) so
 # display-dependent tests actually execute and write profiles instead of
 # aborting at gtk_init with zero output. Without either, the run stays
 # bounded; the recipe's floor guard decides the profile's fate.

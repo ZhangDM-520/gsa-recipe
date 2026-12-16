@@ -1,0 +1,4 @@
+id = "glib-networking"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libproxy"]

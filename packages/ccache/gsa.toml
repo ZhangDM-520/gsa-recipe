@@ -1,0 +1,3 @@
+id = "ccache"
+groups = ["core", "build-tools"]
+update_mode = "stable"

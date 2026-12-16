@@ -1,0 +1,3 @@
+id = "liborcus"
+groups = ["stable"]
+update_mode = "stable"

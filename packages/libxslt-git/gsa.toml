@@ -1,0 +1,4 @@
+id = "libxslt-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["libxml2"]

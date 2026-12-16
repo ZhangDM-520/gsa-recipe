@@ -1,0 +1,3 @@
+id = "libspelling"
+groups = ["stable"]
+update_mode = "stable"

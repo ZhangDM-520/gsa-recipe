@@ -1,0 +1,3 @@
+id = "libxml++"
+groups = ["stable"]
+update_mode = "stable"

@@ -1,0 +1,4 @@
+id = "libraw-git"
+groups = ["git", "core"]
+update_mode = "weekly-snapshot"
+external = ["libgcc", "libgomp", "libjpeg-turbo", "libstdc++"]

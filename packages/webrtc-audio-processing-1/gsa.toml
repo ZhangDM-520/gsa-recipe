@@ -1,0 +1,4 @@
+id = "webrtc-audio-processing-1"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libgcc", "libstdc++"]

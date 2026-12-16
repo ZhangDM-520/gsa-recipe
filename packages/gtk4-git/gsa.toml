@@ -1,0 +1,5 @@
+id = "gtk4-git"
+groups = ["core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"
+external = ["libsysprof-capture"]

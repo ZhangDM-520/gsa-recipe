@@ -1,0 +1,3 @@
+id = "libteam"
+groups = ["stable"]
+update_mode = "stable"

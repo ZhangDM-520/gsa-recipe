@@ -1,0 +1,3 @@
+id = "netpbm"
+groups = ["stable"]
+update_mode = "stable"

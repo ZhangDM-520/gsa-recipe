@@ -1,0 +1,4 @@
+id = "noctalia-git"
+groups = ["app"]
+update_mode = "devel"
+tags = ["app-cluster=noctalia", "toolchain=gcc"]

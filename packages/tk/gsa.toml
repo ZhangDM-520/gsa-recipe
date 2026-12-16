@@ -1,0 +1,4 @@
+id = "tk"
+groups = ["stable", "core"]
+update_mode = "stable"
+external = ["libcups", "libxft"]

@@ -1,0 +1,4 @@
+id = "scx-scheds-git"
+groups = ["git"]
+tags = ["abi=should"]
+update_mode = "devel"

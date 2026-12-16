@@ -1,0 +1,4 @@
+id = "autofdo-git"
+groups = ["core", "build-tools"]
+tags = ["toolchain=gcc"]
+update_mode = "weekly-snapshot"

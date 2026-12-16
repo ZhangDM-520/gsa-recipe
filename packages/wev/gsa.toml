@@ -1,0 +1,3 @@
+id = "wev"
+groups = ["stable"]
+update_mode = "stable"

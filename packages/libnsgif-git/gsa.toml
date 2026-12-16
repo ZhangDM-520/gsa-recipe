@@ -1,0 +1,3 @@
+id = "libnsgif-git"
+groups = ["git"]
+update_mode = "devel"

@@ -1,0 +1,3 @@
+id = "vlc"
+groups = ["app"]
+update_mode = "stable"

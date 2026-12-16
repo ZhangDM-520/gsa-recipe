@@ -1,0 +1,4 @@
+id = "pinentry"
+groups = ["stable"]
+update_mode = "stable"
+external = ["gcr-4"]

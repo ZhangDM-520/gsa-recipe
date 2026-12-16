@@ -1,0 +1,4 @@
+id = "mkinitcpio-busybox"
+groups = ["stable"]
+update_mode = "stable"
+external = ["libxcrypt"]

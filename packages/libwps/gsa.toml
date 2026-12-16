@@ -1,0 +1,3 @@
+id = "libwps"
+groups = ["stable"]
+update_mode = "stable"

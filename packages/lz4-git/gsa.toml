@@ -1,0 +1,4 @@
+id = "lz4-git"
+groups = ["git", "core"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"

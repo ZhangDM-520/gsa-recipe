@@ -20,7 +20,7 @@ set -euo pipefail
 # the marker logic each makes it fail.
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-recipe="packages/git/bpftune-git"
+recipe="packages/bpftune-git"
 script="$recipe/bpftune-restart.script"
 pre_hook="$recipe/50-bpftune-tuners-pre.hook"
 post_hook="$recipe/95-bpftune-tuners-post.hook"
