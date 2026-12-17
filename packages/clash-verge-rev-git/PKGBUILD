@@ -1,6 +1,6 @@
 pkgname=clash-verge-rev-git
 pkgver=2.6.0.r176.g33aba3756
-pkgrel=1
+pkgrel=2
 pkgdesc='Tauri desktop client for the Mihomo proxy core (development snapshot)'
 arch=('x86_64')
 url='https://github.com/clash-verge-rev/clash-verge-rev'
@@ -57,7 +57,8 @@ prepare() {
   install -m644 "$srcdir/"{geosite,geoip}.dat "$resources/"
   # Pacman owns application updates. Keep the updater plugin's command registrations.
   sed -i '/"createUpdaterArtifacts"/s/true/false/; /"endpoints": \[/,/^      \],/c\      "endpoints": [],' src-tauri/tauri.conf.json
-  HUSKY=0 pnpm install --frozen-lockfile
+  # Use the packaged pnpm for the frozen install instead of downloading another pnpm.
+  PNPM_CONFIG_PM_ON_FAIL=ignore HUSKY=0 /usr/bin/pnpm install --frozen-lockfile
 }
 
 build() {
@@ -70,7 +71,8 @@ build() {
   export CARGO_NET_GIT_FETCH_WITH_CLI=true
   export CARGO_TARGET_DIR="$srcdir/target"
   export NODE_OPTIONS=--max-old-space-size=4096
-  pnpm exec tauri build --target "$_host" --bundles deb -- --locked
+  # Tauri's beforeBuildCommand launches pnpm again and inherits this setting.
+  PNPM_CONFIG_PM_ON_FAIL=ignore /usr/bin/pnpm exec tauri build --target "$_host" --bundles deb -- --locked
 }
 
 package() {
