@@ -48414,7 +48414,7 @@
         "abi=must",
         "toolchain=clang"
       ],
-      "update_mode": "weekly-snapshot",
+      "update_mode": "stable",
       "stock": {},
       "srcinfo": {
         "base": {
@@ -48425,7 +48425,7 @@
             "A cross-platform application and UI framework (Development Tools, QtHelp)"
           ],
           "pkgver": [
-            "6.13.0_r7704.g544d87f3a"
+            "6.12.1"
           ],
           "pkgrel": [
             "1"
@@ -48467,7 +48467,7 @@
             "clang: for qdoc and lupdate"
           ],
           "source": [
-            "git+https://code.qt.io/qt/qttools#commit=544d87f3afbd8ff6c8b1654494653a5e9b5c3ed2",
+            "git+https://code.qt.io/qt/qttools#tag=v6.12.1",
             "git+https://code.qt.io/playground/qlitehtml"
           ],
           "sha256sums": [
@@ -48481,8 +48481,8 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/016721e0ccfee773ff400f607b0bf112e95586ef60b67469387183a466edc988.tar.gz",
-        "sha256": "016721e0ccfee773ff400f607b0bf112e95586ef60b67469387183a466edc988"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-18-4/b53049592042dd474cff5d134c40052d1e49d4af7b786ad0133dd5db44bcb573.tar.gz",
+        "sha256": "b53049592042dd474cff5d134c40052d1e49d4af7b786ad0133dd5db44bcb573"
       }
     },
     {

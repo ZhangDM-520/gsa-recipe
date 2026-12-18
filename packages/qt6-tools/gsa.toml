@@ -1,4 +1,4 @@
 id = "qt6-tools"
 groups = ["core", "build-tools"]
-update_mode = "weekly-snapshot"
+update_mode = "stable"
 tags = ["abi=must", "toolchain=clang"]

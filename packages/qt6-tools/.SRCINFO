@@ -1,6 +1,6 @@
 pkgbase = qt6-tools
 	pkgdesc = A cross-platform application and UI framework (Development Tools, QtHelp)
-	pkgver = 6.13.0_r7704.g544d87f3a
+	pkgver = 6.12.1
 	pkgrel = 1
 	url = https://www.qt.io
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = qt6-tools
 	depends = qt6-declarative
 	depends = zstd
 	optdepends = clang: for qdoc and lupdate
-	source = git+https://code.qt.io/qt/qttools#commit=544d87f3afbd8ff6c8b1654494653a5e9b5c3ed2
+	source = git+https://code.qt.io/qt/qttools#tag=v6.12.1
 	source = git+https://code.qt.io/playground/qlitehtml
 	sha256sums = SKIP
 	sha256sums = SKIP
