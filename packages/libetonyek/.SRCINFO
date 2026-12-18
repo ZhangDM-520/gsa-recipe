@@ -1,7 +1,7 @@
 pkgbase = libetonyek
 	pkgdesc = Library and a set of tools for reading and converting Apple Keynote presentations
 	pkgver = 0.1.15
-	pkgrel = 1.1
+	pkgrel = 1.2
 	url = https://wiki.documentfoundation.org/DLP/Libraries/libetonyek
 	arch = x86_64
 	license = MPL-2.0
@@ -16,9 +16,7 @@ pkgbase = libetonyek
 	makedepends = zlib
 	provides = libetonyek-0.1.so
 	source = https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.15.tar.xz
-	source = mdds3.patch
 	sha256sums = ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f
-	sha256sums = cd390fa4280b78fd0d1a7f587ab576d8ef0c4848036c8b0c821b576c6745db17
 
 pkgname = libetonyek
 	depends = libxml2
