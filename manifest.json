@@ -29158,7 +29158,7 @@
             "26.8.3"
           ],
           "pkgrel": [
-            "2.1"
+            "2.2"
           ],
           "url": [
             "https://www.libreoffice.org/"
@@ -29329,6 +29329,7 @@
             "https://dev-www.libreoffice.org/extern/f543e6e2d7275557a839a164941c0a86e5f2c3f2a0042bfc434c88c6dde9e140-opens___.ttf",
             "soffice-template.desktop.in",
             "firebird-tommath.patch",
+            "firebird-cxx.patch",
             "libreoffice-fresh.sh",
             "libreoffice-fresh.csh"
           ],
@@ -29366,6 +29367,7 @@
             "f543e6e2d7275557a839a164941c0a86e5f2c3f2a0042bfc434c88c6dde9e140",
             "d0be8099cbee3c9dfda694a828149b881c345b204ab68826f317580aafb50879",
             "0b6ce6fcf8e24047a7ff98f54c8e42f378e8d53e4208b23f456f65f258d9e5cd",
+            "51f15dfe783db7ab4689e64bda99b8b27bd9aa0f869bd84b0f60991ce06743b6",
             "d7aae12edf82a2a20192ef153ca5132450ae0c6cb9df829b271a2c489c700641",
             "e1d7887e815970f3d21e07f58a7a3a4efc823768a1628307c516f14a506ae7dc"
           ]
@@ -29524,8 +29526,8 @@
         ]
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-18-1/79cc7c6cdbe4670e10644447c0eae9135457a1028fdae726f46bd1c250575a72.tar.gz",
-        "sha256": "79cc7c6cdbe4670e10644447c0eae9135457a1028fdae726f46bd1c250575a72"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-18-2/d054931d05018b840b0122706adc1b6ff39c7928a52a74fbf7f85a438279be49.tar.gz",
+        "sha256": "d054931d05018b840b0122706adc1b6ff39c7928a52a74fbf7f85a438279be49"
       }
     },
     {

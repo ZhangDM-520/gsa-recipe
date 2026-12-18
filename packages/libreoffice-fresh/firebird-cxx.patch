@@ -1,0 +1,7 @@
+--- builds/posix/make.rules
++++ builds/posix/make.rules
+@@ -109,2 +109,2 @@
+-$(OBJ)/%.o: $(ROOT)/%.cpp
+-	$(CC) $(WCFLAGS) -c $(firstword $<) -o $@
++$(OBJ)/%.o: $(ROOT)/%.cpp
++	$(CXX) $(WCXXFLAGS) -c $(firstword $<) -o $@
