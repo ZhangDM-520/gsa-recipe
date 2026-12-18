@@ -3904,7 +3904,7 @@
             "2.6.0.r176.g33aba3756"
           ],
           "pkgrel": [
-            "1"
+            "2"
           ],
           "url": [
             "https://github.com/clash-verge-rev/clash-verge-rev"
@@ -3979,8 +3979,8 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/55c2bf2168d929679b405b28dd340bdbe7b65faac7c3fcf70aa707bc645ced0c.tar.gz",
-        "sha256": "55c2bf2168d929679b405b28dd340bdbe7b65faac7c3fcf70aa707bc645ced0c"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-fc9392964656516f29074199e4adb871e3a12a1d/fbbbbd561bfdc312e32862e6f252ce7fe42ffd42790122f9d4a37b84619032a8.tar.gz",
+        "sha256": "fbbbbd561bfdc312e32862e6f252ce7fe42ffd42790122f9d4a37b84619032a8"
       }
     },
     {
@@ -22833,7 +22833,7 @@
             "0.1.15"
           ],
           "pkgrel": [
-            "1.1"
+            "1.2"
           ],
           "url": [
             "https://wiki.documentfoundation.org/DLP/Libraries/libetonyek"
@@ -22859,12 +22859,10 @@
             "libetonyek-0.1.so"
           ],
           "source": [
-            "https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.15.tar.xz",
-            "mdds3.patch"
+            "https://dev-www.libreoffice.org/src/libetonyek/libetonyek-0.1.15.tar.xz"
           ],
           "sha256sums": [
-            "ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f",
-            "cd390fa4280b78fd0d1a7f587ab576d8ef0c4848036c8b0c821b576c6745db17"
+            "ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f"
           ]
         },
         "outputs": {
@@ -22883,8 +22881,8 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/474f2db90fd224df15ca999d297dc9c4787fb36dd5fd9443b7858382b343b6ee.tar.gz",
-        "sha256": "474f2db90fd224df15ca999d297dc9c4787fb36dd5fd9443b7858382b343b6ee"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-fc9392964656516f29074199e4adb871e3a12a1d/575f784560925d3bb0ccd142f36906cf02a483431718796e33cfb0f393d26550.tar.gz",
+        "sha256": "575f784560925d3bb0ccd142f36906cf02a483431718796e33cfb0f393d26550"
       }
     },
     {
