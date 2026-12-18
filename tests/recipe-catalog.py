@@ -63,6 +63,29 @@ def fixture(root, binary):
         assert all(member.isfile() for member in archive)
         assert archive.extractfile("license-copy").read() == b"test license"
 
+    def check_manifest():
+        return subprocess.run([
+            "bash", Path(__file__).with_name("recipe-manifest.sh"), repo,
+        ], env=dict(os.environ, GSA_TEST_GSA_BIN=str(binary)), capture_output=True, text=True)
+
+    catalog = repo / "manifest.json"
+    catalog.write_bytes(manifest.read_bytes())
+    result = check_manifest()
+    assert result.returncode == 0, result.stderr
+    build = package / "PKGBUILD"
+    original_build = build.read_bytes()
+    build.write_bytes(original_build + b"# recipe-only change\n")
+    result = check_manifest()
+    assert result.returncode == 1 and "demo" in result.stderr, result.stderr
+    build.write_bytes(original_build)
+    for field, value in (("url", "https://example.invalid/old.tar.gz"), ("sha256", "0" * 64)):
+        stale = json.loads(manifest.read_text())
+        stale["recipes"][0]["bundle"][field] = value
+        catalog.write_text(json.dumps(stale))
+        result = check_manifest()
+        assert result.returncode == 1 and "demo" in result.stderr, result.stderr
+    catalog.write_bytes(manifest.read_bytes())
+
     (package / "bad-link").symlink_to("/etc/passwd")
     subprocess.run(["git", "add", "packages", "config"], cwd=repo, check=True)
     result = generate("reject")

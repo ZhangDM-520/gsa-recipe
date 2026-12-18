@@ -26,7 +26,10 @@ that boundary.
 
 ## Recipe changes
 
-1. Work in the relevant directory under `packages/`.
+1. Work in the recipe base directory under `packages/<id>/`. Name the
+   intended outputs for split recipes. GSA targets take precedence over
+   official Arch and AUR targets, in that order. Check for unintended
+   shadowing when adding recipe or output names.
 2. Keep upstream attribution, package-local license files, checksums, and
    source URLs intact.
 3. Put necessary local patches, hooks, install files, and desktop assets next
@@ -47,10 +50,13 @@ that boundary.
 5. Declare dependencies in the PKGBUILD. Put any additional GSA requirements,
    providers or bootstrap choices in the same recipe’s `gsa.toml`. Record
    coupled-batch tags there. See `AGENTS.md` rules 13, 14 and 23.
-6. Regenerate `.SRCINFO` from the repository root:
+6. Review the executable recipe before evaluating it. From the repository root,
+   set `id` to the recipe base and regenerate its metadata. Keep any generator
+   and generated files together.
 
    ```sh
-   makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO
+   bash -n "packages/$id/PKGBUILD"
+   GIT_CONFIG_COUNT=0 makepkg --printsrcinfo --dir "packages/$id" > "packages/$id/.SRCINFO"
    ```
 
 ### Source verification and signing keys
@@ -177,28 +183,42 @@ capability.
 
 ## Validation
 
-Engine changes do not belong in this repository — they live in the Rust
-workspace of `ZhangDM-520/gentoo-style-arch`, whose `gsa-pm` recipe installs
-`/usr/bin/gsa`. Before submitting a recipe change, run:
+**Run the related tests before every commit.** Fix failures and rerun after
+the last edit. Record the commands and results in the handoff. A skipped,
+unavailable or failing required check blocks the commit.
 
-```sh
-bash -n packages/<pkg>/PKGBUILD
-makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO
-gsa -Ma                       # audit lints are report-only; read the report
-gsa -Sl                       # listing re-validates map, graph and sort
-gsa -S --dry-run @git         # repeat for @stable, @core
-bash tests/run-all.sh
-```
+1. For a recipe change, verify the affected phase in a disposable copy.
+   For a preparation fix, use `GIT_CONFIG_COUNT=0 makepkg --nobuild` with an
+   isolated `BUILDDIR`. Use a focused fixture for the failure when possible.
+2. Stage all recipe inputs, including added and removed assets. Regenerate
+   and stage the [catalog](#staging-a-recipe-catalog) for any change to
+   bundled files, recipe membership, metadata or shared policy. A PKGBUILD-only
+   change still changes the bundle SHA-256.
+3. From the checkout root, run the following checks for recipe changes.
+   Use the development workspace with no explicit catalog URL. Read the audit
+   findings even on exit zero. Repeat the plan for affected groups and split
+   outputs. For a removal, check surviving consumers.
 
-`tests/run-all.sh` runs every fixture (discovered, so new ones need no edit
-here) — in parallel by default, because every fixture is non-mutating and
-`$TMPDIR`-scoped; pass a substring to narrow it,
-e.g. `bash tests/run-all.sh recipe`, or `--serial` to debug one at a time. The
-fixtures cover the project configuration, recipe
-registration and assets, source sharing, PGO transitions and the PGO install
-gate, and the scheduler's resource profiles, so run the whole battery rather
-than only the file matching the recipe you touched — the map-format change of
-2026-09-17 was caught by two unrelated recipe fixtures.
+   ```sh
+   gsa -Sl
+   gsa -Ma
+   gsa -S --dry-run --leaf "$id"
+   bash tests/run-all.sh
+   ```
+
+4. The full suite is compulsory for recipe, topology, shared policy, catalog
+   and test infrastructure changes. It includes `recipe-sources.sh`,
+   `recipe-catalog.sh` and `recipe-manifest.sh`. Use
+   `bash tests/run-all.sh recipe` for a focused iteration. For documentation
+   alone, check affected commands, links and any related fixtures.
+5. Review `git diff --cached` and run `git diff --cached --check`. The exporter
+   reads tracked paths from the index and contents from disk. Confirm
+   `git diff --exit-code -- packages config lib manifest.json` so the tested
+   inputs match the commit. Use a clean worktree for partial changes.
+
+The fixture runner discovers shell fixtures automatically. Keep each fixture
+isolated under `$TMPDIR` and safe to run in parallel. Engine changes belong
+in `ZhangDM-520/gentoo-style-arch`.
 
 Install behaviour has a dedicated entry point: the hidden
 `gsa --install-decide <checked|force> <archive…>` seam prints the install
@@ -249,30 +269,84 @@ sonames without running recipe code or packaged binaries.
 
 ## Staging a recipe catalog
 
-`python3 tools/recipe-catalog.py --output /path/to/new/staging-dir
---bundle-base-url https://example.org/gsa/bundles` stages a versioned
-`manifest.json` and one digest-named tarball per recipe. It reads Git-tracked
-files from the working tree and does not evaluate PKGBUILDs. It checks
-policy and the recipe dependency graph with `gsa --check-recipe-catalog`
-before naming the manifest for publication. Use `--gsa` for a candidate binary. Run it from a
-clean, reviewed release tree. Stage from flat `packages/<id>/` directories
-with tracked PKGBUILD, .SRCINFO, and gsa.toml files. Set `update_mode` to
-`stable`, `devel`, or `weekly-snapshot` in gsa.toml. Use its optional
-`[stock]` table to map an output name to a different Arch package name.
-The exporter checks local sources, install scripts, and changelogs declared in `.SRCINFO`
-against each tracked bundle. Source entries covered by a recipe's
-`FETCHED-ONLY` patterns may be absent. A link to a tracked file inside the same
-recipe is copied into the bundle.
+GSA selects bundles by the SHA-256 values in the published root
+`manifest.json`. A source push alone leaves clients on the previous recipe.
+Keep the recipe and matching manifest together in the candidate for `main`.
 
-For the production catalog, choose a release tag for this generation, such
-as `catalog-2026-12-01`. Stage with
-`--bundle-base-url https://github.com/ZhangDM-520/gsa-recipe/releases/download/<tag>`.
-Upload the digest-named bundles to that release and verify they are available
-at their advertised URLs before adding the validated `manifest.json` at the
-repository root on `main`. Keep earlier releases available for clients with
-cached manifests. GitHub allows up to 1,000 assets per release.
-[GitHub release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+### Before committing
 
-The production manifest endpoint is
-`https://raw.githubusercontent.com/ZhangDM-520/gsa-recipe/main/manifest.json`.
-Publish the first catalog before deploying the engine that uses this URL by default.
+Use a clean release worktree with the reviewed changes staged. Choose an
+unused release tag in advance, for example `catalog-YYYY-MM-DD-N`. Set
+`tag` to that value. The tag must be independent of the pending commit hash.
+
+```sh
+stage=$(mktemp -d)
+base="https://github.com/ZhangDM-520/gsa-recipe/releases/download/$tag"
+python3 tools/recipe-catalog.py --output "$stage/bundles" --bundle-base-url "$base"
+```
+
+The exporter checks local sources, install scripts and changelogs declared
+in `.SRCINFO`, honors `FETCHED-ONLY`, copies in-recipe links to tracked files,
+and runs `gsa --check-recipe-catalog`. Use `--gsa` for a candidate binary.
+
+For a full release, copy `$stage/bundles/manifest.json` to the repository
+root. For an incremental release, start with that generated manifest and
+retain the previous bundle URL for each matching recipe ID and unchanged
+SHA-256. Keep the generated metadata and shared policy. Stage the result.
+
+```sh
+git add manifest.json
+bash tests/recipe-manifest.sh
+```
+
+This offline check regenerates all bundles and compares their digests,
+digest filenames, metadata, membership and policy with the root manifest.
+It permits multiple release tags. Complete [validation](#validation) before
+committing. Keep staged bundles outside the checkout for publication.
+
+### Publishing and verifying
+
+1. Obtain explicit publication approval. Upload every newly referenced
+   digest-named tarball to the chosen GitHub release. Keep earlier releases
+   available for existing URLs and cached manifests. GitHub allows up to
+   [1,000 assets per release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+2. **Before pushing the manifest to main**, download each new bundle from
+   its exact manifest URL and compare its SHA-256 with the manifest. Stop
+   on missing assets or mismatches. A local catalog check cannot establish
+   that a remote asset exists. With a current `origin/main`, run this from
+   the release commit in Bash with `jq` installed.
+
+   ```bash
+   (
+     set -euo pipefail
+     git show origin/main:manifest.json > "$stage/previous.json"
+     git show HEAD:manifest.json > "$stage/candidate.json"
+     jq -r --slurpfile old "$stage/previous.json" '
+       ([.recipes[].bundle] - [$old[0].recipes[].bundle])[]
+       | [.sha256, .url] | @tsv
+     ' "$stage/candidate.json" > "$stage/changed.tsv"
+     while IFS=$'\t' read -r digest url; do
+       curl -fsSL --proto '=https' "$url" -o "$stage/download"
+       printf '%s  %s\n' "$digest" "$stage/download" | sha256sum -c -
+     done < "$stage/changed.tsv"
+   )
+   ```
+
+3. After pushing, compare the production response with the committed bytes.
+
+   ```sh
+   endpoint=https://raw.githubusercontent.com/ZhangDM-520/gsa-recipe/main/manifest.json
+   curl -fsSL "$endpoint" -o "$stage/live.json"
+   git show HEAD:manifest.json | cmp - "$stage/live.json"
+   ```
+
+4. From outside any checkout, run `gsa -S --dry-run --leaf "$id"` for each
+   changed target using production defaults without a replay pin. Verify
+   the cached catalog SHA-256 matches the live response. Report publication
+   only after both checks pass. A dry run verifies selection without installing.
+
+   ```sh
+   (cd "$stage" && env -u GSA_RECIPE_CATALOG_SHA256 gsa -S --dry-run --leaf "$id")
+   key=$(printf %s "$endpoint" | sha256sum | cut -d' ' -f1)
+   cmp "$stage/live.json" "${XDG_CACHE_HOME:-$HOME/.cache}/gsa/catalogs/$key.json"
+   ```

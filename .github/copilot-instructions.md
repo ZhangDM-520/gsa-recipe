@@ -25,7 +25,7 @@ GIT_CONFIG_COUNT=0 makepkg -f --dir packages/gsa-pm     # engine bootstrap
 2. A new local asset must survive **two** ignore layers — the recipe's own `.gitignore` (`*` plus `!` negations) and the root `.gitignore` (which acknowledges only `LICENSES/`). Confirm with `git check-ignore -v <asset>` (no output = visible). Never let a recipe `.gitignore` match itself.
 3. Declare groups, update mode, tags and any GSA-specific dependency policy in the recipe’s `gsa.toml`. Verify dependency choices against `.SRCINFO` and package metadata.
 4. Regenerate `.SRCINFO` from the same edit; `provides=` goes after `pkgver=`.
-5. Validate in this order: `bash -n` → `.SRCINFO` → `gsa -Sl` → `gsa -Ma` (read it) → `gsa -S --dry-run` → `bash tests/run-all.sh`. Any topology edit needs the battery, not just the matching fixture.
+5. Run related tests before every commit. For recipe, topology, policy, catalog or test infrastructure changes, require a passing full suite including `tests/recipe-manifest.sh`. Follow `CONTRIBUTING.md` for staged manifest checks, release asset verification and live catalog verification. Validate in this order: `bash -n` → `.SRCINFO` → `gsa -Sl` → `gsa -Ma` (read it) → `gsa -S --dry-run` → `bash tests/run-all.sh`. Any topology edit needs the battery, not just the matching fixture.
 
 ## Refused in review
 
