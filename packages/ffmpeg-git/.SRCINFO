@@ -1,7 +1,7 @@
 pkgbase = ffmpeg-git
 	pkgdesc = Complete solution to record, convert and stream audio and video (git version)
 	pkgver = 9.1.dev.r129019.g98f2c633f4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ffmpeg.org/
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -104,6 +104,8 @@ pkgbase = ffmpeg-git
 	provides = libswscale.so
 	conflicts = ffmpeg
 	source = git+https://git.ffmpeg.org/ffmpeg.git
+	source = av-stream-first-dts.patch
 	b2sums = SKIP
+	b2sums = d79f76b82c03451524203e26f5fdfc22dab52806569a2bbf998a5208f8fd0e2f98d10759557926385cee6f81459fcf12ed1081d37f039771c073091687bfb67a
 
 pkgname = ffmpeg-git

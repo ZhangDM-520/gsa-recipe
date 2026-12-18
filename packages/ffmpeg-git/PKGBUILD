@@ -7,7 +7,7 @@
 
 pkgname=ffmpeg-git
 pkgver=9.1.dev.r129019.g98f2c633f4
-pkgrel=1
+pkgrel=2
 pkgdesc='Complete solution to record, convert and stream audio and video (git version)'
 arch=('x86_64')
 url='https://ffmpeg.org/'
@@ -124,10 +124,18 @@ provides=(
   libswscale.so
 )
 conflicts=('ffmpeg')
-# the AUR reference's 040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch
-# is a chromium consumer shim, not upstream material — not carried
-source=('git+https://git.ffmpeg.org/ffmpeg.git')
-b2sums=('SKIP')
+# Chromium and Qt WebEngine still consume this libavformat ABI accessor.
+source=(
+  'git+https://git.ffmpeg.org/ffmpeg.git'
+  'av-stream-first-dts.patch'
+)
+b2sums=('SKIP'
+        'd79f76b82c03451524203e26f5fdfc22dab52806569a2bbf998a5208f8fd0e2f98d10759557926385cee6f81459fcf12ed1081d37f039771c073091687bfb67a')
+
+prepare() {
+  cd ffmpeg
+  patch -Np1 -i "$srcdir/av-stream-first-dts.patch"
+}
 
 pkgver() {
   cd ffmpeg

@@ -82,8 +82,8 @@ optdepends=(
   'noto-fonts-cjk: CJK font support'
   'ttf-dejavu: DejaVu fonts'
 )
-# Neutralize makepkg LTOFLAGS for bundled engine externals; engine LTO is
-# enabled via --enable-lto in engine/autogen.sh.
+# The engine mixes GCC LTO archives with Clang-built PDFium, so LTO cannot be
+# used for this package.
 options=('!lto')
 source=("${_pkgname}::git+https://github.com/CollaboraOnline/online.mirror.git")
 b2sums=('SKIP')
@@ -100,6 +100,11 @@ pkgver() {
 
 build() {
   cd "$srcdir/$_pkgname/engine"
+  # PDFium is compiled with clang, which does not accept these GCC-only flags.
+  CFLAGS=${CFLAGS/-fipa-pta/}
+  CXXFLAGS=${CXXFLAGS/-fipa-pta/}
+  CFLAGS=${CFLAGS/-fprefetch-loop-arrays/}
+  CXXFLAGS=${CXXFLAGS/-fprefetch-loop-arrays/}
   # trim: omit bundled fonts, myspell dicts, debug symbols, sal-log, and epm
   # packaging; runtime uses system fontconfig, hunspell, and nss.
   ./autogen.sh \
@@ -113,7 +118,8 @@ build() {
     --disable-noto-font \
     --without-fonts \
     --without-myspell-dicts \
-    --enable-lto
+    --disable-ld \
+    --disable-lto
   make -j"$(nproc)"
 
   cd "$srcdir/$_pkgname"

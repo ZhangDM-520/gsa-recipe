@@ -1,0 +1,13 @@
+--- a/libavformat/avformat.h
++++ b/libavformat/avformat.h
+@@ -1317,0 +1318,2 @@
++int64_t av_stream_get_first_dts(const AVStream *s);
++
+--- a/libavformat/demux_utils.c
++++ b/libavformat/demux_utils.c
+@@ -39,0 +40,5 @@
++int64_t av_stream_get_first_dts(const AVStream *st)
++{
++    return cffstream(st)->first_dts;
++}
++
