@@ -1,0 +1,3 @@
+id = "collabora-office-desktop-git"
+groups = ["app"]
+update_mode = "devel"
