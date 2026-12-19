@@ -18,15 +18,15 @@ history lives in the maintainer's private warehouse.
 ### Topology
 
 **Recipe**:
-One package's build definition: a directory under
-`packages/<category>/<package-id>/` holding a `PKGBUILD` and its committed
-metadata (`.SRCINFO`, local assets, licence material).
+A package base under `packages/<id>/` with a `PKGBUILD`, committed
+`.SRCINFO`, `gsa.toml`, and local assets and licences. A split recipe can
+produce several individually selectable package outputs.
 _Avoid_: spec, formula
 
 **Topology record**:
-The single per-package statement of topology facts: identity, recipe path,
-group membership, build-order edges, and coupled-batch tags.
-_Avoid_: map entry, dependency record (names for the pre-2026-09-26 four-file split)
+The recipe-local metadata GSA uses to derive the build graph.
+`.SRCINFO` describes outputs and package dependencies. `gsa.toml` describes
+GSA policy such as groups, extra requirements and coupled-batch tags.
 
 **Version-sync opt-in**:
 The validated `version-sync=nvchecker` topology tag that selects a recipe's
@@ -37,9 +37,8 @@ _Avoid_: tracker presence means auto-sync
 **Group**:
 A logical scheduling class (git, stable, core, misc, app, build-tools) with
 scheduling semantics such as core-runs-alone, the build-tools dispatch band,
-and the app multi-select prompt. Deliberately
-overlaps physical layout.
-_Avoid_: category (that is the directory layout)
+and the app multi-select prompt. Recipes can declare multiple groups in
+`gsa.toml`.
 
 **build-tools group**:
 The dispatch-priority class: within a run its members are dispatched before
@@ -54,16 +53,21 @@ The fact "this package must build after that one". Not a package dependency.
 _Avoid_: dependency (pacman dependencies are a different concept)
 
 **Consumer expansion**:
-Selecting a package also selects everything that must rebuild after it — its
-transitive consumers, reached by reversing build-order edges (if A lists B in
-its `edges`, A consumes B). Prerequisites are never expanded: they are assumed
-installed and current.
+A selection can include transitive consumers recorded as GSA-managed in
+the live installed package database. The planner also resolves required
+prerequisites for the requested outputs.
 _Avoid_: dependency chain, downstream deps
 
 **Coupled batch**:
 A set of packages whose ABIs must move in the same rebuild pass, declared as
-membership tags on topology records with `must`/`should` severity.
+tags in each recipe’s `gsa.toml` with `must`/`should` severity.
 _Avoid_: ABI group, batch prose
+
+**Recipe catalog**:
+The published manifest of available recipes and their digest-bound bundles.
+Outside a development workspace, GSA reads the catalog and fetches selected
+bundles on demand. Installed GSA ownership comes from receipts matched
+against pacman’s local database.
 
 ### Interface
 
@@ -75,12 +79,12 @@ _Avoid_: subcommand, verb (word verbs are retired)
 
 **`@` target**:
 A selection reference naming a group or user set (`@git`); groups and sets
-share one `@` namespace, and membership comes from the topology record only.
+share one `@` namespace. Recipe group membership comes from `gsa.toml`.
 _Avoid_: group flag, second selection grammar
 
 **Leaf-only mode** (`--leaf`):
-A selection modifier that suppresses consumer expansion and builds exactly
-the named recipes.
+A selection modifier that suppresses consumer expansion. Official Arch
+and AUR builds can still add required source lanes.
 _Avoid_: no-deps mode, dependency pruning ("dependency" is pacman's)
 
 **Pruning strengths**:

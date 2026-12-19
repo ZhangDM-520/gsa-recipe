@@ -6,13 +6,13 @@ type: note
 
 # Package policy
 
-Each package directory (`packages/<category>/<package-id>/`) is a small recipe
+Each package directory (`packages/<package-id>/`) is a small recipe
 module:
 
 - `PKGBUILD` is the source of truth.
 - `.SRCINFO` is committed metadata generated from that recipe.
-- In a recipe-local topology store, `gsa.toml` declares the stable recipe
-  ID, groups, engine policy, and any dependency overrides.
+- `gsa.toml` declares the stable recipe ID, groups, update mode, and any
+  additional GSA dependency policy.
 - Local patches, hooks, install scripts, desktop files, configuration
   snippets, and other assets the build needs are committed with the recipe.
 - Upstream licence material (`LICENSE`, `LICENSES/`, `REUSE.toml`) is
@@ -41,5 +41,5 @@ When trimming a recipe, remove the corresponding dead `makedepends`,
 `depends`, split package, `_pick`, install, and check paths together. A
 feature disabled in `build()` must not leave a packaging step that expects its
 output. Validate with `bash -n` and `.SRCINFO` regeneration
-(`makepkg --printsrcinfo --dir packages/<category>/<pkg> > packages/<category>/<pkg>/.SRCINFO`);
+(`makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/.SRCINFO`);
 the full trimming standard is `CONTRIBUTING.md`'s.

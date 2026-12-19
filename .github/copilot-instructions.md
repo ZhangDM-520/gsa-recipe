@@ -11,17 +11,17 @@ GIT_CONFIG_COUNT=0 makepkg --printsrcinfo --dir packages/<pkg> > packages/<pkg>/
 gsa -Qg | -Qt | -Qi <ref> | -Sl @git | -Qr | -Qu | -Ma
 gsa --qa-check <declared-deps|abi-closure|abi-exposure|provides-versioning|purged-tools|stale-ignorepkg|swap-drift>
 sudo gsa -S --dry-run @git     # repeat per group; plan only
-sudo gsa -S --leaf <pkg>       # one recipe, no consumer expansion
+sudo gsa -S --leaf <pkg>       # suppress consumer expansion
 GIT_CONFIG_COUNT=0 makepkg -f --dir packages/gsa-pm     # engine bootstrap
 ```
 
 - `gsa -Ma` is report-only and **always exits 0** — read the report.
-- Never use a real rebuild as a syntax check, and never run two heavy builds concurrently (OOM risk). Build in the store or a copy of the tree; a repo-cwd build rewrites `pkgver=` in place.
-- `gsa -Mm --noconfirm` is the one verb that rewrites the checkout (mirror symlinks). Probe without `--noconfirm` first.
+- Never use a real rebuild as a syntax check, and never run two heavy builds concurrently (OOM risk). Use a disposable copy for direct makepkg builds. GSA stages selected recipes.
+- For source mirroring, read [the mirror contract](../docs/source-sharing.md) and inspect the plan before confirming.
 
 ## Change checklist
 
-1. Recipe lives in `packages/<id>/` with `PKGBUILD`, committed `.SRCINFO`, and any local patch, asset or licence; a generator pair (`PKGBUILD.in` + `update.PKGBUILD`) stays in lockstep with `PKGBUILD`.
+1. Recipe lives in `packages/<id>/` with `PKGBUILD`, committed `.SRCINFO`, `gsa.toml`, and any local patch, asset or licence; a generator pair (`PKGBUILD.in` + `update.PKGBUILD`) stays in lockstep with `PKGBUILD`.
 2. A new local asset must survive **two** ignore layers — the recipe's own `.gitignore` (`*` plus `!` negations) and the root `.gitignore` (which acknowledges only `LICENSES/`). Confirm with `git check-ignore -v <asset>` (no output = visible). Never let a recipe `.gitignore` match itself.
 3. Declare groups, update mode, tags and any GSA-specific dependency policy in the recipe’s `gsa.toml`. Verify dependency choices against `.SRCINFO` and package metadata.
 4. Regenerate `.SRCINFO` from the same edit; `provides=` goes after `pkgver=`.
@@ -45,7 +45,9 @@ A profile is only valid for the workload it was trained on. A compositor-depende
 
 ## Fixtures
 
-`tests/*.sh` are discovered (a new one needs no runner edit), `$TMPDIR`-scoped, non-mutating and parallel-safe (`GSA_BUILD_DIR` per fixture), using `tests/lib/{fixture-lib,rr-v2}.bash` and `GSA_FAKE_*` stubs. Assert on builder output and decision rows (`--install-decide`), never rendered prose. A stub must scan argv rather than match option positions, and a fixture must never hardcode a value the recipe already owns.
+`tests/*.sh` are discovered (a new one needs no runner edit), `$TMPDIR`-scoped, non-mutating and parallel-safe with fixture-local state and tool stubs where needed. Assert on builder output and decision rows (`--install-decide`), never rendered prose. A stub must scan argv rather than match option positions, and a fixture must never hardcode a value the recipe already owns.
+
+Stage and validate a clean candidate using [CONTRIBUTING.md](../CONTRIBUTING.md). Publication requires separate authorization.
 
 ## Commits
 

@@ -7,11 +7,13 @@ import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import tomllib
 from urllib.parse import urlsplit
 
@@ -50,19 +52,46 @@ def srcinfo(text, origin):
     return {"base": base, "outputs": outputs}
 
 
-def tracked_files(root):
-    listing = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--",
-                                       "packages", *POLICY], cwd=root)
-    files = {}
+def tracked_inputs(root):
+    tree = subprocess.check_output(["git", "write-tree"], cwd=root, text=True).strip()
+    listing = subprocess.check_output(
+        ["git", "ls-tree", "-rtz", tree, "--", "packages", *POLICY], cwd=root
+    )
+    files, trees, blobs = {}, {}, {}
     for entry in listing.decode().split("\0"):
         if not entry:
             continue
-        metadata, path = entry.split("\t", 1)
-        mode, _, stage = metadata.split()
-        if stage != "0":
-            raise ValueError(f"{path}: unresolved git index entry")
-        files[PurePosixPath(path)] = mode
-    return files
+        metadata, name = entry.split("\t", 1)
+        mode, kind, oid = metadata.split()
+        path = PurePosixPath(name)
+        if kind == "tree":
+            if len(path.parts) == 2 and path.parts[0] == "packages":
+                trees[path] = oid
+        else:
+            files[path] = mode
+            blobs[path] = oid
+    return files, trees, blobs
+
+
+def snapshot_inputs(root, snapshot, files, blobs):
+    # Git diff can ignore assume-unchanged files or apply clean filters.
+    for path, oid in blobs.items():
+        source = root / path
+        if source.is_symlink():
+            mode = "120000"
+            data = os.fsencode(os.readlink(source))
+        else:
+            mode = "100755" if source.stat().st_mode & 0o100 else "100644"
+            data = regular_file(root, path, files[path]).read_bytes()
+        digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if mode != files[path] or digest != oid:
+            raise ValueError(f"{path}: stage changed catalog input before publishing")
+        target = snapshot / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if mode == "120000":
+            target.symlink_to(os.fsdecode(data))
+        else:
+            target.write_bytes(data)
 
 
 def regular_file(root, path, mode):
@@ -75,25 +104,27 @@ def regular_file(root, path, mode):
 
 
 def bundle(root, directory, members):
+    links = {}
     out = io.BytesIO()
     with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as compressed:
         with tarfile.open(fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT) as archive:
             for path, mode in sorted(members.items()):
                 source = path
                 if mode == "120000":
-                    target = (root / path).resolve()
-                    if not target.is_relative_to(root / directory):
-                        raise ValueError(f"{path}: link target must be a tracked file in this recipe")
-                    source = target.relative_to(root)
-                    mode = members.get(PurePosixPath(source))
-                    if mode is None:
-                        raise ValueError(f"{path}: link target must be a tracked file in this recipe")
+                    link = os.readlink(root / path)
+                    source = PurePosixPath(os.path.normpath(path.parent / link))
+                    mode = members.get(source)
+                    if (mode not in {"100644", "100755"}
+                            or link != os.path.relpath(source, path.parent)):
+                        raise ValueError(f"{path}: link target must be a tracked file in this recipe "
+                                         "using a canonical relative path without link chains")
+                    links[path.relative_to(directory).as_posix()] = link
                 data = regular_file(root, source, mode).read_bytes()
                 header = tarfile.TarInfo(path.relative_to(directory).as_posix())
                 header.size = len(data)
                 header.mode = int(mode[-3:], 8)
                 archive.addfile(header, io.BytesIO(data))
-    return out.getvalue()
+    return out.getvalue(), links
 
 
 def validate_packaging_inputs(directory, members, sections, fetched_only):
@@ -151,7 +182,7 @@ def recipe(root, directory, members, base_url):
             or any(key not in sections["outputs"] or not name_valid(value)
                    for key, value in stock.items())):
         raise ValueError(f"{directory}: invalid stock output mapping")
-    payload = bundle(root, directory, members)
+    payload, links = bundle(root, directory, members)
     digest = hashlib.sha256(payload).hexdigest()
     return {
         "id": recipe_id,
@@ -164,6 +195,7 @@ def recipe(root, directory, members, base_url):
         "topology": {key: metadata[key] for key in (
             "checks", "provides", "depends", "external", "provider_overrides"
         ) if key in metadata},
+        **({"source_links": links} if links else {}),
         "bundle": {"url": f"{base_url}/{digest}.tar.gz", "sha256": digest},
     }, payload
 
@@ -174,7 +206,14 @@ def publish(root, output, base_url, gsa):
         raise ValueError("bundle base URL must be HTTPS without a query or fragment")
     if output.exists():
         raise ValueError(f"{output}: use a new staging directory")
-    files = tracked_files(root)
+    files, trees, blobs = tracked_inputs(root)
+    with tempfile.TemporaryDirectory() as directory:
+        snapshot = Path(directory).resolve()
+        snapshot_inputs(root, snapshot, files, blobs)
+        export(snapshot, files, trees, output, base_url, gsa)
+
+
+def export(root, files, trees, output, base_url, gsa):
     recipes = {}
     for path, mode in files.items():
         if path.parts[0] != "packages":
@@ -191,13 +230,14 @@ def publish(root, output, base_url, gsa):
             if directory / name not in members:
                 raise ValueError(f"{directory}: missing {name} in flat recipe directory")
 
-    shared = {path: regular_file(root, PurePosixPath(path), files[PurePosixPath(path)]).read_text()
+    shared = {path: regular_file(root, PurePosixPath(path), files[PurePosixPath(path)]).read_bytes().decode("utf-8")
               for path in POLICY if PurePosixPath(path) in files}
     output.mkdir(parents=True)
     try:
         rows = []
         for directory, members in sorted(recipes.items()):
             row, payload = recipe(root, directory, members, base_url.rstrip("/"))
+            row["source_tree"] = trees[directory]
             rows.append(row)
             (output / f"{row['bundle']['sha256']}.tar.gz").write_bytes(payload)
         manifest = {"format": 1, "recipes": rows, "shared": shared}

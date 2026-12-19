@@ -270,7 +270,14 @@ sonames without running recipe code or packaged binaries.
 ## Staging a recipe catalog
 
 GSA selects bundles by the SHA-256 values in the published root
-`manifest.json`. A source push alone leaves clients on the previous recipe.
+`manifest.json`. Each recipe's `source_tree` records the Git tree ID of
+its staged `packages/<id>` directory, including symlinks and executable bits.
+Recipes with symlinks also carry a `source_links` map from recipe-relative
+paths to original link text. Each link must use the canonical relative path
+directly to a tracked regular file in the same recipe. The archive contains
+a copy of that file.
+A source push without a matching manifest can block clients that check the
+source tree or leave older clients on the previous recipe.
 Keep the recipe and matching manifest together in the candidate for `main`.
 
 ### Before committing
@@ -285,7 +292,8 @@ base="https://github.com/ZhangDM-520/gsa-recipe/releases/download/$tag"
 python3 tools/recipe-catalog.py --output "$stage/bundles" --bundle-base-url "$base"
 ```
 
-The exporter checks local sources, install scripts and changelogs declared
+The exporter rejects tracked inputs that differ from the staged files.
+It checks local sources, install scripts and changelogs declared
 in `.SRCINFO`, honors `FETCHED-ONLY`, copies in-recipe links to tracked files,
 and runs `gsa --check-recipe-catalog`. Use `--gsa` for a candidate binary.
 

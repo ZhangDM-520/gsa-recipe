@@ -71,8 +71,7 @@ gsa -S --dry-run @git
 ```
 
 Then build. Selection is mandatory — a bare invocation never starts an
-unattended rebuild — and a selection expands to the named packages plus
-everything that must rebuild after them:
+unattended rebuild — and a selection can expand to managed consumers and required prerequisites:
 
 ```sh
 sudo gsa -S @git         # build + install, consumers included
@@ -85,11 +84,11 @@ archives and installs nothing.
 
 ## The mental model
 
-- **Topology, not directory names.** A package's identity, group membership
-  and build-order edges are one declarative record; the engine re-validates the
-  whole map on every run.
-- **Consumers, not dependencies.** Rebuilding a package also rebuilds
-  everything that must build after it — the ABI risk lives in its consumers.
+- **Recipe metadata.** GSA derives the build graph from `.SRCINFO` and
+  each recipe’s `gsa.toml`. Groups are declared in `gsa.toml`.
+- **Managed updates.** GSA expands rebuilds through managed consumers.
+  Updates use ownership receipts matched against pacman’s installed packages.
+  IgnorePkg entries alone do not establish ownership.
 - **One run, one record.** Plan, per-package outcomes and the continuation are
   computed once and rendered as dashboard, prose, and machine output.
 - **Fail closed.** A failed package parks its consumer cone and the run says

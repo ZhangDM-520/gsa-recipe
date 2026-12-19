@@ -33,9 +33,10 @@ def fixture(root, binary):
         meta.write('[stock]\ndemo-lib = "libdemo"\n')
 
     (package / "LICENSE").write_text("test license")
+    (package / "PKGBUILD").chmod(0o755)
     (package / "license-copy").symlink_to("LICENSE")
     (repo / "config").mkdir()
-    (repo / "config/build-defaults.conf").touch()
+    (repo / "config/build-defaults.conf").write_bytes(b"# defaults\r\n")
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
     subprocess.run(["git", "add", "packages", "config"], cwd=repo, check=True)
 
@@ -54,6 +55,12 @@ def fixture(root, binary):
     }
     manifest = stage / "manifest.json"
     entry, = json.loads(manifest.read_text())["recipes"]
+    assert json.loads(manifest.read_text())["shared"]["config/build-defaults.conf"] == "# defaults\r\n"
+    tree = subprocess.check_output(
+        ["git", "write-tree", "--prefix=packages/demo/"], cwd=repo, text=True
+    ).strip()
+    assert entry["source_tree"] == tree
+    assert entry["source_links"] == {"license-copy": "LICENSE"}
     assert entry["stock"] == {"demo-lib": "libdemo"}
     assert entry["srcinfo"]["outputs"]["demo-lib"]["depends_x86_64"] == ["glibc"]
     bundle, = stage.glob("*.tar.gz")
@@ -75,9 +82,15 @@ def fixture(root, binary):
     build = package / "PKGBUILD"
     original_build = build.read_bytes()
     build.write_bytes(original_build + b"# recipe-only change\n")
+    subprocess.run(["git", "update-index", "--assume-unchanged", "packages/demo/PKGBUILD"],
+                   cwd=repo, check=True)
+    result = generate("unstaged")
+    assert result.returncode == 1 and "packages/demo/PKGBUILD" in result.stderr, result.stderr
     result = check_manifest()
     assert result.returncode == 1 and "demo" in result.stderr, result.stderr
     build.write_bytes(original_build)
+    subprocess.run(["git", "update-index", "--no-assume-unchanged", "packages/demo/PKGBUILD"],
+                   cwd=repo, check=True)
     for field, value in (("url", "https://example.invalid/old.tar.gz"), ("sha256", "0" * 64)):
         stale = json.loads(manifest.read_text())
         stale["recipes"][0]["bundle"][field] = value
@@ -92,6 +105,12 @@ def fixture(root, binary):
     assert result.returncode == 1 and "link target must be a tracked file in this recipe" in result.stderr
     assert not (root / "reject").exists()
     (package / "bad-link").unlink()
+    for target in ("license-copy", "./LICENSE"):
+        (package / "bad-link").symlink_to(target)
+        subprocess.run(["git", "add", "packages"], cwd=repo, check=True)
+        result = generate("reject")
+        assert result.returncode == 1 and "canonical" in result.stderr, result.stderr
+        (package / "bad-link").unlink()
     (package / "cycle").symlink_to("cycle")
     subprocess.run(["git", "add", "packages"], cwd=repo, check=True)
     result = generate("reject")
@@ -106,19 +125,23 @@ def fixture(root, binary):
     original = srcinfo.read_text()
     srcinfo.write_text(original + "source_x86_64 = untracked.patch\n")
     (package / "untracked.patch").touch()
+    subprocess.run(["git", "add", "packages/demo/.SRCINFO"], cwd=repo, check=True)
     result = generate("missing")
     assert result.returncode == 1 and "missing from the tracked bundle" in result.stderr
     assert not (root / "missing").exists()
     srcinfo.write_text(original + "install = missing.install\n")
+    subprocess.run(["git", "add", "packages/demo/.SRCINFO"], cwd=repo, check=True)
     result = generate("missing-install")
     assert result.returncode == 1 and "install file 'missing.install'" in result.stderr
     assert not (root / "missing-install").exists()
     srcinfo.write_text(original + "changelog = changes.txt\n")
     (package / "changes.txt").touch()
+    subprocess.run(["git", "add", "packages/demo/.SRCINFO"], cwd=repo, check=True)
     result = generate("missing-changelog")
     assert result.returncode == 1 and "changelog file 'changes.txt'" in result.stderr
     assert not (root / "missing-changelog").exists()
     srcinfo.write_text(original)
+    subprocess.run(["git", "add", "packages/demo/.SRCINFO"], cwd=repo, check=True)
     return manifest
 
 
@@ -167,7 +190,8 @@ def completion(root, binary, manifest):
 
     catalog = json.loads(manifest.read_text())
     entry, = catalog["recipes"]
-    request = {"bundles": {"demo": entry["bundle"]}, "shared": catalog["shared"], "workers": {"demo": topology.strip()}}
+    # Keep the flattened URL and digest for engines predating metadata checks.
+    request = {"bundles": {"demo": {**entry, **entry["bundle"]}}, "shared": catalog["shared"], "workers": {"demo": topology.strip()}}
 
     def stage():
         return subprocess.run(
@@ -195,15 +219,18 @@ def completion(root, binary, manifest):
                 rewritten.addfile(member, archive.extractfile(member))
     directory_bundle = gzip.compress(payload.getvalue())
     original_bundle.write_bytes(directory_bundle)
-    request["bundles"]["demo"]["sha256"] = hashlib.sha256(directory_bundle).hexdigest()
+    for fields in (request["bundles"]["demo"], entry["bundle"]):
+        fields["sha256"] = hashlib.sha256(directory_bundle).hexdigest()
     result = stage()
     assert result.returncode == 0, result.stderr
     assert (Path(result.stdout.strip()) / "packages/demo/patches").is_dir()
-    request["bundles"]["demo"]["sha256"] = "1" * 64
+    for fields in (request["bundles"]["demo"], entry["bundle"]):
+        fields["sha256"] = "1" * 64
     result = stage()
     assert result.returncode == 2 and "SHA-256 mismatch" in result.stderr
     assert log.read_text().splitlines() == ["called"] * 4
 
+    catalog = json.loads(manifest.read_text())
     cache, = (root / "cache/gsa/catalogs").glob("*.json")
     os.utime(cache, (time.time() - 7200,) * 2)
     manifest.write_text("broken\n")

@@ -6,7 +6,7 @@ type: note
 
 # AGENTS.md — the recipe half of `gsa`, and how to work in it
 
-Last reviewed: 2026-11-18. This is the agent-facing README: the mental model, the commands, the rule and pitfall index, and how to work here. Durable memory — measurements, campaign history, owner rulings, the rule/pitfall bodies and the incident record — lives outside this public repository in the maintainer's private warehouse, and never in a tracked file.
+Last reviewed: 2026-12-17. This is the agent-facing README: the mental model, the commands, the rule and pitfall index, and how to work here. Durable memory — measurements, campaign history, owner rulings, the rule/pitfall bodies and the incident record — lives outside this public repository in the maintainer's private warehouse, and never in a tracked file.
 
 ## 0 · What this repository is
 
@@ -14,7 +14,7 @@ Last reviewed: 2026-11-18. This is the agent-facing README: the mental model, th
 
 - **Boundary.** The engine — a Rust workspace that produces `/usr/bin/gsa` — lives in `ZhangDM-520/gentoo-style-arch`; this repository never vendors or patches engine code, and `packages/gsa-pm` builds and installs it as a self-tracking recipe. `docs/gsa-contract.md` in that repository is authoritative over every document here.
 - **Recipe topology.** GSA resolves dependencies from each recipe’s `.SRCINFO` and `gsa.toml`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing dependency policy or staging a catalog.
-- **Landmines.** Build in the store or a copy, never in the checkout (a repo-cwd build rewrites `pkgver=`); never run two heavy builds concurrently; `gsa --print-*` seams must reach a shipped file or the seam fixture fails by name.
+- **Landmines.** Use a disposable copy for direct makepkg builds; GSA stages selected recipes before source preparation. Never run two heavy builds concurrently; `gsa --print-*` seams must reach a shipped file or the seam fixture fails by name.
 
 ## 1 · Read before changing anything
 
@@ -61,7 +61,7 @@ Rule numbers are preserved forever: recipe comments, `CONTRIBUTING.md` and `gent
 - **21 — Group membership is topology data**: `>= 2` consumers => `core` (unless `app-cluster`); compilers carry `core,build-tools`; cargo/rustc recipes declare a `rust-git` edge; group edits preserve `abi=`/`app-cluster=`.
 - **22, 65 — Artifact-based reconciliation**: One writer per mutable tree; hash inputs first (`sha256sum`, `ls --time-style=full-iso`); reconcile by regenerated `.SRCINFO`/files, never by agent self-reports; edge-union divergent record writes.
 - **23 — Swap/ABI install contract**: `--ask 4` consents to removal only; Class A providers declare `provides=(<stock>=$pkgver)` plus `conflicts=(<stock>)`.
-- **24 — Source-merge & topology identity**: Merge same-upstream clusters into one record; keep split siblings pkgname-addressable; supersede via `X -> X-git` edges; trim unreferenced splits (`# trim:`).
+- **24 — Source-merge & topology identity**: Merge same-upstream clusters into one recipe base; keep split siblings pkgname-addressable; declare replacement capabilities explicitly; trim unreferenced splits (`# trim:`).
 - **25 — ABI closure (recipe half)**: Bare sonames only `(a)`; review `config/abi-exclusions.conf` before `review-by` `(f)`; promote `>= 2` consumer records to `core` `(i)`.
 - **26, 27 — Latency and pins**: Re-time `gsa -Sl` on roster jumps and never pin wall-times in fixtures; avoid strict `=` pins on rolling `-git` sets and rebuild `lib32` `.1` pinners with multilib bumps.
 - **29, 30 — Swap waves**: Retire exact-pin stock split leftovers (`expac`) first; rebuild *every* direct NEEDED consumer on a soname bump, never symlinking old→new.
@@ -85,7 +85,7 @@ Rule numbers are preserved forever: recipe comments, `CONTRIBUTING.md` and `gent
 - **54 — Linked libraries in `depends`**: Gate via `gsa --qa-check declared-deps` after `.SRCINFO` regeneration.
 - **55, 56 — Rebuild order and non-interactive children**: Detect broken links with `ldd | grep 'not found'` and rebuild direct consumers first; always pass `--noconfirm` to `makepkg -s` chains.
 - **60 — Store boundary**: Never write `/var/lib/gsa` from a recipe.
-- **61 — Installed `/usr/bin/gsa`**: Keep `gsa-pm` self-tracking (no `_commit` pin); deploy via `sudo gsa -Sy && sudo gsa -S gsa-pm`, then run the battery.
+- **61 — Installed `/usr/bin/gsa`**: Keep `gsa-pm` self-tracking (no `_commit` pin); select the intended published catalog or development workspace before installing `gsa-pm`, then run the battery.
 - **63 — Recipe preparation**: Preserve authored `pkgver`/`pkgrel` when reviewing staged rewrites. `-Sy` refreshes pacman databases.
 - **64 — Monday snapshot pins**: Pin `@core`/`@build-tools` moving VCS refs to the last commit ≤ Monday 00:00 UTC; `<id>-snapshot` is an input alias only, so keep the `-git` id and its provides.
 - **70 — Clean build dir**: Wipe meson `build/` on flag edits and force rebuilds.
@@ -127,4 +127,4 @@ Delete a finished item. Dated rulings, blockers and per-campaign detail live in 
 4. Any re-cut of this file or `docs/` is verified by citation grep (`AGENTS.md §N`); the §-numbers are cited from recipe comments, so sections are never renumbered or deleted.
 5. Run related tests before every commit. For recipe, topology, policy, catalog or test infrastructure changes, require a passing full suite including `tests/recipe-manifest.sh`. Follow `CONTRIBUTING.md` for staged manifest checks, release asset verification and live catalog verification. Never commit or push unprompted: a green battery is evidence, not consent. Every commit ends with `Assisted-by: LLM (human-reviewed)` then `Signed-off-by` matching the configured git identity; no `Co-authored-by`.
 6. `rm` is a trash wrapper in the interactive fish shell and ignores `-r`; tool-call shells are bash, so hand user commands to `bash -c '...'`. Prefix makepkg and bare-repo git work with `GIT_CONFIG_COUNT=0`, or the injected `safe.bareRepository=explicit` breaks tag verification and LFS.
-7. Never run two heavy builds at once and check for an in-flight `makepkg` first (rule 7). Build from the store or a copy — a repo-cwd build rewrites `pkgver=` in place.
+7. Never run two heavy builds at once and check for an in-flight `makepkg` first (rule 7). Use a disposable copy for direct makepkg builds.
