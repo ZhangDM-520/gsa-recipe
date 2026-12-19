@@ -1,3 +1,6 @@
 id = "fluidsynth-git"
 groups = ["stable", "core"]
 update_mode = "stable"
+
+[stock]
+fluidsynth-git = "fluidsynth"

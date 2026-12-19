@@ -1,3 +1,6 @@
 id = "libplist-git"
 groups = ["git", "core"]
 update_mode = "stable"
+
+[stock]
+libplist-git = "libplist"

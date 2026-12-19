@@ -972,7 +972,7 @@
         "stable"
       ],
       "tags": [],
-      "update_mode": "stable",
+      "update_mode": "devel",
       "stock": {},
       "srcinfo": {
         "base": {
@@ -1005,7 +1005,7 @@
             "pkgconf"
           ],
           "source": [
-            "git+https://github.com/ZhangDM-520/aranicy#commit=922a3edabfce1ea2f7342a78686a53184db10b80"
+            "git+https://github.com/ZhangDM-520/aranicy"
           ],
           "sha256sums": [
             "SKIP"
@@ -1042,10 +1042,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/cf717cf0bb9c7a9c172bcc447d774cd49110a317e544761c7ba61ab22fdbf9dc.tar.gz",
-        "sha256": "cf717cf0bb9c7a9c172bcc447d774cd49110a317e544761c7ba61ab22fdbf9dc"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/3207331f1637ba2176e5692ef1c84a8204731b1c8bab1c2ba5acacd036acae01.tar.gz",
+        "sha256": "3207331f1637ba2176e5692ef1c84a8204731b1c8bab1c2ba5acacd036acae01"
       },
-      "source_tree": "8c14a4186654acfa64ae0c0c090e7bf59939c228"
+      "source_tree": "dbaf4dee8e010adbde9bff854660632eb3718fdb"
     },
     {
       "id": "aspell",
@@ -8047,7 +8047,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "fluidsynth-git": "fluidsynth"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -8108,10 +8110,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/bc6270ab0376ad7d9f62629bf7eca5d7e4964e8cfacb1779c2032c208b2ad01c.tar.gz",
-        "sha256": "bc6270ab0376ad7d9f62629bf7eca5d7e4964e8cfacb1779c2032c208b2ad01c"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/7cfbf14da4dbab8b13b48fd2890eaa6ec91f840e574ca3d05831fd708c69afc9.tar.gz",
+        "sha256": "7cfbf14da4dbab8b13b48fd2890eaa6ec91f840e574ca3d05831fd708c69afc9"
       },
-      "source_tree": "48050f0722cdb4c5804b7d32352b540a4f6d48d5"
+      "source_tree": "fbff0f69c8a229ab09ca3d3be02ae34c2e565015"
     },
     {
       "id": "fontconfig-git",
@@ -10877,7 +10879,6 @@
             "librsvg>=2.40.6",
             "desktop-file-utils",
             "libexif>=0.6.15",
-            "libart-lgpl>=2.3.19",
             "dbus-glib",
             "gtk-doc>=1.0",
             "poppler-glib>=0.69.0",
@@ -10936,10 +10937,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/774c90010d39093eecd1aad6f49ca595046a13fd7c4048edfb037e31b2d6ebee.tar.gz",
-        "sha256": "774c90010d39093eecd1aad6f49ca595046a13fd7c4048edfb037e31b2d6ebee"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/aab4c39ea188e297ea3b235ec568b995b63325202b395a08d1ac9a876a55ed1d.tar.gz",
+        "sha256": "aab4c39ea188e297ea3b235ec568b995b63325202b395a08d1ac9a876a55ed1d"
       },
-      "source_tree": "1ee4f8271ca40ca07ed23b319b1aae0fe45d3b17"
+      "source_tree": "c1931ebd5987ee87f53bcded73a6d19fc41e0a8a"
     },
     {
       "id": "git-git",
@@ -18544,7 +18545,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "jsoncpp-git": "jsoncpp"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -18603,10 +18606,10 @@
         ]
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/43688df720ec8c65d55801632042ed2a66ddb982e0cc10681490fbef79bb36fc.tar.gz",
-        "sha256": "43688df720ec8c65d55801632042ed2a66ddb982e0cc10681490fbef79bb36fc"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/1b8b5ddd88597c8db98cecab1631af2372f9cb0b9f7d77460c7a0b9f7a946654.tar.gz",
+        "sha256": "1b8b5ddd88597c8db98cecab1631af2372f9cb0b9f7d77460c7a0b9f7a946654"
       },
-      "source_tree": "a24537e0b5bd36c5ba221be433c945ea35cd79d2"
+      "source_tree": "700f8c5ec99da24b3a9591ef644d7e9c8a8e07e3"
     },
     {
       "id": "karchive",
@@ -20651,62 +20654,6 @@
         "sha256": "22b47cf0b940ecc880f2e802e56d6510c8067c95934ab7c9cf8e27408637a2f3"
       },
       "source_tree": "eb63c07f8a80f867b881ac6945c484e01d1b0c21"
-    },
-    {
-      "id": "libart-lgpl",
-      "path": "packages/libart-lgpl",
-      "groups": [
-        "stable"
-      ],
-      "tags": [],
-      "update_mode": "stable",
-      "stock": {},
-      "srcinfo": {
-        "base": {
-          "pkgbase": [
-            "libart-lgpl"
-          ],
-          "pkgdesc": [
-            "A library for high-performance 2D graphics"
-          ],
-          "pkgver": [
-            "2.3.21"
-          ],
-          "pkgrel": [
-            "5"
-          ],
-          "url": [
-            "https://www.levien.com/libart/"
-          ],
-          "arch": [
-            "x86_64"
-          ],
-          "license": [
-            "LGPL"
-          ],
-          "depends": [
-            "glibc"
-          ],
-          "provides": [
-            "libart_lgpl_2.so"
-          ],
-          "source": [
-            "https://download.gnome.org/sources/libart_lgpl/2.3/libart_lgpl-2.3.21.tar.bz2"
-          ],
-          "sha256sums": [
-            "fdc11e74c10fc9ffe4188537e2b370c0abacca7d89021d4d303afdf7fd7476fa"
-          ]
-        },
-        "outputs": {
-          "libart-lgpl": {}
-        }
-      },
-      "topology": {},
-      "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/0278d9abc12e65f323ee8c1e765d3b1ad44b1003e9ea10e02dd38ce2ff7d3a72.tar.gz",
-        "sha256": "0278d9abc12e65f323ee8c1e765d3b1ad44b1003e9ea10e02dd38ce2ff7d3a72"
-      },
-      "source_tree": "3f9e5c8d373f33120bb8a4c390d539374b6b9cfe"
     },
     {
       "id": "libass",
@@ -23049,7 +22996,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libdisplay-info-git": "libdisplay-info"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -23106,10 +23055,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/abab24b4a59968dbef0f72ef73bb0b877eb21d7b717b1a1a6e00ef1708b4fa76.tar.gz",
-        "sha256": "abab24b4a59968dbef0f72ef73bb0b877eb21d7b717b1a1a6e00ef1708b4fa76"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/9f980c600821627cd07893817ed5e1c81107382d5ab6723e7e3a3972d5587009.tar.gz",
+        "sha256": "9f980c600821627cd07893817ed5e1c81107382d5ab6723e7e3a3972d5587009"
       },
-      "source_tree": "c6f6d88029c5351ed2fd76201747d9be4e04fa6c"
+      "source_tree": "da86243727c7f0b537b6ef99a76025cf06890873"
     },
     {
       "id": "libdrm-git",
@@ -24407,7 +24356,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libgexiv2-git": "libgexiv2"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -24465,10 +24416,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/3b1d14e1ffce9118f18c0b5f6b99cfc44071a7a8ec1740e33030b0be1cd3539f.tar.gz",
-        "sha256": "3b1d14e1ffce9118f18c0b5f6b99cfc44071a7a8ec1740e33030b0be1cd3539f"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/2317c5990a723599adb1bceb08c6686e5bbfc5ec4e27c1537c62b06845c71e51.tar.gz",
+        "sha256": "2317c5990a723599adb1bceb08c6686e5bbfc5ec4e27c1537c62b06845c71e51"
       },
-      "source_tree": "f08448b2064d3d2e865f9134ef3c4ca75626cab2"
+      "source_tree": "5e7cbb418ee02039f7144ed2463ad6643a94a363"
     },
     {
       "id": "libgit2-git",
@@ -24479,7 +24430,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libgit2-git": "libgit2"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -24542,10 +24495,10 @@
         ]
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/21b46ff9a3b3d928f96da0ebbf60514a7e178a3d0a6d795f717b7776df104172.tar.gz",
-        "sha256": "21b46ff9a3b3d928f96da0ebbf60514a7e178a3d0a6d795f717b7776df104172"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/6b3d704a95f6e5c9a903ea4406e8a21718e7b04574c6282ca45da9d52d6b6675.tar.gz",
+        "sha256": "6b3d704a95f6e5c9a903ea4406e8a21718e7b04574c6282ca45da9d52d6b6675"
       },
-      "source_tree": "025e81498d6b0271233b30f325f229cb14541696"
+      "source_tree": "fbc3802ecd4aa6acd535c15c377893c71353be69"
     },
     {
       "id": "libglvnd-git",
@@ -25788,7 +25741,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libisl-git": "libisl"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -25841,10 +25796,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/a49629daa07c92ae4bf4581f1f9082538b6267e4d8e451e58b0d1726bca53a8c.tar.gz",
-        "sha256": "a49629daa07c92ae4bf4581f1f9082538b6267e4d8e451e58b0d1726bca53a8c"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/f6a2c0466e74fb6fb8a91510401a2b032648663fca4824d02fa7ad0fdc20fabc.tar.gz",
+        "sha256": "f6a2c0466e74fb6fb8a91510401a2b032648663fca4824d02fa7ad0fdc20fabc"
       },
-      "source_tree": "5804c8159c53253d7c963990b637517c062fb84f"
+      "source_tree": "354a310206b6991b43b92678f03250d8b5dfa64a"
     },
     {
       "id": "libjpeg-turbo-git",
@@ -29179,7 +29134,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libplist-git": "libplist"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -29236,10 +29193,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/a981c7c39cd0bc4a087499c7e504ab273d68e124d2c397c9131aaac9bf0ac789.tar.gz",
-        "sha256": "a981c7c39cd0bc4a087499c7e504ab273d68e124d2c397c9131aaac9bf0ac789"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/e6ed6f2d1e6aefaebfc96c8c904d084b90f5edf08865b4834857b443cd910291.tar.gz",
+        "sha256": "e6ed6f2d1e6aefaebfc96c8c904d084b90f5edf08865b4834857b443cd910291"
       },
-      "source_tree": "dcd5b6cb21edcdc83c39c8ee853b9b29af4b3f2f"
+      "source_tree": "6b9121e03867ce13dc4eb2ac4cbe216c9668cdc5"
     },
     {
       "id": "libpng-git",
@@ -31297,7 +31254,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libsodium-git": "libsodium"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -31351,10 +31310,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/b3ed501c47380ce12a3b34c82ce8b075576c738c9e7d265d9bf22741be3e6a2a.tar.gz",
-        "sha256": "b3ed501c47380ce12a3b34c82ce8b075576c738c9e7d265d9bf22741be3e6a2a"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/08b9ed49058fce8cd8ef9fb755b8c73a9cf4b5d0e81c920435499e782a77eaed.tar.gz",
+        "sha256": "08b9ed49058fce8cd8ef9fb755b8c73a9cf4b5d0e81c920435499e782a77eaed"
       },
-      "source_tree": "6f049456f7bc0a347b9844b280babb453c7dedb1"
+      "source_tree": "aed5a30103bea61f9d019005e43d1bb85b5d9ed8"
     },
     {
       "id": "libsoup3",
@@ -32553,7 +32512,9 @@
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "libunwind-git": "libunwind"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -32613,10 +32574,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/c2d0ec341604472ee34ae4bd8f847c80385aaf0a3889300665b6415739f16750.tar.gz",
-        "sha256": "c2d0ec341604472ee34ae4bd8f847c80385aaf0a3889300665b6415739f16750"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/5baa03ff61199be51aa8c33ed5e71d6629584cfbe89b893d54c5129f7a9913f6.tar.gz",
+        "sha256": "5baa03ff61199be51aa8c33ed5e71d6629584cfbe89b893d54c5129f7a9913f6"
       },
-      "source_tree": "01f542e5713a1e58c92f55a6a82b819e693078ef"
+      "source_tree": "24c12246cd9b1ad7ef5804f4fab50b715b250edd"
     },
     {
       "id": "liburing-git",
@@ -61254,7 +61215,9 @@
         "toolchain=gcc"
       ],
       "update_mode": "stable",
-      "stock": {},
+      "stock": {
+        "wlroots0.20-pgo-umbriel": "wlroots0.20"
+      },
       "srcinfo": {
         "base": {
           "pkgbase": [
@@ -61343,10 +61306,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/7cf85e3539e63e81b6080e92077cc4232d9a8b0dfa542ee891755cc642d3c812.tar.gz",
-        "sha256": "7cf85e3539e63e81b6080e92077cc4232d9a8b0dfa542ee891755cc642d3c812"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/4d1d7f373043a69a22bea48ff96e2d692aafe138b06bc92aa4b0db74cb4c38e5.tar.gz",
+        "sha256": "4d1d7f373043a69a22bea48ff96e2d692aafe138b06bc92aa4b0db74cb4c38e5"
       },
-      "source_tree": "3e51daa8e307acffdb508b5df098783289b5b2d2"
+      "source_tree": "655771ba056e0c8ec122b516c6355294737a019f"
     },
     {
       "id": "woff2",

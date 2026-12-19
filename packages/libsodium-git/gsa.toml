@@ -1,3 +1,6 @@
 id = "libsodium-git"
 groups = ["git", "core"]
 update_mode = "stable"
+
+[stock]
+libsodium-git = "libsodium"

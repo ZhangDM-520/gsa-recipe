@@ -10,7 +10,7 @@ pkgbase = aranicy
 	makedepends = llvm
 	makedepends = libbpf
 	makedepends = pkgconf
-	source = git+https://github.com/ZhangDM-520/aranicy#commit=922a3edabfce1ea2f7342a78686a53184db10b80
+	source = git+https://github.com/ZhangDM-520/aranicy
 	sha256sums = SKIP
 
 pkgname = aranicy

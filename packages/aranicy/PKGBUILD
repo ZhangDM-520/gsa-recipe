@@ -18,8 +18,7 @@
 # into an LTO archive the final ld.lld link cannot consume (every bpf_* symbol
 # undefined). Linking libbpf.so also keeps security updates in the distro.
 #
-# Source pin: commit until v0.3.0 is tagged; switch to
-# "git+$url#tag=v$pkgver" (and drop _commit) with the release.
+# Source: tracks the default branch until release tags exist.
 
 pkgbase=aranicy
 pkgname=(aranicy
@@ -32,9 +31,18 @@ url="https://github.com/ZhangDM-520/aranicy"
 license=('MIT')
 # rust: rustc + cargo; clang/llvm: the BPF object; libbpf/pkgconf: distro libbpf
 makedepends=('cargo' 'clang' 'llvm' 'libbpf' 'pkgconf')
-_commit=922a3edabfce1ea2f7342a78686a53184db10b80
-source=("git+$url#commit=$_commit")
+source=("git+$url")
 sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/aranicy"
+    local desc
+    if desc=$(git describe --long --tags --abbrev=7 2>/dev/null); then
+        printf '%s\n' "$desc" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+    else
+        printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    fi
+}
 
 prepare() {
     cd "$srcdir/aranicy"

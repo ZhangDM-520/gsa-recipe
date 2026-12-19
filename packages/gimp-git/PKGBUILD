@@ -26,7 +26,6 @@ depends=(
 	'librsvg>=2.40.6'
 	'desktop-file-utils'
 	'libexif>=0.6.15'
-	'libart-lgpl>=2.3.19'
 	'dbus-glib'
 	'gtk-doc>=1.0'
 	'poppler-glib>=0.69.0'

@@ -2,3 +2,6 @@ id = "wlroots0.20-pgo-umbriel"
 groups = ["stable"]
 update_mode = "stable"
 tags = ["toolchain=gcc"]
+
+[stock]
+"wlroots0.20-pgo-umbriel" = "wlroots0.20"

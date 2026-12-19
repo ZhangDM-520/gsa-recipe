@@ -2,3 +2,6 @@ id = "libgit2-git"
 groups = ["git", "core"]
 update_mode = "stable"
 external = ["libssh2"]
+
+[stock]
+libgit2-git = "libgit2"

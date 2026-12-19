@@ -1,3 +1,6 @@
 id = "libisl-git"
 groups = ["stable"]
 update_mode = "stable"
+
+[stock]
+libisl-git = "libisl"

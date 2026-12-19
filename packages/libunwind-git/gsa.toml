@@ -1,3 +1,6 @@
 id = "libunwind-git"
 groups = ["git", "core"]
 update_mode = "stable"
+
+[stock]
+libunwind-git = "libunwind"

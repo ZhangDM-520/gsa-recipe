@@ -1,3 +1,6 @@
 id = "libgexiv2-git"
 groups = ["git", "core"]
 update_mode = "stable"
+
+[stock]
+libgexiv2-git = "libgexiv2"

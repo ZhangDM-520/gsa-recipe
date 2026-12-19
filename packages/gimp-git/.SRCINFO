@@ -47,7 +47,6 @@ pkgbase = gimp-git
 	depends = librsvg>=2.40.6
 	depends = desktop-file-utils
 	depends = libexif>=0.6.15
-	depends = libart-lgpl>=2.3.19
 	depends = dbus-glib
 	depends = gtk-doc>=1.0
 	depends = poppler-glib>=0.69.0
