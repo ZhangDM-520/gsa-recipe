@@ -1,0 +1,22 @@
+pkgbase = libdisplay-info
+	pkgdesc = EDID and DisplayID library
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://gitlab.freedesktop.org/emersion/libdisplay-info
+	arch = x86_64
+	license = MIT
+	makedepends = hwdata
+	makedepends = meson
+	makedepends = ninja
+	makedepends = python
+	depends = glibc
+	provides = libdisplay-info.so
+	conflicts = libdisplay-info-git
+	replaces = libdisplay-info-git
+	source = https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.4.0/downloads/libdisplay-info-0.4.0.tar.xz
+	source = https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.4.0/downloads/libdisplay-info-0.4.0.tar.xz.sig
+	validpgpkeys = 34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48
+	sha256sums = 43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459
+	sha256sums = SKIP
+
+pkgname = libdisplay-info

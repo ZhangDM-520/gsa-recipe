@@ -1,0 +1,38 @@
+# Maintainer: Caleb Maclennan <caleb@alerque.com>
+# Maintainer: Robin Candau <antiz@archlinux.org>
+# Contributor: Simon Ser <contact@emersion.fr>
+
+pkgname=libdisplay-info
+pkgver=0.4.0
+pkgrel=1
+pkgdesc='EDID and DisplayID library'
+url="https://gitlab.freedesktop.org/emersion/$pkgname"
+arch=(x86_64)
+license=(MIT)
+depends=(glibc)
+makedepends=(hwdata
+             meson
+             ninja
+             python)
+provides=(libdisplay-info.so)
+conflicts=(libdisplay-info-git)
+replaces=(libdisplay-info-git)
+_archive="$pkgname-$pkgver"
+source=("$url/-/releases/$pkgver/downloads/$_archive.tar.xz"{,.sig})
+sha256sums=('43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459'
+            'SKIP')
+validpgpkeys=('34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48')
+
+build() {
+	arch-meson "$_archive" build
+	ninja -C build
+}
+
+check() {
+	meson test -C build --no-rebuild --print-errorlogs
+}
+
+package() {
+	DESTDIR="$pkgdir" ninja -C build install
+	install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" "$_archive/LICENSE"
+}

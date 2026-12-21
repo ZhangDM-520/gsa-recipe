@@ -116,7 +116,7 @@ One line per mechanism; bodies and probe commands live in the maintainer's priva
 Delete a finished item. Dated rulings, blockers and per-campaign detail live in the maintainer's private warehouse.
 
 - **Snapshot-pin waves**: W1 pinned (64 recipes, nothing installed yet); W2–W4 and the `-Sy` provider wait behind the owner's full rebuild.
-- **Parks**: `libdisplay-info-git`, `libpng-git` (the so.18 consumer batch), `libseccomp-git`, `libgit2-git`, `logseq-desktop-git` and `vencord-git` stay in `archive/deprecated/` and are revived only by a dated decision.
+- **Parks**: `libpng-git` (the so.18 consumer batch), `libseccomp-git`, `libgit2-git`, `logseq-desktop-git` and `vencord-git` stay in `archive/deprecated/` and are revived only by a dated decision.
 - **Topology debt**: the flag-revision validation rebuild, missing prereq and epoch `provides` sweeps, `abi=` tags, and the `icu-git` soname skew before the next `-Syu`.
 
 ## 7 · How to work here

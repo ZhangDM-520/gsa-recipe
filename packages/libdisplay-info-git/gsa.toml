@@ -1,6 +1,0 @@
-id = "libdisplay-info-git"
-groups = ["git", "core"]
-update_mode = "stable"
-
-[stock]
-libdisplay-info-git = "libdisplay-info"

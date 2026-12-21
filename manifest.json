@@ -22988,27 +22988,25 @@
       "source_tree": "83e5e697334b6ec4ab877032a00ca20a53275ab8"
     },
     {
-      "id": "libdisplay-info-git",
-      "path": "packages/libdisplay-info-git",
+      "id": "libdisplay-info",
+      "path": "packages/libdisplay-info",
       "groups": [
-        "git",
+        "stable",
         "core"
       ],
       "tags": [],
       "update_mode": "stable",
-      "stock": {
-        "libdisplay-info-git": "libdisplay-info"
-      },
+      "stock": {},
       "srcinfo": {
         "base": {
           "pkgbase": [
-            "libdisplay-info-git"
+            "libdisplay-info"
           ],
           "pkgdesc": [
-            "EDID and DisplayID library (git build)"
+            "EDID and DisplayID library"
           ],
           "pkgver": [
-            "0.3.0.r0.g47a5590"
+            "0.4.0"
           ],
           "pkgrel": [
             "1"
@@ -23023,7 +23021,6 @@
             "MIT"
           ],
           "makedepends": [
-            "git",
             "hwdata",
             "meson",
             "ninja",
@@ -23033,32 +23030,38 @@
             "glibc"
           ],
           "provides": [
-            "libdisplay-info=0.3.0.r0.g47a5590",
             "libdisplay-info.so"
           ],
           "conflicts": [
-            "libdisplay-info"
+            "libdisplay-info-git"
+          ],
+          "replaces": [
+            "libdisplay-info-git"
           ],
           "source": [
-            "git+https://gitlab.freedesktop.org/emersion/libdisplay-info#tag=0.3.0?signed"
+            "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.4.0/downloads/libdisplay-info-0.4.0.tar.xz",
+            "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.4.0/downloads/libdisplay-info-0.4.0.tar.xz.sig"
           ],
           "validpgpkeys": [
             "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48"
           ],
-          "b2sums": [
+          "sha256sums": [
+            "43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459",
             "SKIP"
           ]
         },
         "outputs": {
-          "libdisplay-info-git": {}
+          "libdisplay-info": {}
         }
       },
-      "topology": {},
-      "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/9f980c600821627cd07893817ed5e1c81107382d5ab6723e7e3a3972d5587009.tar.gz",
-        "sha256": "9f980c600821627cd07893817ed5e1c81107382d5ab6723e7e3a3972d5587009"
+      "topology": {
+        "checks": true
       },
-      "source_tree": "da86243727c7f0b537b6ef99a76025cf06890873"
+      "bundle": {
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-21-1/7ddba963f5892e89352776e54ae6558a5df4dbcc52f4a5a6dbe05df55c2e981c.tar.gz",
+        "sha256": "7ddba963f5892e89352776e54ae6558a5df4dbcc52f4a5a6dbe05df55c2e981c"
+      },
+      "source_tree": "c64d27f4b57ac629c42503eaeb6e2d150c3c87d8"
     },
     {
       "id": "libdrm-git",

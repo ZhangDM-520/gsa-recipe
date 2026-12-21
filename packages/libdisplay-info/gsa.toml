@@ -1,0 +1,4 @@
+id = "libdisplay-info"
+groups = ["stable", "core"]
+update_mode = "stable"
+checks = true
