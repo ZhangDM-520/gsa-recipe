@@ -40919,8 +40919,8 @@
       "source_tree": "d8edf632fc706865232466d7506e901e12c98673"
     },
     {
-      "id": "niri-spicy-git",
-      "path": "packages/niri-spicy-git",
+      "id": "niri-git",
+      "path": "packages/niri-git",
       "groups": [
         "app"
       ],
@@ -40932,13 +40932,13 @@
       "srcinfo": {
         "base": {
           "pkgbase": [
-            "niri-spicy-git"
+            "niri-git"
           ],
           "pkgdesc": [
-            "Scrollable-tiling Wayland compositor, with some out of tree spice"
+            "Scrollable-tiling Wayland compositor"
           ],
           "pkgver": [
-            "26.04.r220.g1bfaa83"
+            "26.04.r0.ge94de14"
           ],
           "pkgrel": [
             "1"
@@ -40984,14 +40984,14 @@
             "polkit-gnome: when apps need to ask for root permissions"
           ],
           "provides": [
-            "niri=26.04.r220.g1bfaa83",
-            "niri-spicy=26.04.r220.g1bfaa83",
+            "niri=26.04.r0.ge94de14",
             "wayland-compositor"
           ],
           "conflicts": [
             "niri-bin",
             "niri",
-            "niri-spicy"
+            "niri-spicy",
+            "niri-spicy-git"
           ],
           "options": [
             "!debug",
@@ -40999,16 +40999,14 @@
             "!lto"
           ],
           "source": [
-            "niri::git+https://github.com/losnoco/niri.git#branch=spicy-main",
-            "smithay::git+https://github.com/losnoco/smithay.git#branch=spicy-master"
+            "niri::git+https://github.com/niri-wm/niri.git"
           ],
           "b2sums": [
-            "SKIP",
             "SKIP"
           ]
         },
         "outputs": {
-          "niri-spicy-git": {}
+          "niri-git": {}
         }
       },
       "topology": {},
@@ -41016,10 +41014,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/587335406fccbdf13114a37436312466b60036bac1499039b2edb4ff732277c6.tar.gz",
-        "sha256": "587335406fccbdf13114a37436312466b60036bac1499039b2edb4ff732277c6"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-22-1/7b96b2db8820553aae5714397ddb4bb4568db6dc183c93f3491daf85e03dbded.tar.gz",
+        "sha256": "7b96b2db8820553aae5714397ddb4bb4568db6dc183c93f3491daf85e03dbded"
       },
-      "source_tree": "6e49510cb7a03aa75cfd8a46938a51de3024f40f"
+      "source_tree": "46891bf22f19c64cbc6400256b6c3e358062533d"
     },
     {
       "id": "noctalia-git",
@@ -41288,7 +41286,7 @@
             "git",
             "dbus",
             "umbriel-git",
-            "niri-spicy-git"
+            "niri-git"
           ],
           "depends": [
             "cairo",
@@ -41352,10 +41350,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/9418f67b7b7e017b3bae3a557592b0c1946e3090fe2feb4da5b33205bcb681db.tar.gz",
-        "sha256": "9418f67b7b7e017b3bae3a557592b0c1946e3090fe2feb4da5b33205bcb681db"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-22-1/d947527fd5a0faa1cb2dbe33833ed9155080a19e40426075a5e75e075db54cae.tar.gz",
+        "sha256": "d947527fd5a0faa1cb2dbe33833ed9155080a19e40426075a5e75e075db54cae"
       },
-      "source_tree": "8e1d81de8905b5b0d3214b46b41c74e10857d9dc"
+      "source_tree": "fefbd7cd15b222d0ad797007e46b90d37bbe5aaf"
     },
     {
       "id": "noctalia-pgo-umbriel-git",

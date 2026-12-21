@@ -61,7 +61,7 @@ makedepends=(
   # niri has no production headless backend, so it runs nested
   # inside a headless Umbriel host.
   'umbriel-git'
-  'niri-spicy-git'
+  'niri-git'
 )
 # strip:   makepkg strips the final binaries (STRIP_BINARIES="--strip-all")
 # lto:     makepkg appends -flto=auto to CFLAGS/CXXFLAGS/LDFLAGS (belt & braces

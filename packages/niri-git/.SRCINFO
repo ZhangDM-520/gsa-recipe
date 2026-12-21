@@ -1,6 +1,6 @@
-pkgbase = niri-spicy-git
-	pkgdesc = Scrollable-tiling Wayland compositor, with some out of tree spice
-	pkgver = 26.04.r220.g1bfaa83
+pkgbase = niri-git
+	pkgdesc = Scrollable-tiling Wayland compositor
+	pkgver = 26.04.r0.ge94de14
 	pkgrel = 1
 	url = https://github.com/niri-wm/niri
 	arch = x86_64
@@ -30,18 +30,16 @@ pkgbase = niri-spicy-git
 	optdepends = xdg-desktop-portal-gnome: screencasting support
 	optdepends = gnome-keyring: implements the secret portal, for certain apps to work
 	optdepends = polkit-gnome: when apps need to ask for root permissions
-	provides = niri=26.04.r220.g1bfaa83
-	provides = niri-spicy=26.04.r220.g1bfaa83
+	provides = niri=26.04.r0.ge94de14
 	provides = wayland-compositor
 	conflicts = niri-bin
 	conflicts = niri
 	conflicts = niri-spicy
+	conflicts = niri-spicy-git
 	options = !debug
 	options = strip
 	options = !lto
-	source = niri::git+https://github.com/losnoco/niri.git#branch=spicy-main
-	source = smithay::git+https://github.com/losnoco/smithay.git#branch=spicy-master
-	b2sums = SKIP
+	source = niri::git+https://github.com/niri-wm/niri.git
 	b2sums = SKIP
 
-pkgname = niri-spicy-git
+pkgname = niri-git

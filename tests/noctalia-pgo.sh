@@ -79,7 +79,7 @@ declare -A compositor_binary=(
 )
 declare -A compositor_pkg=(
     [umbriel]=umbriel-git
-    [niri]=niri-spicy-git
+    [niri]=niri-git
     [hyprland]=hyprland
 )
 declare -A sibling

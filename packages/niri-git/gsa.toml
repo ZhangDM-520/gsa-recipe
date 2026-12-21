@@ -1,4 +1,4 @@
-id = "niri-spicy-git"
+id = "niri-git"
 groups = ["app"]
 tags = ["abi=should"]
 update_mode = "devel"
