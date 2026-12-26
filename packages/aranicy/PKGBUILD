@@ -1,36 +1,20 @@
 # Maintainer: ZhangDM-520 <jixianqiang1540@gmail.com>
-# Packager note: clean-room MIT rewrite of the ananicy auto-nice role (ananicy-
-# compatible JSONL rules), so the replaced daemon's /etc/ananicy.d rule data
-# keeps working unchanged. provides stays EMPTY on purpose — the daemon name and
-# unit are aranicy's own; conflicts=(ananicy-cpp) because both own the auto-nice
-# role and /etc/ananicy.d.
-#
-# Split package since 0.3.0: the BPF statistics collector moved out of the
-# daemon into its own GPL-2.0-only binary package. The license boundary is the
-# package boundary (nothing GPL lives under crates/), systemd owns the
-# collector's lifecycle (aranicy.service has Requires=/After=), and aranicy
-# itself runs without CAP_BPF. aranicy depends on the exact collector version
-# because the socket protocol and the 8-field sample contract are internal.
-#
-# libbpf: the collector links the DISTRO libbpf (libbpf-rs is declared with
-# default-features = false). A vendored static archive is built with the
-# ambient CFLAGS, and the global `lto` option adds -flto=auto, which turns it
-# into an LTO archive the final ld.lld link cannot consume (every bpf_* symbol
-# undefined). Linking libbpf.so also keeps security updates in the distro.
-#
-# Source: tracks the default branch until release tags exist.
+# The daemon owns its exec-event BPF program. The separate collector
+# supplies optional per-task statistics for dynamic nice bias.
+# Both workspaces link distro libbpf to avoid mixing a vendored GCC LTO
+# archive with the Rust linker.
 
 pkgbase=aranicy
 pkgname=(aranicy
          aranicy-collector)
-pkgver=0.3.0
+pkgver=1.0.0.r1.g2a39460
 pkgrel=1
 pkgdesc="Auto-nice daemon in Rust (ananicy-compatible rules, learned nice bias)"
 arch=('x86_64')
 url="https://github.com/ZhangDM-520/aranicy"
-license=('MIT')
+license=('GPL-2.0-or-later')
 # rust: rustc + cargo; clang/llvm: the BPF object; libbpf/pkgconf: distro libbpf
-makedepends=('cargo' 'clang' 'llvm' 'libbpf' 'pkgconf')
+makedepends=('git' 'cargo>=1.91' 'clang' 'llvm' 'libbpf' 'pkgconf')
 source=("git+$url")
 sha256sums=('SKIP')
 
@@ -76,15 +60,21 @@ build() {
 package_aranicy() {
     cd "$srcdir/aranicy"
 
-    depends=('glibc' 'gcc-libs' "aranicy-collector=$pkgver")
+    depends=('glibc' 'gcc-libs' 'libbpf')
+    optdepends=("aranicy-collector=$pkgver: dynamic nice bias learning")
     conflicts=('ananicy-cpp')
-    backup=('etc/ananicy.d/ananicy.conf')
+    backup=('etc/aranicy/config.toml'
+            'etc/aranicy/cgroups.toml'
+            'etc/aranicy/types.toml'
+            'etc/aranicy/rules.d/10-local.toml')
 
     install -Dm755 target/release/aranicy "$pkgdir/usr/bin/aranicy"
     install -Dm644 contrib/ananicy.service \
         "$pkgdir/usr/lib/systemd/system/aranicy.service"
-    install -Dm644 contrib/ananicy.conf \
-        "$pkgdir/etc/ananicy.d/ananicy.conf"
+    install -Dm644 -t "$pkgdir/etc/aranicy" \
+        config/{config,cgroups,types}.toml
+    cp -r config/rules.d "$pkgdir/etc/aranicy/"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/docs" docs/*.md
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
@@ -101,7 +91,7 @@ package_aranicy-collector() {
     install -Dm644 contrib/aranicy-collector.service \
         "$pkgdir/usr/lib/systemd/system/aranicy-collector.service"
     install -Dm644 collector/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 collector/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
 
 # vim:set sw=2 sts=2 et:

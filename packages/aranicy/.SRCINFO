@@ -1,11 +1,12 @@
 pkgbase = aranicy
 	pkgdesc = Auto-nice daemon in Rust (ananicy-compatible rules, learned nice bias)
-	pkgver = 0.3.0
+	pkgver = 1.0.0.r1.g2a39460
 	pkgrel = 1
 	url = https://github.com/ZhangDM-520/aranicy
 	arch = x86_64
-	license = MIT
-	makedepends = cargo
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = cargo>=1.91
 	makedepends = clang
 	makedepends = llvm
 	makedepends = libbpf
@@ -16,9 +17,13 @@ pkgbase = aranicy
 pkgname = aranicy
 	depends = glibc
 	depends = gcc-libs
-	depends = aranicy-collector=0.3.0
+	depends = libbpf
+	optdepends = aranicy-collector=1.0.0.r1.g2a39460: dynamic nice bias learning
 	conflicts = ananicy-cpp
-	backup = etc/ananicy.d/ananicy.conf
+	backup = etc/aranicy/config.toml
+	backup = etc/aranicy/cgroups.toml
+	backup = etc/aranicy/types.toml
+	backup = etc/aranicy/rules.d/10-local.toml
 
 pkgname = aranicy-collector
 	license = GPL-2.0-only

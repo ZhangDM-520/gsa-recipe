@@ -983,7 +983,7 @@
             "Auto-nice daemon in Rust (ananicy-compatible rules, learned nice bias)"
           ],
           "pkgver": [
-            "0.3.0"
+            "1.0.0.r1.g2a39460"
           ],
           "pkgrel": [
             "1"
@@ -995,10 +995,11 @@
             "x86_64"
           ],
           "license": [
-            "MIT"
+            "GPL-2.0-or-later"
           ],
           "makedepends": [
-            "cargo",
+            "git",
+            "cargo>=1.91",
             "clang",
             "llvm",
             "libbpf",
@@ -1016,13 +1017,19 @@
             "depends": [
               "glibc",
               "gcc-libs",
-              "aranicy-collector=0.3.0"
+              "libbpf"
+            ],
+            "optdepends": [
+              "aranicy-collector=1.0.0.r1.g2a39460: dynamic nice bias learning"
             ],
             "conflicts": [
               "ananicy-cpp"
             ],
             "backup": [
-              "etc/ananicy.d/ananicy.conf"
+              "etc/aranicy/config.toml",
+              "etc/aranicy/cgroups.toml",
+              "etc/aranicy/types.toml",
+              "etc/aranicy/rules.d/10-local.toml"
             ]
           },
           "aranicy-collector": {
@@ -1042,10 +1049,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/3207331f1637ba2176e5692ef1c84a8204731b1c8bab1c2ba5acacd036acae01.tar.gz",
-        "sha256": "3207331f1637ba2176e5692ef1c84a8204731b1c8bab1c2ba5acacd036acae01"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-1/8838afff6f4b887c1ddd5521d034e88aff42ddeb6f2b7c685a2cf166abfe8a27.tar.gz",
+        "sha256": "8838afff6f4b887c1ddd5521d034e88aff42ddeb6f2b7c685a2cf166abfe8a27"
       },
-      "source_tree": "dbaf4dee8e010adbde9bff854660632eb3718fdb"
+      "source_tree": "4c6f9e49111b72e509a87632093a910b92a1f77c"
     },
     {
       "id": "aspell",
