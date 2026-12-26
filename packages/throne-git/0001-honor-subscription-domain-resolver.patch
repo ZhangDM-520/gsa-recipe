@@ -1,5 +1,5 @@
 diff --git a/include/configs/common/DialFields.h b/include/configs/common/DialFields.h
-index 6ff94069..4c4fd822 100644
+index 78f8f4c..837af00 100644
 --- a/include/configs/common/DialFields.h
 +++ b/include/configs/common/DialFields.h
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index 6ff94069..4c4fd822 100644
  #include "include/configs/baseConfig.h"
  #include "include/global/Validation.hpp"
  
-@@ -21,6 +22,11 @@ namespace Configs
+@@ -23,6 +24,11 @@ namespace Configs
          QString bind_interface;
          QString inet4_bind_address;
          QString inet6_bind_address;
@@ -21,7 +21,7 @@ index 6ff94069..4c4fd822 100644
          bool ParseFromLink(const QString& link) override;
          bool ParseFromJson(const QJsonObject& object) override;
 diff --git a/include/configs/generate_internal.h b/include/configs/generate_internal.h
-index 9c520b60..cf2c44ff 100644
+index 0f814a9..ed17a04 100644
 --- a/include/configs/generate_internal.h
 +++ b/include/configs/generate_internal.h
 @@ -3,6 +3,7 @@
@@ -32,7 +32,7 @@ index 9c520b60..cf2c44ff 100644
  #include <QList>
  #include <QMap>
  #include <QSet>
-@@ -40,6 +41,7 @@ namespace Configs {
+@@ -41,6 +42,7 @@ namespace Configs {
              constexpr auto dnsHosts = "dns-hosts";
              constexpr auto dnsVpnPrefix = "dns-vpn";
              constexpr auto dnsEchPrefix = "dns-ech";
@@ -40,46 +40,48 @@ index 9c520b60..cf2c44ff 100644
  
              constexpr auto dnsIn = "dns-in";
              constexpr auto dnsSystem = "dns-system";
-@@ -175,6 +177,10 @@ namespace Configs {
-             // Names whose HTTPS record a hop's ECH needs to fetch; they must not resolve over the proxy they unlock.
-             QStringList echQueryNames;               // append-unique
-             QMap<QString, QString> echResolvers;     // first insert wins
+@@ -186,6 +188,10 @@ namespace Configs {
+         struct HopNeeds {
+             // dns-ech server tag -> the resolver a hop's ECH fetches its config list through.
+             QMap<QString, QString> echResolvers;     // insert; a tag always names one resolver
 +            // Imported dial resolvers: generated dns tag -> the subscription's server definition.
 +            QMap<QString, QJsonValue> domainResolverDefs;  // first insert wins
 +            // Compact definition -> generated tag, so subscriptions sharing a resolver share its server.
 +            QMap<QString, QString> domainResolverTagByDef;  // first insert wins
              // DNS tunnel domains; a loopback stub resolver forwarding them back through the Tun must not reach dns-remote.
              QStringList dnsTunnelDomains;            // append-unique
-             // tag -> "openvpn" | "openconnect".
-@@ -313,11 +319,14 @@ namespace Configs {
+             // tag -> "openvpn" | "openconnect" | "ikev2" | "sstp", which is also its DNS server type.
+@@ -331,6 +337,8 @@ namespace Configs {
          bool isIPv6Literal(const QString &text, bool allowZone);
          QJsonArray extraCoreProcessPaths(const QString &corePath);
          QJsonObject directDomainResolver();
 +        // Throne's dns tags pass through; "local" names its dns-local server; anything else falls back.
 +        QString mappedResolverTag(const QJsonValue &ref, const QString &fallback);
-         void buildDNSSection(BuildContext &ctx, const HopNeeds &needs, const QList<QString> &vpnAuxTags, bool useDnsObj = true);
- 
+         // The user's DNS object stands in for the whole section, so none of the servers hops name exist (run builds only).
+         bool customDnsObject(const BuildContext &ctx);
+         void buildDNSSection(BuildContext &ctx, const HopNeeds &needs, const QList<QString> &vpnAuxTags);
+@@ -338,6 +346,7 @@ namespace Configs {
          QString missingHopError(const BuildContext &ctx, int id);
          bool resolvesHostnamesViaDnsRules(const Profile &hop);
-         void collectEchQueryName(HopNeeds &needs, const Profile &hop);
+         QString echResolverTag(const QString &resolver);
 +        QString collectDomainResolver(HopNeeds &needs, const Profile &hop);
-         ChainOutput buildOutboundChain(const BuildContext &ctx, const ChainBuildRequest &req);
-         // Never touches traffic or xrayFullConfig: each caller decides about those.
+         ChainOutput buildOutboundChain(const BuildContext &ctx, ChainBuildRequest req);
+         // Never touches traffic: each caller decides about that.
          void absorbChain(BuildContext &ctx, const ChainOutput &out);
 diff --git a/src/configs/common/DialFields.cpp b/src/configs/common/DialFields.cpp
-index d8526d35..bccef1c2 100644
+index 3b1a57f..fe9c6c1 100644
 --- a/src/configs/common/DialFields.cpp
 +++ b/src/configs/common/DialFields.cpp
-@@ -83,6 +83,8 @@ namespace Configs {
-             const auto value = object[key].toString().trimmed();
-             if (!importing || AcceptOptional(key, dialFieldsRule(key, value), value)) *target = value;
-         }
+@@ -72,6 +72,8 @@ namespace Configs {
+         ReadChecked(object, "connect_timeout", connect_timeout, Validation::Rules::Duration());
+         ReadChecked(object, "inet4_bind_address", inet4_bind_address, Checks::BindAddress4);
+         ReadChecked(object, "inet6_bind_address", inet6_bind_address, Checks::BindAddress6);
 +        if (object.contains("domain_resolver")) domain_resolver = object["domain_resolver"];
 +        if (object.contains("domain_resolver_server")) domain_resolver_server = object["domain_resolver_server"];
-         if (importing) dialFieldsReportUnmodelled(object);
+         if (ParseDiag::Active()) dialFieldsReportUnmodelled(object);
          return true;
      }
-@@ -112,11 +114,18 @@ namespace Configs {
+@@ -101,11 +103,18 @@ namespace Configs {
          if (!bind_interface.isEmpty()) object["bind_interface"] = bind_interface;
          if (!inet4_bind_address.isEmpty()) object["inet4_bind_address"] = inet4_bind_address;
          if (!inet6_bind_address.isEmpty()) object["inet6_bind_address"] = inet6_bind_address;
@@ -99,10 +101,10 @@ index d8526d35..bccef1c2 100644
      }
  
      void DialFields::Validate(Validation::Issues& issues)
-@@ -126,6 +135,14 @@ namespace Configs {
-                                          std::pair{QStringLiteral("inet6_bind_address"), inet6_bind_address}}) {
-             if (const auto message = dialFieldsRule(key, value); !message.isEmpty()) issues.append({Validation::Severity::Error, key, message, value});
-         }
+@@ -116,6 +125,14 @@ namespace Configs {
+         report("connect_timeout", Validation::Duration(connect_timeout), connect_timeout);
+         report("inet4_bind_address", Checks::BindAddress4(inet4_bind_address), inet4_bind_address);
+         report("inet6_bind_address", Checks::BindAddress6(inet6_bind_address), inet6_bind_address);
 +        if (!domain_resolver.isNull()) {
 +            auto ref = domain_resolver.toString();
 +            if (ref.isEmpty() && domain_resolver.isObject()) ref = domain_resolver.toObject()["server"].toString();
@@ -115,10 +117,10 @@ index d8526d35..bccef1c2 100644
  }
  
 diff --git a/src/configs/generate_chain.cpp b/src/configs/generate_chain.cpp
-index ae8b3ab9..6017538a 100644
+index 62723d1..c085df6 100644
 --- a/src/configs/generate_chain.cpp
 +++ b/src/configs/generate_chain.cpp
-@@ -9,6 +9,7 @@
+@@ -10,6 +10,7 @@
  
  #include <QApplication>
  #include <QFileInfo>
@@ -126,29 +128,8 @@ index ae8b3ab9..6017538a 100644
  #include <QMutex>
  #include <QRegularExpression>
  #include <QScopeGuard>
-@@ -234,6 +235,20 @@ namespace Configs {
-             }
-         }
- 
-+        // A subscription may name the resolver for its server hostname. The definition travels with the
-+        // profile; naming it here and emitting it in buildDNSSection keeps the ref and its server together.
-+        // Registrations are idempotent, so a caller may collect them before or while building the chains.
-+        QString collectDomainResolver(HopNeeds &needs, const Profile &hop) {
-+            const auto &dial = hop.outbound->dialFields;
-+            if (dial->domain_resolver_server.isNull()) return {};
-+            const auto fingerprint = QString::fromUtf8(QJsonDocument(QJsonArray{dial->domain_resolver_server}).toJson(QJsonDocument::Compact));
-+            if (needs.domainResolverTagByDef.contains(fingerprint)) return needs.domainResolverTagByDef.value(fingerprint);
-+            const auto tag = hopTag(tags::dnsResolverPrefix, needs.domainResolverTagByDef.size());
-+            needs.domainResolverTagByDef.insert(fingerprint, tag);
-+            needs.domainResolverDefs.insert(tag, dial->domain_resolver_server);
-+            return tag;
-+        }
-+
-     } // namespace gen
- 
-     namespace {
-@@ -250,6 +265,25 @@ namespace Configs {
-             }
+@@ -170,6 +171,25 @@ namespace Configs {
+             if (gated) needs.vpnGateTags << tag;
          }
  
 +        void applyDomainResolver(HopNeeds &needs, const Profile &hop, QJsonObject &object) {
@@ -173,20 +154,33 @@ index ae8b3ab9..6017538a 100644
          void buildSingboxChain(ChainOutput &out, const QList<std::shared_ptr<Profile>> &ents, const hopChainOptions &opts) {
              for (int idx = 0; idx < ents.size(); idx++)
              {
-@@ -288,8 +322,10 @@ namespace Configs {
+@@ -194,6 +214,7 @@ namespace Configs {
+                 }
                  object["tag"] = tag;
-                 collectEchQueryName(out.needs, *ent);
                  collectDnsTunnelDomains(out.needs, *ent);
 +                applyDomainResolver(out.needs, *ent, object);
-                 // Realm reads its STUN resolver off this key only; without it the hosts go through DNS rules.
--                if (auto hy = ent->Hysteria(); hy != nullptr && hy->RealmActive())
-+                // A subscription-declared resolver wins: it is what resolves this hop's server name.
-+                if (auto hy = ent->Hysteria(); hy != nullptr && hy->RealmActive() && !object.contains("domain_resolver"))
-                     object["domain_resolver"] = QJsonObject{{"server", tags::dnsDirect}};
-                 const bool tail = nextTag.isEmpty() && !opts.tailDetour.isEmpty();
-                 if (!nextTag.isEmpty() && opts.link) object["detour"] = nextTag;
-@@ -352,6 +388,10 @@ namespace Configs {
-         ChainOutput buildOutboundChain(const BuildContext &ctx, const ChainBuildRequest &req)
+                 // ECH fetches its config list through this key alone; the dns-ech server is direct and rule-free, so it also serves the realm and detour cases below.
+                 if (const auto echResolver = opts.echResolverServers ? hopEchResolver(*ent) : QString(); !echResolver.isEmpty()) {
+                     const auto echTag = echResolverTag(echResolver);
+@@ -265,9 +286,27 @@ namespace Configs {
+ 
+     namespace gen {
+ 
++        // A subscription may name the resolver for its server hostname. The definition travels with the
++        // profile; naming it here and emitting it in buildDNSSection keeps the ref and its server together.
++        // Registrations are idempotent, so a caller may collect them before or while building the chains.
++        QString collectDomainResolver(HopNeeds &needs, const Profile &hop) {
++            const auto &dial = hop.outbound->dialFields;
++            if (dial->domain_resolver_server.isNull()) return {};
++            const auto fingerprint = QString::fromUtf8(QJsonDocument(QJsonArray{dial->domain_resolver_server}).toJson(QJsonDocument::Compact));
++            if (needs.domainResolverTagByDef.contains(fingerprint)) return needs.domainResolverTagByDef.value(fingerprint);
++            const auto tag = hopTag(tags::dnsResolverPrefix, needs.domainResolverTagByDef.size());
++            needs.domainResolverTagByDef.insert(fingerprint, tag);
++            needs.domainResolverDefs.insert(tag, dial->domain_resolver_server);
++            return tag;
++        }
++
+         ChainOutput buildOutboundChain(const BuildContext &ctx, ChainBuildRequest req)
          {
              ChainOutput out;
 +            // A chain mints its generated dns-resolver tags against the build-wide names: seeded from the
@@ -196,10 +190,10 @@ index ae8b3ab9..6017538a 100644
              const auto ingressTag = req.includeProxy ? QString(tags::proxy) : hopTag(req.prefix, req.startSuffix);
              out.ingressTag = ingressTag;
  
-@@ -525,6 +565,12 @@ namespace Configs {
-             for (auto it = later.echResolvers.cbegin(); it != later.echResolvers.cend(); ++it) {
-                 if (!echResolvers.contains(it.key())) echResolvers.insert(it.key(), it.value());
-             }
+@@ -459,6 +498,12 @@ namespace Configs {
+         void HopNeeds::merge(const HopNeeds &later)
+         {
+             echResolvers.insert(later.echResolvers);
 +            for (auto it = later.domainResolverDefs.cbegin(); it != later.domainResolverDefs.cend(); ++it) {
 +                if (!domainResolverDefs.contains(it.key())) domainResolverDefs.insert(it.key(), it.value());
 +            }
@@ -210,7 +204,7 @@ index ae8b3ab9..6017538a 100644
                  if (!dnsTunnelDomains.contains(domain)) dnsTunnelDomains << domain;
              }
 diff --git a/src/configs/generate_dns.cpp b/src/configs/generate_dns.cpp
-index e792bd77..ac7135de 100644
+index 2b1e979..6825767 100644
 --- a/src/configs/generate_dns.cpp
 +++ b/src/configs/generate_dns.cpp
 @@ -154,6 +154,16 @@ namespace Configs {
@@ -267,10 +261,10 @@ index e792bd77..ac7135de 100644
      } // namespace
  
      namespace gen {
-@@ -280,7 +320,9 @@ namespace Configs {
-         void buildDNSSection(BuildContext &ctx, const HopNeeds &needs, const QList<QString> &vpnAuxTags, bool useDnsObj) {
+@@ -290,7 +330,9 @@ namespace Configs {
+         void buildDNSSection(BuildContext &ctx, const HopNeeds &needs, const QList<QString> &vpnAuxTags) {
              const auto &settings = *dataManager->settingsRepo;
-             if (!ctx.routeOwnsDns && settings.use_dns_object && useDnsObj) {
+             if (customDnsObject(ctx)) {
 -                ctx.result->coreConfig["dns"] = QString2QJsonObject(settings.dns_object);
 +                auto dnsObj = QString2QJsonObject(settings.dns_object);
 +                appendDomainResolverServers(dnsObj, ctx, needs, false);
@@ -278,8 +272,8 @@ index e792bd77..ac7135de 100644
                  return;
              }
  
-@@ -520,6 +562,8 @@ namespace Configs {
-                 });
+@@ -508,6 +550,8 @@ namespace Configs {
+                 servers.append(echDnsObj);
              }
  
 +            for (const auto &server : domainResolverServers(ctx, needs, true)) servers += server;
@@ -287,38 +281,11 @@ index e792bd77..ac7135de 100644
              if (!headRules.isEmpty()) {
                  for (const auto &rule : rules) headRules.append(rule);
                  rules = headRules;
-diff --git a/src/configs/generate_test.cpp b/src/configs/generate_test.cpp
-index aee9f83f..e47a0728 100644
---- a/src/configs/generate_test.cpp
-+++ b/src/configs/generate_test.cpp
-@@ -136,15 +136,19 @@ namespace Configs {
-         const ScopedBuildRoute routeScope(dataManager->settingsRepo->current_route_id);
-         ctx.dns = RouteDns::Current(&ctx.routeOwnsDns);
- 
--        HopNeeds echNeeds;
-+        // The dns section is built before the chains here, so the resolvers are collected first.
-+        // ctx.needs is also the registry the chains mint their generated dns-resolver tags against.
-         for (const auto &item : profiles) {
-             if (item == nullptr) continue;
-             for (int hopId : unwrapChain(item->id)) {
--                if (const auto hop = getProfile(hopId); hop != nullptr) collectEchQueryName(echNeeds, *hop);
-+                if (const auto hop = getProfile(hopId); hop != nullptr) {
-+                    collectEchQueryName(ctx.needs, *hop);
-+                    collectDomainResolver(ctx.needs, *hop);
-+                }
-             }
-         }
- 
--        buildDNSSection(ctx, echNeeds, {}, false);
-+        buildDNSSection(ctx, ctx.needs, {}, false);
-         if (!ctx.error.isEmpty())
-         {
-             res->error = ctx.error;
 diff --git a/src/configs/sub/SubscriptionParser.cpp b/src/configs/sub/SubscriptionParser.cpp
-index 7a1e8841..44a03c94 100644
+index 68b9873..5874a00 100644
 --- a/src/configs/sub/SubscriptionParser.cpp
 +++ b/src/configs/sub/SubscriptionParser.cpp
-@@ -16,6 +16,8 @@
+@@ -18,6 +18,8 @@
  #include <QJsonArray>
  #include <QJsonDocument>
  #include <QJsonObject>
@@ -327,7 +294,7 @@ index 7a1e8841..44a03c94 100644
  #include <QRegularExpression>
  #include <QSet>
  #include <QUrl>
-@@ -960,12 +962,49 @@ namespace Subscription {
+@@ -1106,12 +1108,49 @@ namespace Subscription {
              reportDocument({}, {parserError(QCoreApplication::translate("Validation", "Not a sing-box, Xray, SIP008 or Clash config."))});
          }
  
@@ -377,11 +344,11 @@ index 7a1e8841..44a03c94 100644
              } else if (type == SingBoxSubType::outboundJsonArray) {
                  outbounds = doc.array();
              } else {
-@@ -992,6 +1031,7 @@ namespace Subscription {
+@@ -1138,6 +1177,7 @@ namespace Subscription {
                  auto ent = Configs::ProfilesRepo::NewProfile(protocol->Id());
                  Validation::Issues issues;
                  const bool parsed = scoped([&] { return ent->outbound->ParseFromJson(out); }, issues);
 +                if (parsed) captureDomainResolver(ent, out, dnsServers);
-                 accept(ent, parsed, std::move(issues), source);
-             };
-             int index = 0;
+                 // PasarGuard marks every WireGuard endpoint system; a kernel interface needs privileges and is Throne's to choose.
+                 if (auto *wireguard = ent->Wireguard(); parsed && wireguard != nullptr) wireguard->system = false;
+                 if (parsed) singBoxReportUnmodelled(out, issues);

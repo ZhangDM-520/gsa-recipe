@@ -10,8 +10,8 @@
 source "$startdir/../../lib/pgo.sh"
 
 pkgname=fish
-pkgver=4.9.3
-pkgrel=2
+pkgver=4.10.0
+pkgrel=3
 pkgdesc='Smart and user friendly shell intended mostly for interactive use'
 url='https://fishshell.com/'
 arch=(x86_64)
@@ -30,26 +30,13 @@ optdepends=(
 )
 install=fish.install
 backup=(etc/fish/config.fish)
-source=("${pkgname}::git+https://github.com/fish-shell/fish-shell#tag=${pkgver}"
-        'cmake-install-code.patch')
+source=("${pkgname}::git+https://github.com/fish-shell/fish-shell#tag=${pkgver}")
 #validpgpkeys=(003837986104878835FA516D7A67D962D88A709A) # David Adam <zanchey@gmail.com>
-sha512sums=('017388b8776fb86563cf475fa280d07b3e3016c00b48f1141dbd6596e041e98ad614ecdb85e2cda92699179caebee64d95193f3a9d9653769de05cdf8d38d9cc'
-            '6b43b719ba920aa71c9bb1f11a604dac594c228e149d19e6e4a8ee7d06faffb01b08948268a09e479aa33636c2bae85518edefd6ff4110f5ba656009446518ee')
-b2sums=('223586c51e69adbf5ba00df84b3d2f23cc730d989f22afab0e29064bf2d94e9bbbf746f3c46146fb1c696d7c4a3b6008d5c89d15bda0cede6a618472a159b6e8'
-        '9dedb8448f853d70cb19ec23c81f0b47e815cdb9505b9af3f6b5d859b00e7ce23ddfa52ed86081c879c8834aec16222e565579aedc15d2983a56f3936a3feb80')
+sha512sums=('5b3630ff3b99b360853aa335cb3e74716a1e9a490fb24d8a3d66126449cd2b4aabc02d0150f67c4716aa9ea3439ff404b01b55d0da2fb298f8d8b49dcaa9caa2')
+b2sums=('bd54d2d39cce27b91424c15f84bbad59088bf41dcbebcad6f940348191a64faf874bfd6ee00856cee67ed2cd1b5df43efe1fd18809539667a521a9e42a86c77d')
 
 # PGO toggle — set false for quick rebuilds
 _pgo=true
-
-prepare() {
-  cd ${pkgname}
-
-  # cmake-git 4.4 tightened install() argument parsing and rejects the
-  # deprecated install(SCRIPT CODE "...") form ("SCRIPT: missing required
-  # value"); install(CODE "...") is the identical install-time hook and
-  # parses on both old and new CMake.
-  patch -Np1 -i ../cmake-install-code.patch
-}
 
 build() {
   cd ${pkgname}

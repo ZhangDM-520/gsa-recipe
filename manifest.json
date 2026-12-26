@@ -3123,10 +3123,10 @@
             "Free peer-reviewed portable C++ source libraries"
           ],
           "pkgver": [
-            "1.92.0"
+            "1.93.0"
           ],
           "pkgrel": [
-            "2.1"
+            "1.2"
           ],
           "url": [
             "https://www.boost.org/"
@@ -3147,12 +3147,10 @@
             "zstd"
           ],
           "source": [
-            "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2",
-            "boost_1_92_0_python_mpi_gcc_16.patch"
+            "https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2"
           ],
           "sha256sums": [
-            "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c",
-            "cbea9ce8f511b765bbf139499dce20059f7577b33dcc452014be89299910e69f"
+            "f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb"
           ]
         },
         "outputs": {
@@ -3249,10 +3247,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/9e5e6488d3162b84937d73b34063707d3b3c9daf25a7f174b3c030d73b73c334.tar.gz",
-        "sha256": "9e5e6488d3162b84937d73b34063707d3b3c9daf25a7f174b3c030d73b73c334"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/50a9819d9456e39b333c9237ff0e865227be1361600a7ef5197edcb6334f7253.tar.gz",
+        "sha256": "50a9819d9456e39b333c9237ff0e865227be1361600a7ef5197edcb6334f7253"
       },
-      "source_tree": "1cc7bbdb13ac2e985ec7082cc0130e0e6ee1400e"
+      "source_tree": "c044099f6e484fde0f5dc7d4280632461d501d3a"
     },
     {
       "id": "bpftune-git",
@@ -7791,10 +7789,10 @@
             "Smart and user friendly shell intended mostly for interactive use"
           ],
           "pkgver": [
-            "4.9.3"
+            "4.10.0"
           ],
           "pkgrel": [
-            "2"
+            "3"
           ],
           "url": [
             "https://fishshell.com/"
@@ -7839,16 +7837,13 @@
             "etc/fish/config.fish"
           ],
           "source": [
-            "fish::git+https://github.com/fish-shell/fish-shell#tag=4.9.3",
-            "cmake-install-code.patch"
+            "fish::git+https://github.com/fish-shell/fish-shell#tag=4.10.0"
           ],
           "sha512sums": [
-            "017388b8776fb86563cf475fa280d07b3e3016c00b48f1141dbd6596e041e98ad614ecdb85e2cda92699179caebee64d95193f3a9d9653769de05cdf8d38d9cc",
-            "6b43b719ba920aa71c9bb1f11a604dac594c228e149d19e6e4a8ee7d06faffb01b08948268a09e479aa33636c2bae85518edefd6ff4110f5ba656009446518ee"
+            "5b3630ff3b99b360853aa335cb3e74716a1e9a490fb24d8a3d66126449cd2b4aabc02d0150f67c4716aa9ea3439ff404b01b55d0da2fb298f8d8b49dcaa9caa2"
           ],
           "b2sums": [
-            "223586c51e69adbf5ba00df84b3d2f23cc730d989f22afab0e29064bf2d94e9bbbf746f3c46146fb1c696d7c4a3b6008d5c89d15bda0cede6a618472a159b6e8",
-            "9dedb8448f853d70cb19ec23c81f0b47e815cdb9505b9af3f6b5d859b00e7ce23ddfa52ed86081c879c8834aec16222e565579aedc15d2983a56f3936a3feb80"
+            "bd54d2d39cce27b91424c15f84bbad59088bf41dcbebcad6f940348191a64faf874bfd6ee00856cee67ed2cd1b5df43efe1fd18809539667a521a9e42a86c77d"
           ]
         },
         "outputs": {
@@ -7860,10 +7855,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/10f71052390d9b2871a8b74a5feb6da05f49aa9ba6e0ebf3fe0137c29c3da49c.tar.gz",
-        "sha256": "10f71052390d9b2871a8b74a5feb6da05f49aa9ba6e0ebf3fe0137c29c3da49c"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/9b82f9a51c2e7dc7cf75357208b0809fe748c0ad23d1c1ed5be35f4226b2b31c.tar.gz",
+        "sha256": "9b82f9a51c2e7dc7cf75357208b0809fe748c0ad23d1c1ed5be35f4226b2b31c"
       },
-      "source_tree": "8bb54dfc35f419d9ebf988e4444da8c2de9dc7d7"
+      "source_tree": "ea7fd6ebb3363364004b9ae8e0e944ae62d7f37a"
     },
     {
       "id": "flatpak-git",
@@ -8542,10 +8537,10 @@
             "Collection of video effect plugins"
           ],
           "pkgver": [
-            "3.8.0"
+            "3.9.2"
           ],
           "pkgrel": [
-            "1.1"
+            "1.2"
           ],
           "url": [
             "https://frei0r.dyne.org/"
@@ -8570,15 +8565,13 @@
             "opencv"
           ],
           "source": [
-            "git+https://github.com/dyne/frei0r#tag=v3.8.0",
-            "opencv-5.patch"
+            "git+https://github.com/dyne/frei0r#tag=v3.9.2"
           ],
           "validpgpkeys": [
             "6113D89CA825C5CEDD02C87273B35DA54ACB7D10"
           ],
-          "b2sums": [
-            "d48369071ffb017b942d2ed336aa2798f21558719a3706f4ba5260bb19ac6dea2ab08a65fffbebb1ba9c73ca4ace981c5c680ab5e3fd5136eb97160a0d2d35e8",
-            "8a4d4b1e87b5c5ba553a687dc74d6d8b7af1566fba5ed59175cc9867894f0776442acfff8d0dbebe5b72a1f23ad8de80bd8853bfc4f024a250e6c666b28b5384"
+          "sha256sums": [
+            "47b7b3ec42fde067784c85befb41e66b0547d1442848f71b5b3df07b9cf7594e"
           ]
         },
         "outputs": {
@@ -8594,10 +8587,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/d722262244249f15b7e9b5c8e24cedea127c80dffec5619449e1664556f691b7.tar.gz",
-        "sha256": "d722262244249f15b7e9b5c8e24cedea127c80dffec5619449e1664556f691b7"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/cac07aa0573cb941fddeb46ac9e979cdd5f21c11deac7aeeee55bfcc3dd5123f.tar.gz",
+        "sha256": "cac07aa0573cb941fddeb46ac9e979cdd5f21c11deac7aeeee55bfcc3dd5123f"
       },
-      "source_tree": "fe5a872fe9d1eebf0c2dc5260f5730b8f35b0547"
+      "source_tree": "9aabc9d3a74b3055b8feff9defcfba0095f5487a"
     },
     {
       "id": "fsarchiver",
@@ -16452,10 +16445,10 @@
             "Drivers for HP DeskJet, OfficeJet, Photosmart, Business Inkjet and some LaserJet"
           ],
           "pkgver": [
-            "3.26.6"
+            "3.26.10"
           ],
           "pkgrel": [
-            "2.1"
+            "2.2"
           ],
           "epoch": [
             "2"
@@ -16483,7 +16476,8 @@
             "rpcbind",
             "cups",
             "libusb",
-            "python-setuptools"
+            "python-setuptools",
+            "ipp-usb"
           ],
           "depends": [
             "python-dbus",
@@ -16526,41 +16520,33 @@
             "etc/sane.d/dll.d/hpaio"
           ],
           "source": [
-            "https://downloads.sourceforge.net/hplip/hplip-3.26.6.tar.gz",
+            "https://downloads.sourceforge.net/hplip/hplip-3.26.10.tar.gz",
             "disable_upgrade.patch",
             "0003-models.dat-Re-add-drivers-missing-from-3.19.1.patch",
             "0018-Allow-non-JPEG-scanning-on-the-HP-DeskJet-3520-All-i.patch",
             "0022-Add-include-cups-ppd.h-in-various-places-as-CUPS-2.2.patch",
             "0023-Fix-handling-of-unicode-filenames-in-sixext.py.patch",
             "0024-fix-hp-scanui-desktop-file.patch",
-            "hplip-configure-python.patch",
-            "python3.diff",
+            "hplip-ipp-usb-quirks-install.patch",
             "reproducible-gzip.patch",
-            "hplip-1_3_23_12-4-python3_12-fix.patch",
-            "hplip-hpaio-gcc14.patch",
-            "hplip-pserror-gcc14.patch",
-            "hplip-gcc15-stdc23.patch",
             "hplip-no-urlopener.patch",
             "fix-hp-scan-size-crash.patch",
+            "hplip-scan-exceed-buf.patch",
             "cups-2.5-enum-compat.patch"
           ],
           "sha512sums": [
-            "1bebae77c6a71029647e391b743dae1b52b0e4ea7ff4a728fbf592160f9f8607e0196d8045189b1f032654d1e9724de464bf9ad2c79c553c4d6ffe9af7d3c5fa",
+            "037779209c5dced850cbdc6ba592322034d947adadbb8f63ee274bc0e4ddc311bea2c0a07f8bc9abc99d4ee0a742f17def9e7d3ad34a75b989dfc2f17c43c6aa",
             "a12aaeece5285ffb86bdbc24871bf512fbc1f29da44ae51ded314378032662074a42b8aca23bebb378bf78ed15bb7f99da59bfb4cd456f3458e7a5ef42a900f8",
             "f79b3f09d022178099f38b9eae1792396e730eb5352a03d088e6610d92b3895f3f65bb92089ce7f5b21d794f9716ceb176d29ca7283e8a48bb04cf6aba305a2f",
             "93e29a9ef893636b2b84443e75525c4ed42531d6e68a182dfbb725c3919c77b966b5e7d9381a34d3b5853423995a7b15efb69ce3e500ec72b25b65b2ad6bd64c",
             "22aeb5b851f78bc6bc62e0bc3da99fecaf42d7604af41e2f3343f8d3666541f7b06b7d1a7d0ddf24f1731ac7b12dfe582375a98e3b94dfa323d6ce954549ca67",
             "763949a0bc460dcc9faefc86f2a91cf342781bfce696ed0c3826758572dd03ac266bbeb7b6a4f9376ac298d7d3c9c4def42d94921a8e1d1695e39396e36d95ff",
             "78dcc0068c5023e6f32ee7ffec9f246e5fb9bf872f3d051e957daf40db8b471bfd4ca99401f98c2b1a29e3a36511cc9154c0ee96e693f2639672efb89e3243e2",
-            "089c102357ea5fd55d81ae76aaff62713f780fd84500c3b92ecd6b2bb11ccdc3a162978548e9a5f9e98a8354a5be3997e416c52daa18eda4621ed79a29d6fea8",
-            "b8a4c860e90a52ec566ca5a9c7f3a5ecb7386ae76e17b2c6c878073e60eeaf0cb63883b740b4725794be9914e1ab8fc91313efb288395f3095f599c07f54cf14",
+            "e31f7802ba527217f5d3e80b924229b62bf884ea7f864d39dbdd25776c1c3ac452e086cbfae41fc04608ad01c0132d8552a1532cc3ac28a5c03f6cbdd5b5c49f",
             "379fcbe9dc2986da828a174a0ac4e71a1da43a98408894d5e713e09d7d9cba1e9fac30f9602b81d48d992abe6b65b6402b8a07664efe97400c5d839be33cf15f",
-            "d8c9918a5559fb4cc968607aae9c2b67814240f4d81f703a15e1a23cca0bedd21b3c79c29363bd361f8b4bed169336d2a9e152eb8ca6309bd725dc2aa6a24509",
-            "1da56de340104a82747607d33d6aa336fbcca8fa6de25ae244bf52cd64920334bcacf50e3f7b9ddbec1126f322325ce847763b02ff0dae44942fd24478ed466f",
-            "63b0ffed2628915f4577932dfdd27a214edfbcf78745eab09cacafe0fa6ed99cdc742a97ac08ce600d202f824a0af790166e25e346f9a51d37c02747e262d742",
-            "cd014441b4e47042ddd6b316aa094d6db88131d10a1096f27e6d90a7f871b25dcc0c3f5b7f24a9371661f786841365aa8b0be097bdfdb29c9cb71893a5bb9173",
             "006a14ef2444fa7e09c940af25aa789c1b6482912fe289dd7c81d85ef0dcb665d249f2a14f9aa2d92b271ea002a5a1b0a52fae1528689d2e859fd30785d5707c",
             "5013de60fde0e0a6798ccae1b90da3322e69b034e8e701da64d8b6401a4066ae4f74a432becfaef5bc9323f64cb6289b5db96394976969c7ba5e08c8483ae1ee",
+            "efcfa33b0c08e6dd63a0551998d487b1baa778bb7362b2c32a532013104e4253218425bca0396a429adb64865661ced0bd8b8f37c885b870d50a92e163b43fba",
             "7f567cd8e64082fd8c2de83e0232d96e07f3b8eb7418252cdc11eebfa4a2029738d7e0dc661e85898ec8150070d85f0c9460576bb00fbb43106c69e78ee861d0"
           ]
         },
@@ -16573,10 +16559,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/c006c26ef1cdfb0ff3b2331d830803d4ceb341ceeafafd6af94e0e96455e5d3a.tar.gz",
-        "sha256": "c006c26ef1cdfb0ff3b2331d830803d4ceb341ceeafafd6af94e0e96455e5d3a"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/5e99add2d817647d1473bde5b4808404d6e8873563297d7c4be8430e232e3716.tar.gz",
+        "sha256": "5e99add2d817647d1473bde5b4808404d6e8873563297d7c4be8430e232e3716"
       },
-      "source_tree": "24add5ec79400f8769c483922cbdd3b03ed2bef3"
+      "source_tree": "902948a61e808894bf5f7f367c3dc351753d5758"
     },
     {
       "id": "hsa-rocr",
@@ -36500,10 +36486,10 @@
             "a library for import of Zoner drawing and bitmap files"
           ],
           "pkgver": [
-            "0.0.2"
+            "0.0.3"
           ],
           "pkgrel": [
-            "20.1"
+            "2"
           ],
           "url": [
             "https://wiki.documentfoundation.org/DLP/Libraries/libzmf"
@@ -36530,12 +36516,10 @@
             "libzmf-0.0.so"
           ],
           "source": [
-            "https://dev-www.libreoffice.org/src/libzmf/libzmf-0.0.2.tar.xz",
-            "doxygen-1.14.patch"
+            "https://dev-www.libreoffice.org/src/libzmf/libzmf-0.0.3.tar.xz"
           ],
           "sha256sums": [
-            "27051a30cb057fdb5d5de65a1f165c7153dc76e27fe62251cbb86639eb2caf22",
-            "aa70e940c77124ac3bd9e5197b323b409551a95ae5098b3872d869025d0bccf9"
+            "bc1c07fc8187676717e5921134e266c8871165f42b0bb2c6c6e9e605a2f56d09"
           ]
         },
         "outputs": {
@@ -36547,10 +36531,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/014be4dc09a82fdeb50770fd225432e0a3ae9b72ae6ff2286acb9b7d2950f5c1.tar.gz",
-        "sha256": "014be4dc09a82fdeb50770fd225432e0a3ae9b72ae6ff2286acb9b7d2950f5c1"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/34596ff921002429a5956440d96c4a9516475b61621659c8eea9fc02d82f4a11.tar.gz",
+        "sha256": "34596ff921002429a5956440d96c4a9516475b61621659c8eea9fc02d82f4a11"
       },
-      "source_tree": "8a608f59274cc191df6768e4bad09592d25ec599"
+      "source_tree": "f22abcae43799212ebec57beb8ee95627e125b3a"
     },
     {
       "id": "lilv-git",
@@ -38380,7 +38364,7 @@
             "27.0.0_devel.235625.5c23a0adedd.d41d8cd"
           ],
           "pkgrel": [
-            "1.3"
+            "1.4"
           ],
           "url": [
             "https://www.mesa3d.org"
@@ -38413,6 +38397,8 @@
             "clang-opencl-headers-git"
           ],
           "depends": [
+            "libdisplay-info",
+            "libdisplay-info.so",
             "libdrm",
             "libxxf86vm",
             "libxdamage",
@@ -38500,10 +38486,10 @@
         ]
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/65910e16569713d8e2d05edcdd78183a01c430dfc4fe41e2b70a7294cc94a635.tar.gz",
-        "sha256": "65910e16569713d8e2d05edcdd78183a01c430dfc4fe41e2b70a7294cc94a635"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/6d62f47bcc82328f0443c211b6931bb03ee36da88d3ede48982571fa086f3610.tar.gz",
+        "sha256": "6d62f47bcc82328f0443c211b6931bb03ee36da88d3ede48982571fa086f3610"
       },
-      "source_tree": "6408a5b2e96a5685ba91a26f043e1c8e30a35aad"
+      "source_tree": "c57dac5ef7d863998808e3d6c2a4dc49a8d3b744"
     },
     {
       "id": "meson-git",
@@ -51406,7 +51392,7 @@
             "rocm-llvm"
           ],
           "pkgver": [
-            "7.2.4"
+            "10.2"
           ],
           "pkgrel": [
             "2.1"
@@ -51442,12 +51428,12 @@
             "!lto"
           ],
           "source": [
-            "rocm-llvm::git+https://github.com/ROCm/llvm-project#tag=rocm-7.2.4",
-            "0001-compiler-rt-sanitizer-Remove-linux-scc.h.patch"
+            "rocm-llvm::git+https://github.com/ROCm/llvm-project#tag=therock-10.2",
+            "rocm-llvm-inlinespiller-lanes.patch::https://github.com/ROCm/llvm-project/commit/78302f03ff2523524989bd010a4896101a690330.patch"
           ],
           "sha256sums": [
-            "cda215d04dfb6ede38c542d4604711d4a4623267df0f3d678491cd9fbcc32fd9",
-            "3592a157f9c8c748a5f75d79c9e328f1c359ec6609d260a58d4b68ba97f7fe9b"
+            "ac64ae579579a140db931d74e08720503fdc49d5d1925c4be6c8a4ee12661d9f",
+            "4a37e9f4263f450304a9aacf3c8ee5bb0ae9cca4ecc3d1bf3f24551af3981185"
           ]
         },
         "outputs": {
@@ -51512,10 +51498,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/1b0ec61198bdafe001ef42257bc0614aab1fc30c553e3ebd4bddd1990d320246.tar.gz",
-        "sha256": "1b0ec61198bdafe001ef42257bc0614aab1fc30c553e3ebd4bddd1990d320246"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/d79542f170ecb0667f5f46e802922485a01673dd6e646b0e5c51620608397e40.tar.gz",
+        "sha256": "d79542f170ecb0667f5f46e802922485a01673dd6e646b0e5c51620608397e40"
       },
-      "source_tree": "8f133b9797196b36f0c3aeb397c0ecb69fe17c72"
+      "source_tree": "5cc8d629eebdd68e4fa08c395b29b754bab699b1"
     },
     {
       "id": "rsync",
@@ -55861,8 +55847,8 @@
           "b2sums": [
             "SKIP",
             "SKIP",
-            "56f5a5d68b2ecb41f5e2de50ebd869a9c7a69357ce520f6d65a89db504a6cd724ff8575c8ab9a7a659708b54dbf1a4b33360dc2c24378fb2bbfd827a13a62399",
-            "dc290de9dd18ac82a5f40e940260e22dbf903f17c2761456d3cfa6e8833308034a7544382d6a04d4628712b3185591c8a93bd58026d9a1f1fd67ee0e362e4832",
+            "0e83f876becc8baf36faee616821beb71556bfaddb0383c02df09527ba851944ea4fe79c7783cd6f4a524057530493e7772b8e61b3d6ccd9b9f868c9393f7a0c",
+            "c029bf1f21e237694f8b30dbfcaff0ad48437e6891aa1f9b0b68f0094c8b0f14bdeb27e4bd3554a1f137d0378ef4755d8e2386dc23a16b305e90bd17c95c5d22",
             "0e185479d1169c90d99cd9b3a39b3d3868dfcdc4be7d076dab771b51ed72a9d8c395b9a1e124abbd4c76c373585f2e14dca571ba9902c988105048a043248d79",
             "3d352b41df61efb97650e2be72c9e4c802661e8ca58ad630f0358c5973397b46ea4903a6371dc4ea4977fc543e9b66fd2359ac2c25545e24c97318d9cecad1ac"
           ]
@@ -55873,10 +55859,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/cc5cc7ed8739c7194b3c3d0f45af54c409b29c02ad15382d073f64af16172627.tar.gz",
-        "sha256": "cc5cc7ed8739c7194b3c3d0f45af54c409b29c02ad15382d073f64af16172627"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/e7d891df7e58f1ed463be9598277e89caefb56924450086b03930a360baf95c3.tar.gz",
+        "sha256": "e7d891df7e58f1ed463be9598277e89caefb56924450086b03930a360baf95c3"
       },
-      "source_tree": "c6ec8762674557bb1b40bef30b63ab2d6f872bb4"
+      "source_tree": "1f549372c439e779ad8b6f3acde0b78699cadb2f"
     },
     {
       "id": "tinysparql",
@@ -63723,7 +63709,7 @@
           ],
           "b2sums": [
             "SKIP",
-            "6ac253c4a177fe85c0366f52397a534eefed72c22910cf86ca0ec2c765e39db5455722138b76db397b595fd11a095cd201952956bcb166ed7ac32966770eaf2b"
+            "b9614572d97490466a4b7089d889a83f7b4a2e5ba727d58f25b1cdcfbfaf44633f818e4109fbdff7ba9311604b3fa9fa60037394320ae2e302f543bb3472a2ac"
           ]
         },
         "outputs": {
@@ -63732,10 +63718,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/73fb9226d4f8cf2e04315206b80c5c57b638b1412c15d8db2d546ce958a9e2cc.tar.gz",
-        "sha256": "73fb9226d4f8cf2e04315206b80c5c57b638b1412c15d8db2d546ce958a9e2cc"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/363765482aa6968940465981fd131514248481de34ffb5d46381d37b1a85ea47.tar.gz",
+        "sha256": "363765482aa6968940465981fd131514248481de34ffb5d46381d37b1a85ea47"
       },
-      "source_tree": "63e9627bf7df64b38922360efc660a80cf02ca1b"
+      "source_tree": "3288a4ed1431836f8529050feaaddf9801c030c0"
     },
     {
       "id": "xxhash-git",
@@ -64735,10 +64721,10 @@
             "zsh"
           ],
           "pkgver": [
-            "5.9.2"
+            "5.9.3"
           ],
           "pkgrel": [
-            "2"
+            "3"
           ],
           "url": [
             "https://www.zsh.org/"
@@ -64753,28 +64739,18 @@
             "pcre2",
             "libcap",
             "gdbm",
-            "yodl"
+            "yodl",
+            "git"
           ],
           "source": [
-            "https://www.zsh.org/pub/zsh-5.9.2.tar.xz",
-            "https://www.zsh.org/pub/zsh-5.9.2.tar.xz.asc",
-            "https://www.zsh.org/pub/zsh-5.9.2-doc.tar.xz",
-            "https://www.zsh.org/pub/zsh-5.9.2-doc.tar.xz.asc",
+            "zsh::git+https://git.code.sf.net/p/zsh/code#tag=zsh-5.9.3",
             "zprofile",
             "0001-pcre2-include-before-term-h.patch"
           ],
-          "validpgpkeys": [
-            "F7B2754C7DE2830914661F0EA71D9A9D4BDB27B3",
-            "E96646BE08C0AF0AA0F90788A5FEEE3AC7937444",
-            "7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4"
-          ],
           "sha512sums": [
-            "40bb5eb2cf217e6bcff342fcc9314f082a5d8975abcb56897e86eba5839ddf0ec1ac3feed1e797d4c68cea22228197342916f14bb87309bbcc026a87622bc015",
-            "SKIP",
-            "ee67fb114e5e3fa1cc4edbe08bfc224a72e57aa9773a3a5784d20d73e8f0f111ac413d69bd98b4f4ae4ddcc75e0e8a381db9575ab0a6acd21ad0bf79fd2e982e",
-            "SKIP",
+            "400c6ef6fea6e106dab299a089a38d19027435597be4a8cdfaae1b9e8cbbc72248c69bbc54634e93c8b9131a1aedf8837006ba8baf78bac3cf484bac7102b5ac",
             "b287e00d8de4dc4cfb1c52bb2aef1d4b191de3512baad4c91dc81e78ddc3e5bb07297f43924b022ac44ff401a348d8a9fa366e19ddc8ea1ea72df311f5ed0034",
-            "ae8541ae979dd4321f88879fe9926d56c196528fedb217196ec31d17ae1aa3d36505bce584ea26cb6ac72f4dd9fd40d169c21de0e9aa206032114d479b0f6194"
+            "d6258380740e8a2b3156ea7d90dba582a8172e8525afbe960b7112462b2d1cbda4d7596f7a6d5dd4adeee10c589daf0e46814fe090f85fcf5bd06eb5957dfb41"
           ]
         },
         "outputs": {
@@ -64816,10 +64792,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/f38ef8554cd1c2cb818fc362506de8a145a1b9cdf26d6fda77ff89c03d856f64.tar.gz",
-        "sha256": "f38ef8554cd1c2cb818fc362506de8a145a1b9cdf26d6fda77ff89c03d856f64"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-2/f77ac8441974353f81820d5cac468771c2ff4d930dec3bb527b949d0d70a56a7.tar.gz",
+        "sha256": "f77ac8441974353f81820d5cac468771c2ff4d930dec3bb527b949d0d70a56a7"
       },
-      "source_tree": "985333f5b0a77f193c5e09a8fd944f683c4a8e68"
+      "source_tree": "f6646be0b4943748c28bdf88d6155f31caa2f740"
     },
     {
       "id": "zstd-git",

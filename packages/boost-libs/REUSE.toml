@@ -27,7 +27,6 @@ SPDX-License-Identifier = "0BSD"
 [[annotations]]
 path = [
     "331-fix-boost-context-exception-state.patch",
-    "boost_1_92_0_python_mpi_gcc_16.patch",
 ]
 SPDX-FileCopyrightText = "boost contributors"
 SPDX-License-Identifier = "BSL-1.0"

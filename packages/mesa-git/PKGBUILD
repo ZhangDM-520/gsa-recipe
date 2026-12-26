@@ -17,7 +17,7 @@ source "$startdir/../../lib/pgo.sh"
 pkgname=mesa-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
 pkgver=27.0.0_devel.235625.5c23a0adedd.d41d8cd
-pkgrel=1.3
+pkgrel=1.4
 arch=('x86_64')
 makedepends=(
     'git'
@@ -36,6 +36,8 @@ makedepends=(
     'python-pyaml'
 )
 depends=(
+    'libdisplay-info'
+    'libdisplay-info.so'
     'libdrm'
     'libxxf86vm'
     'libxdamage'

@@ -2,8 +2,8 @@
 # Contributor: Sergej Pupykin <pupykin.s+arch@gmail.com>
 
 pkgname=frei0r-plugins
-pkgver=3.8.0
-pkgrel=1.1
+pkgver=3.9.2
+pkgrel=1.2
 pkgdesc='Collection of video effect plugins'
 arch=(x86_64)
 url='https://frei0r.dyne.org/'
@@ -21,15 +21,9 @@ makedepends=(
   cmake
   git
 )
-source=("git+https://github.com/dyne/frei0r#tag=v$pkgver"
-         opencv-5.patch)
-b2sums=('d48369071ffb017b942d2ed336aa2798f21558719a3706f4ba5260bb19ac6dea2ab08a65fffbebb1ba9c73ca4ace981c5c680ab5e3fd5136eb97160a0d2d35e8'
-        '8a4d4b1e87b5c5ba553a687dc74d6d8b7af1566fba5ed59175cc9867894f0776442acfff8d0dbebe5b72a1f23ad8de80bd8853bfc4f024a250e6c666b28b5384')
+source=("git+https://github.com/dyne/frei0r#tag=v$pkgver")
+sha256sums=('47b7b3ec42fde067784c85befb41e66b0547d1442848f71b5b3df07b9cf7594e')
 validpgpkeys=(6113D89CA825C5CEDD02C87273B35DA54ACB7D10) # Denis Roio (Jaromil)
-
-prepare() {
-  patch -d frei0r -p1 < opencv-5.patch
-}
 
 build() {
   # configure time).
