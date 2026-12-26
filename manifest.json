@@ -2562,10 +2562,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/c52a5bc4a5407f4931477603540e94865e378ba38f9c2557b24472f7cbab45b4.tar.gz",
-        "sha256": "c52a5bc4a5407f4931477603540e94865e378ba38f9c2557b24472f7cbab45b4"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/bbd986be5c1cc8ba0bcf36c94cc005ad8b7ddcc4ea141280c2cbb5fd6b477ec1.tar.gz",
+        "sha256": "bbd986be5c1cc8ba0bcf36c94cc005ad8b7ddcc4ea141280c2cbb5fd6b477ec1"
       },
-      "source_tree": "866c88cd79bd617e74dd9b41ae7a5ea568e99659"
+      "source_tree": "adc777dcb882ca1f714814beec5dbc9a51745265"
     },
     {
       "id": "bind",
@@ -10937,10 +10937,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-19-2/aab4c39ea188e297ea3b235ec568b995b63325202b395a08d1ac9a876a55ed1d.tar.gz",
-        "sha256": "aab4c39ea188e297ea3b235ec568b995b63325202b395a08d1ac9a876a55ed1d"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/765ecc9afa7d5dcd1d45a64b6294fc24a0c98e152886ae40e1895e3ebdfc21ad.tar.gz",
+        "sha256": "765ecc9afa7d5dcd1d45a64b6294fc24a0c98e152886ae40e1895e3ebdfc21ad"
       },
-      "source_tree": "c1931ebd5987ee87f53bcded73a6d19fc41e0a8a"
+      "source_tree": "834db2e4ae3288e3e7ef43269b0ee4cacd2f7139"
     },
     {
       "id": "git-git",
@@ -14873,10 +14873,10 @@
         ]
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/4a85dd7aed880ce3273edb948586f621b1db6cce42fb3777faced17b2b21db12.tar.gz",
-        "sha256": "4a85dd7aed880ce3273edb948586f621b1db6cce42fb3777faced17b2b21db12"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/c2a2a73339e2376375b9fd4485e60f373d152bb6bf3042a8badff0f9ed706a25.tar.gz",
+        "sha256": "c2a2a73339e2376375b9fd4485e60f373d152bb6bf3042a8badff0f9ed706a25"
       },
-      "source_tree": "3dc9b4d01536ef9f61fd891f1c954227f016eb58"
+      "source_tree": "41c66fc0c23101033540fac02b915b5fbf81864c"
     },
     {
       "id": "gtk4-git",
@@ -48217,10 +48217,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/303f989f76beee853dbd971dc97a9e6f37fe8edaf342187ea186bc693658ad21.tar.gz",
-        "sha256": "303f989f76beee853dbd971dc97a9e6f37fe8edaf342187ea186bc693658ad21"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/e720dba81edb8a537b4bef32a7fc296d9f3ee2cc9458723bea951f1c29a11cb9.tar.gz",
+        "sha256": "e720dba81edb8a537b4bef32a7fc296d9f3ee2cc9458723bea951f1c29a11cb9"
       },
-      "source_tree": "1b1b56d587310e47c086f7b812f9434b3c5c1f8a"
+      "source_tree": "4ca0cde114a15a89ea7709209080bd32c8454958"
     },
     {
       "id": "qt5-multimedia",
@@ -48297,10 +48297,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/e738fe5ce925ae8d46aeedd25a5b7a91109db006c428f154847ebca4c2d7533e.tar.gz",
-        "sha256": "e738fe5ce925ae8d46aeedd25a5b7a91109db006c428f154847ebca4c2d7533e"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/4cd530f3a55dc4cb6d9ea72635507955b2d6fac0ac59b39e9126da2706aee7f4.tar.gz",
+        "sha256": "4cd530f3a55dc4cb6d9ea72635507955b2d6fac0ac59b39e9126da2706aee7f4"
       },
-      "source_tree": "b1519279155c4b2edeeb38ce2772a8847aca5165"
+      "source_tree": "c343b9ef9c29349ab773fb261ef7c955a82953e2"
     },
     {
       "id": "qt5-speech",
@@ -48371,10 +48371,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/3a7d04073935fc7215cb7159b93e6542704a4f20d65a6b3804330d8b70b4a4dc.tar.gz",
-        "sha256": "3a7d04073935fc7215cb7159b93e6542704a4f20d65a6b3804330d8b70b4a4dc"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/1b0deef1e82fc9a2a7a8140cefedec13fb85f27783101b2cb7614faccb197cde.tar.gz",
+        "sha256": "1b0deef1e82fc9a2a7a8140cefedec13fb85f27783101b2cb7614faccb197cde"
       },
-      "source_tree": "5a87ff6aa8c3dc2fd47be4d9528b9baf93d47804"
+      "source_tree": "1f0a1ad5bee7060e6834c7124c2b16f143041d82"
     },
     {
       "id": "qt5-svg",
@@ -48438,10 +48438,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/14a909e28fb5611e1bcee80b972634519071d2dd4572ca4d2e49e6aa6172ea1d.tar.gz",
-        "sha256": "14a909e28fb5611e1bcee80b972634519071d2dd4572ca4d2e49e6aa6172ea1d"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/45a519621e2f621d6fc2ca0d4c9838993070cc505d400335b66d54dfaf9a296f.tar.gz",
+        "sha256": "45a519621e2f621d6fc2ca0d4c9838993070cc505d400335b66d54dfaf9a296f"
       },
-      "source_tree": "cb85a36cba440fd443fc2ca5b1c1e881c998f528"
+      "source_tree": "b5b0215c5ea63227ca1854861c05972e74570f6c"
     },
     {
       "id": "qt5-tools",
@@ -48516,10 +48516,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/131d1e52dd311be206da0a6f221b30b014494d52f1b7d992600c38839c5dca35.tar.gz",
-        "sha256": "131d1e52dd311be206da0a6f221b30b014494d52f1b7d992600c38839c5dca35"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/14c3a802cfccb2827c4459066b6cfbfc8ebf9753231347f5d531419d3a039a6a.tar.gz",
+        "sha256": "14c3a802cfccb2827c4459066b6cfbfc8ebf9753231347f5d531419d3a039a6a"
       },
-      "source_tree": "e21a566b92a57f2784987a64d156db3976356a04"
+      "source_tree": "5a896c5b84cc43b0dcad8206c3041b0f31aaaa47"
     },
     {
       "id": "qt5-wayland",
@@ -48657,10 +48657,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/a0246232b386cc5c9bfb68cdffd0ff00feeb918c42f1a9d45b98251fcaaaee5f.tar.gz",
-        "sha256": "a0246232b386cc5c9bfb68cdffd0ff00feeb918c42f1a9d45b98251fcaaaee5f"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/7cae89762d4de4181dd3453279587862ad15293ee65e9c7f793dbd9643993198.tar.gz",
+        "sha256": "7cae89762d4de4181dd3453279587862ad15293ee65e9c7f793dbd9643993198"
       },
-      "source_tree": "e6419924685cffdc487c4c60ef7cc48054d98d46"
+      "source_tree": "434af2c0512154f4eee0dd29602be3a20243bf37"
     },
     {
       "id": "qt5-x11extras",
@@ -48724,10 +48724,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/9e447e071a6884ea0a324ff57ebdddafc29fd7a5c6dc177f8eef7ec67e256297.tar.gz",
-        "sha256": "9e447e071a6884ea0a324ff57ebdddafc29fd7a5c6dc177f8eef7ec67e256297"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/fc49f677622883c400a16a9c99db2aa93add16f80a053531ae51f1c919d364a3.tar.gz",
+        "sha256": "fc49f677622883c400a16a9c99db2aa93add16f80a053531ae51f1c919d364a3"
       },
-      "source_tree": "1ec01918379c0db2527ac75d29f9b7aae3185424"
+      "source_tree": "66289d8ee544b37955f93849333266412487bd2d"
     },
     {
       "id": "qt5ct",
@@ -49104,10 +49104,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/d96392fd84c8175e66c46ec9eb5f7668202dfe23013212c080226f0dfb752189.tar.gz",
-        "sha256": "d96392fd84c8175e66c46ec9eb5f7668202dfe23013212c080226f0dfb752189"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/ac65ec7eb6355e289b2200b2f5aecf045e42b14b1e814461692332a8c68220c0.tar.gz",
+        "sha256": "ac65ec7eb6355e289b2200b2f5aecf045e42b14b1e814461692332a8c68220c0"
       },
-      "source_tree": "9ebc8028b2366bef1253238c85c8c2571795851c"
+      "source_tree": "e3dcdcd13906f2e232c265d0a8d20df5d47ea123"
     },
     {
       "id": "qt6-graphs",
@@ -49244,10 +49244,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/e7f6885a825f7ac88a6ec1cd3e627f85584ba895a1bd395195766491e5c3fc0d.tar.gz",
-        "sha256": "e7f6885a825f7ac88a6ec1cd3e627f85584ba895a1bd395195766491e5c3fc0d"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/823a8356cd8a291a9fa729a672740795052b086ae42451e543dc94882f6c66b5.tar.gz",
+        "sha256": "823a8356cd8a291a9fa729a672740795052b086ae42451e543dc94882f6c66b5"
       },
-      "source_tree": "eb92824bccd6240dec17e8cffa6a5592b7f7e03b"
+      "source_tree": "e3424e2395f944111ed5767906ee23ddb9555b23"
     },
     {
       "id": "qt6-multimedia",
@@ -49367,10 +49367,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/4663da8a46bca6abf0360621c49dcf65b1457908bc10fb9b92ad146125f5e717.tar.gz",
-        "sha256": "4663da8a46bca6abf0360621c49dcf65b1457908bc10fb9b92ad146125f5e717"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/ed1846a8f76addb43a2de7023234d0645a74224325da46e25ff43033cec94872.tar.gz",
+        "sha256": "ed1846a8f76addb43a2de7023234d0645a74224325da46e25ff43033cec94872"
       },
-      "source_tree": "a30c22e6f71314078df5f7a2a390291f3dfbe098"
+      "source_tree": "b1c9e8d06a96081f0944052e77f4eff2785a7a8d"
     },
     {
       "id": "qt6-networkauth",
@@ -49517,10 +49517,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/b0e7f6a7f007734ca522d0308c2675e9731ff635d5ad6e5e9ab2cc053695fafd.tar.gz",
-        "sha256": "b0e7f6a7f007734ca522d0308c2675e9731ff635d5ad6e5e9ab2cc053695fafd"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/5067a3edfd3c3dcf238c0a680ef232f4534df23a3a6699f4e5eea419c229c9c0.tar.gz",
+        "sha256": "5067a3edfd3c3dcf238c0a680ef232f4534df23a3a6699f4e5eea419c229c9c0"
       },
-      "source_tree": "fbb67e52cc96bcafec37b98301037c8ef8d90646"
+      "source_tree": "7feb64d3081c4cb590e1a1a6cdb13fd4db283026"
     },
     {
       "id": "qt6-quick3d",
@@ -49601,10 +49601,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/4413e6c30361cb7841e0f1ab524870de91c0feb24d0325714372c37929db9dd3.tar.gz",
-        "sha256": "4413e6c30361cb7841e0f1ab524870de91c0feb24d0325714372c37929db9dd3"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/80f5fcc47958dd9559a0df6633548224c8adcec9a6450302adf83a23ecfe9d99.tar.gz",
+        "sha256": "80f5fcc47958dd9559a0df6633548224c8adcec9a6450302adf83a23ecfe9d99"
       },
-      "source_tree": "473669e4b3ab3aa4612da39a3c3c3fb518653b81"
+      "source_tree": "f75f4f8605718b1ba58eceed1d3263219e82f8e0"
     },
     {
       "id": "qt6-serialport",
@@ -49673,10 +49673,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/6467b9ce58041b20d1a54cba766c9d1bc793440def3f567cb685fb35e5191057.tar.gz",
-        "sha256": "6467b9ce58041b20d1a54cba766c9d1bc793440def3f567cb685fb35e5191057"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/b137bf5699650e185969b463277114fa334c9291dd4d88d180f3198e6d85c09d.tar.gz",
+        "sha256": "b137bf5699650e185969b463277114fa334c9291dd4d88d180f3198e6d85c09d"
       },
-      "source_tree": "6843844bb66e3f69b1f176e10019703d2dbc990f"
+      "source_tree": "23c45fc40a955fc4e79300b8795f20717f53db3a"
     },
     {
       "id": "qt6-shadertools",
@@ -49747,10 +49747,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/f2d670cbc2f568216abe46e3b1b8ae1796ad89c3f71450822efda1c6620265ea.tar.gz",
-        "sha256": "f2d670cbc2f568216abe46e3b1b8ae1796ad89c3f71450822efda1c6620265ea"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/c8f8b6700c728a5f83652f13244d595fbc4fdd04921632afafed581a799b4eb1.tar.gz",
+        "sha256": "c8f8b6700c728a5f83652f13244d595fbc4fdd04921632afafed581a799b4eb1"
       },
-      "source_tree": "68f0089e04347bd095e2dc39b090efb62778f708"
+      "source_tree": "b10ef73a942a76da2754b57514987c28353968a1"
     },
     {
       "id": "qt6-speech",
@@ -49828,10 +49828,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/6faee59208e32f30745b7983018d5c719962a532422433c520b75dd00ca02249.tar.gz",
-        "sha256": "6faee59208e32f30745b7983018d5c719962a532422433c520b75dd00ca02249"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/335eea9eb16ba284ace0b8abd557faaea3fd8b7d90ec5d5aa8fb9af5e55e008d.tar.gz",
+        "sha256": "335eea9eb16ba284ace0b8abd557faaea3fd8b7d90ec5d5aa8fb9af5e55e008d"
       },
-      "source_tree": "991d08540ce9ff9ad36e69b9b06fa1a987abf1d1"
+      "source_tree": "f8f5df79433481601f0d1ec6d3114ea2bbb496ef"
     },
     {
       "id": "qt6-svg",
@@ -49902,10 +49902,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/3415593ee70773f86cf2ca30e5ccdcea32ea029f6db00b1535ed00cc8d64899b.tar.gz",
-        "sha256": "3415593ee70773f86cf2ca30e5ccdcea32ea029f6db00b1535ed00cc8d64899b"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/2bc58210912766425fcc60f606d8f39cab3f988291554790948edc87b11a19b0.tar.gz",
+        "sha256": "2bc58210912766425fcc60f606d8f39cab3f988291554790948edc87b11a19b0"
       },
-      "source_tree": "8393269bba65199f4f4481e9cce8c186ea9e26e9"
+      "source_tree": "0aa072471fee545c0780e75cb7b9159ab37b53db"
     },
     {
       "id": "qt6-tools",
@@ -49988,10 +49988,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-18-4/b53049592042dd474cff5d134c40052d1e49d4af7b786ad0133dd5db44bcb573.tar.gz",
-        "sha256": "b53049592042dd474cff5d134c40052d1e49d4af7b786ad0133dd5db44bcb573"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/687b967aa15089c25eb50f441fa30d91eed21cde2e99e077cc3a6a50f43db9ea.tar.gz",
+        "sha256": "687b967aa15089c25eb50f441fa30d91eed21cde2e99e077cc3a6a50f43db9ea"
       },
-      "source_tree": "58f01d4e7d1ad1170efdba9ef00dbe4fb22884b3"
+      "source_tree": "30a754313adb05220be919c163068a6c52d6185c"
     },
     {
       "id": "qt6-wayland",
@@ -50150,10 +50150,10 @@
         "LICENSES/0BSD.txt": "../LICENSE"
       },
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/edf8cfa2319dcc5a2e5d3dcd8c2a52dfef888df29db495e176a3338059655a33.tar.gz",
-        "sha256": "edf8cfa2319dcc5a2e5d3dcd8c2a52dfef888df29db495e176a3338059655a33"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/29478cc2942de7de65933db2cb7072188db69eeceaab473e07f31d3521ecd61f.tar.gz",
+        "sha256": "29478cc2942de7de65933db2cb7072188db69eeceaab473e07f31d3521ecd61f"
       },
-      "source_tree": "205c088a995f75e3c3b3257f485ea411b09faff7"
+      "source_tree": "5239b376a843467a0c01dceef2ccd3a7388a3fd6"
     },
     {
       "id": "qt6ct",
@@ -64262,10 +64262,10 @@
       },
       "topology": {},
       "bundle": {
-        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-402d40707c51aa824bacb2e6164660764affb5d0/39646ac58c6e6c1354262e8f3ed618eac9e2ed04cd50b137b9bbd62f277e6c46.tar.gz",
-        "sha256": "39646ac58c6e6c1354262e8f3ed618eac9e2ed04cd50b137b9bbd62f277e6c46"
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-3/f1c0daa0a300b26858506a593dc0142810175f92bd04325254979f34f719e341.tar.gz",
+        "sha256": "f1c0daa0a300b26858506a593dc0142810175f92bd04325254979f34f719e341"
       },
-      "source_tree": "2b8096386be563605f0636c024af1732150a8842"
+      "source_tree": "f0289525d9dfeede088230ea6aac05b153298b53"
     },
     {
       "id": "zeromq",

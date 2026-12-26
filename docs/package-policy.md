@@ -1,9 +1,3 @@
----
-permalink: gsa-recipe/docs/package-policy
-title: package-policy
-type: note
----
-
 # Package policy
 
 Each package directory (`packages/<package-id>/`) is a small recipe

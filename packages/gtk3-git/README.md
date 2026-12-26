@@ -1,9 +1,3 @@
----
-permalink: gsa-recipe/packages/core/gtk3-git/readme
-title: README
-type: note
----
-
 ![](https://d11xdyzr0div58.cloudfront.net/static/logos/archlinux-logo-dark-scalable.518881f04ca9.svg)
 
 # gtk3-git

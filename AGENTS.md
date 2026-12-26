@@ -1,9 +1,3 @@
----
-permalink: gsa-recipe/agents
-title: AGENTS
-type: note
----
-
 # AGENTS.md — the recipe half of `gsa`, and how to work in it
 
 Last reviewed: 2026-12-17. This is the agent-facing README: the mental model, the commands, the rule and pitfall index, and how to work here. Durable memory — measurements, campaign history, owner rulings, the rule/pitfall bodies and the incident record — lives outside this public repository in the maintainer's private warehouse, and never in a tracked file.
