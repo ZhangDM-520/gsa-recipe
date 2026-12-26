@@ -56736,6 +56736,104 @@
       "source_tree": "5b1a0381a85004beef0ddc4998b131b968581892"
     },
     {
+      "id": "umbriel-nightly-vulkan-git",
+      "path": "packages/umbriel-nightly-vulkan-git",
+      "groups": [
+        "app"
+      ],
+      "tags": [
+        "toolchain=gcc"
+      ],
+      "update_mode": "devel",
+      "stock": {},
+      "srcinfo": {
+        "base": {
+          "pkgbase": [
+            "umbriel-nightly-vulkan-git"
+          ],
+          "pkgdesc": [
+            "A Wayland compositor built on wlroots (nightly Vulkan renderer branch)"
+          ],
+          "pkgver": [
+            "1.0.0.r2068.fec36d6"
+          ],
+          "pkgrel": [
+            "1"
+          ],
+          "epoch": [
+            "1"
+          ],
+          "url": [
+            "https://github.com/noctalia-dev/umbriel"
+          ],
+          "arch": [
+            "x86_64",
+            "aarch64"
+          ],
+          "license": [
+            "MIT"
+          ],
+          "makedepends": [
+            "git",
+            "meson",
+            "ninja",
+            "nlohmann-json",
+            "pkgconf",
+            "wayland-protocols"
+          ],
+          "depends": [
+            "cairo",
+            "gcc-libs",
+            "glibc",
+            "jemalloc",
+            "lcms2",
+            "libdrm",
+            "libdisplay-info",
+            "libglvnd",
+            "libinput",
+            "libxcb",
+            "libxkbcommon",
+            "mesa",
+            "pango",
+            "pixman",
+            "systemd-libs",
+            "tomlplusplus",
+            "wayland",
+            "xcb-util-wm",
+            "xorg-xwayland",
+            "xdg-desktop-portal-umbriel",
+            "wlroots0.20"
+          ],
+          "provides": [
+            "umbriel=1.0.0.r2068.fec36d6"
+          ],
+          "conflicts": [
+            "umbriel",
+            "umbriel-git"
+          ],
+          "options": [
+            "!debug",
+            "lto"
+          ],
+          "source": [
+            "umbriel::git+https://github.com/ZhangDM-520/umbriel-nightly.git#branch=feat/vulkan-renderer"
+          ],
+          "sha256sums": [
+            "SKIP"
+          ]
+        },
+        "outputs": {
+          "umbriel-nightly-vulkan-git": {}
+        }
+      },
+      "topology": {},
+      "bundle": {
+        "url": "https://github.com/ZhangDM-520/gsa-recipe/releases/download/catalog-2026-12-26-4/6d34ac6d509be6a4ea7438e3e0734233548fa1e4648474e9d6d2179b252552c2.tar.gz",
+        "sha256": "6d34ac6d509be6a4ea7438e3e0734233548fa1e4648474e9d6d2179b252552c2"
+      },
+      "source_tree": "17690a9cad069113c2926c44e121fb95331c09c3"
+    },
+    {
       "id": "unixodbc",
       "path": "packages/unixodbc",
       "groups": [

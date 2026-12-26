@@ -1,0 +1,4 @@
+id = "umbriel-nightly-vulkan-git"
+groups = ["app"]
+tags = ["toolchain=gcc"]
+update_mode = "devel"
